@@ -1,1 +1,1 @@
-{"version":"6.09","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"以 6.08 为底稿整合自动增幅：HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示。更新检查改为多源取最高版本，避免代理缓存旧版本导致不弹更新。"}
+{"version":"6.10","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"6.09 + 单点验证：面板新增「单点验证：点一次原生增幅」，先确认保护券再点击一次原生按钮，记录等级/弹窗变化和本次金币/结晶/保护券消耗；目标 +N 到点停止；任何原因停止都输出本次消耗清单。"}
