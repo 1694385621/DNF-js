@@ -1,1 +1,1 @@
-{"version":"6.10","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"6.09 + 单点验证：面板新增「单点验证：点一次原生增幅」，先确认保护券再点击一次原生按钮，记录等级/弹窗变化和本次金币/结晶/保护券消耗；目标 +N 到点停止；任何原因停止都输出本次消耗清单。"}
+{"version":"6.11","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"自动增幅按钮改为直接内嵌在游戏打造弹窗原生增幅按钮旁，不再弹独立悬浮窗；保留目标 +N、单点验证、停止时消耗清单。"}
