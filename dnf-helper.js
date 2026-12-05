@@ -1,8 +1,8 @@
 ﻿// ==UserScript==
 // @name         DNF挂机助手
 // @namespace    http://tampermonkey.net/
-// @version      6.09
-// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示）
+// @version      6.10
+// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券）
 // @author       You
 // @match        *://shileshihu.cn/*
 // @match        *://www.shileshihu.cn/*
@@ -263,7 +263,7 @@
     };
 
     /** 脚本版本（正文统一引用，升级只需改这里 + @version 元数据） */
-    const VERSION = '6.09';
+    const VERSION = '6.10';
 
     /**
      * 游戏接口 GET 统一超时（v5.90）
@@ -8384,6 +8384,7 @@
     let ampTimer = null;
     let ampAbort = null;
     let ampCtx = null;
+    let ampTesting = false;
     let ampState = ampLoadState();
 
     function ampClampInt(v, def, min, max) {
@@ -8482,8 +8483,10 @@ padding:6px;font-size:11px;line-height:1.6;overscroll-behavior:contain}
         const nameEl = q('amp-name'), levelEl = q('amp-level'), flagEl = q('amp-protect-flag');
         if (nameEl) nameEl.textContent = panel && panel.name ? panel.name : '—';
         if (levelEl) levelEl.textContent = panel && panel.level != null ? '+' + panel.level : '—';
+        const targetEl = q('amp-target-show');
+        if (targetEl) targetEl.textContent = '+' + ampState.target;
         if (flagEl) {
-            flagEl.textContent = 'API 强制';
+            flagEl.textContent = 'API';
             flagEl.title = '脚本调用接口时固定 use_protection:true，不读取页面勾选状态';
         }
         if (counts) {
@@ -8498,8 +8501,14 @@ padding:6px;font-size:11px;line-height:1.6;overscroll-behavior:contain}
         if (!ampPanelEl || !ampPanelEl.isConnected) return;
         const s = ampPanelEl.querySelector('#amp-start');
         const t = ampPanelEl.querySelector('#amp-stop');
+        const test = ampPanelEl.querySelector('#amp-test');
+        const targetInput = ampPanelEl.querySelector('#amp-target');
+        const intervalInput = ampPanelEl.querySelector('#amp-interval');
         if (s) s.disabled = ampRunning;
         if (t) t.disabled = !ampRunning;
+        if (test) test.disabled = ampRunning || ampTesting;
+        if (targetInput) targetInput.disabled = ampRunning;
+        if (intervalInput) intervalInput.disabled = ampRunning;
     }
 
     function ampBuildPanel() {
@@ -8520,12 +8529,13 @@ padding:6px;font-size:11px;line-height:1.6;overscroll-behavior:contain}
             '  <div class="amp-row"><span class="amp-label">装备</span><span id="amp-name" class="amp-val amp-ellipsis">—</span></div>' +
             '  <div class="amp-row amp-meta">' +
             '    <span>当前 <b id="amp-level">—</b></span>' +
-            '    <span>保护 <b id="amp-protect-flag">—</b></span>' +
+            '    <span>目标 <b id="amp-target-show">—</b></span>' +
             '    <span>券 <b id="amp-protect">—</b></span>' +
             '  </div>' +
             '  <div class="amp-row amp-meta">' +
             '    <span>结晶 <b id="amp-mono">—</b></span>' +
             '    <span>金币 <b id="amp-gold">—</b></span>' +
+            '    <span>保护 <b id="amp-protect-flag">—</b></span>' +
             '  </div>' +
             '  <div class="amp-row">' +
             '    <span class="amp-label">目标 +</span><input id="amp-target" type="number" min="1" max="20" class="amp-input" />' +
@@ -8535,8 +8545,11 @@ padding:6px;font-size:11px;line-height:1.6;overscroll-behavior:contain}
             '    <button type="button" id="amp-start" class="amp-btn amp-primary">开始增幅</button>' +
             '    <button type="button" id="amp-stop" class="amp-btn" disabled>停止</button>' +
             '  </div>' +
+            '  <div class="amp-row amp-actions">' +
+            '    <button type="button" id="amp-test" class="amp-btn">单点验证：点一次原生增幅</button>' +
+            '  </div>' +
             '  <div id="amp-log" class="amp-log"></div>' +
-            '  <div class="amp-tip">跟随当前打造/增幅页面；脚本通过接口强制使用保护券（券数只统计背包），不使用增幅券。到目标等级、粉碎、无券、材料/金币不足或手动停止即退出。关闭本面板会立即停止。</div>' +
+            '  <div class="amp-tip">目标 +N 到达即停止。单点验证会先确认保护券已勾选，再点击一次原生增幅按钮，只记录结果和消耗，不自动购买、不循环。停止/关闭面板都会立即停止并输出本次消耗清单。</div>' +
             '</div>';
         document.body.appendChild(panel);
         ampPanelEl = panel;
@@ -8578,6 +8591,8 @@ padding:6px;font-size:11px;line-height:1.6;overscroll-behavior:contain}
         targetInput.addEventListener('change', () => {
             ampState.target = ampClampInt(targetInput.value, ampState.target, 1, AMP_MAX_LEVEL);
             targetInput.value = ampState.target;
+            const targetEl = panel.querySelector('#amp-target-show');
+            if (targetEl) targetEl.textContent = '+' + ampState.target;
             ampSaveState();
         });
         intervalInput.addEventListener('change', () => {
@@ -8594,6 +8609,10 @@ padding:6px;font-size:11px;line-height:1.6;overscroll-behavior:contain}
             e.stopPropagation();
             if (ampRunning) ampStop(true, '已手动停止', 'amp-info');
         });
+        panel.querySelector('#amp-test').addEventListener('click', (e) => {
+            e.stopPropagation();
+            ampTestClick();
+        });
 
         panel.classList.toggle('amp-collapsed', !!ampState.collapsed);
         panel.querySelector('[data-amp="fold"]').textContent = ampState.collapsed ? '+' : '–';
@@ -8603,7 +8622,8 @@ padding:6px;font-size:11px;line-height:1.6;overscroll-behavior:contain}
     }
 
     function ampClosePanel() {
-        ampClearRuntime();
+        if (ampRunning) ampStop(true, '面板已关闭，自动增幅停止', 'amp-info');
+        else ampClearRuntime();
         if (ampPanelEl) ampPanelEl.remove();
         ampPanelEl = null;
         ampLogEl = null;
@@ -8629,9 +8649,204 @@ padding:6px;font-size:11px;line-height:1.6;overscroll-behavior:contain}
     }
 
     function ampStop(manual, reason, cls) {
+        const ctx = ampCtx;
         ampClearRuntime();
         if (reason) ampLog(reason, cls || (manual ? 'amp-info' : 'amp-err'));
         if (manual) showTip('自动增幅已停止');
+        if (ctx && ctx.startSnapshot) ampReportConsumption(ctx);
+    }
+
+    /** 读取当前金币/结晶/两种保护券，作为本次运行的消耗基线 */
+    async function ampSnapshot(cid) {
+        const [inv, ch] = await Promise.all([
+            ampGetAbs('/api/characters/' + cid + '/inventory'),
+            ampGetAbs('/api/characters/' + cid)
+        ]);
+        const list = inv.ok ? ((inv.data && inv.data.inventory) || []) : [];
+        const gold = ch.ok && ch.data && ch.data.character && ch.data.character.gold != null
+            ? Number(ch.data.character.gold) || 0 : ampStoreGold();
+        return {
+            ok: inv.ok,
+            gold: gold,
+            mono: ampCountItem(list, [AMP_MONO_ID]),
+            p8325: ampCountItem(list, [8325]),
+            p8326: ampCountItem(list, [8326])
+        };
+    }
+
+    function ampSpentText(start, end) {
+        const d = (a, b) => Math.max(0, (Number(a) || 0) - (Number(b) || 0));
+        const gold = d(start.gold, end.gold);
+        const mono = d(start.mono, end.mono);
+        const p5 = d(start.p8325, end.p8325);
+        const p6 = d(start.p8326, end.p8326);
+        return {
+            text: '金币 ' + gold.toLocaleString('zh-CN') + ' / 矛盾结晶 ' + mono
+                + ' / 保护券 ' + (p5 + p6) + '（青铜 ' + p5 + '，强化 ' + p6 + '）',
+            gold: gold, mono: mono, protect: p5 + p6, p8325: p5, p8326: p6
+        };
+    }
+
+    /** 无论正常达标、异常、手动停止还是关闭面板，都输出本次消耗清单 */
+    async function ampReportConsumption(ctx) {
+        if (!ctx || !ctx.startSnapshot) return;
+        const end = await ampSnapshot(ctx.cid);
+        if (!end || !end.ok) {
+            ampLog('本次消耗：结束库存读取失败，无法统计', 'amp-fail');
+            return;
+        }
+        const s = ampSpentText(ctx.startSnapshot, end);
+        const msg = '本次自动增幅结束（尝试 ' + (ctx.attempts || 0) + ' 次，当前 +'
+            + (ctx.currentLevel != null ? ctx.currentLevel : '?') + '）：消耗 ' + s.text;
+        ampLog(msg, 'amp-info');
+        if (!ampPanelEl || !ampPanelEl.isConnected) showTip('自动增幅已停止：' + s.text);
+    }
+
+    function ampIsVisibleEl(el) {
+        if (!el || !el.isConnected) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+    }
+
+    /** 在打造弹窗里找原生「增幅」按钮；找不到时把候选按钮带出来便于排查 */
+    function ampFindNativeAmplifyButton() {
+        const modal = document.querySelector('.craft-modal');
+        if (!modal) return { ok: false, error: '未找到打造弹窗 .craft-modal' };
+        const all = Array.prototype.slice.call(modal.querySelectorAll('button, [role="button"]'));
+        const cands = all.filter((b) => {
+            const t = (b.innerText || b.textContent || '').trim();
+            if (!/增幅/.test(t)) return false;
+            if (/自动增幅|停止增幅|单点验证/.test(t)) return false;
+            if (b.hasAttribute('data-dnf-auto-amp') || b.hasAttribute('data-dnf-amp-test')) return false;
+            if (b.getAttribute('role') === 'tab') return false;
+            return ampIsVisibleEl(b);
+        });
+        const labelOf = (b) => {
+            const t = (b.innerText || b.textContent || '').trim().replace(/\s+/g, ' ');
+            return (t || '(无文字)') + (b.disabled ? ' [禁用]' : '') + (b.className ? ' .' + String(b.className).split(/\s+/)[0] : '');
+        };
+        if (!cands.length) {
+            return {
+                ok: false,
+                error: '未找到原生增幅按钮',
+                buttons: all.filter(ampIsVisibleEl).map(labelOf).slice(0, 20)
+            };
+        }
+        const score = (b) => {
+            const t = (b.innerText || b.textContent || '').trim();
+            const cls = String(b.className || '');
+            const r = b.getBoundingClientRect();
+            let s = 0;
+            if (/确定|开始|执行/.test(t)) s += 4;
+            if (/btn|primary|main|confirm/i.test(cls)) s += 3;
+            if (b.closest('.curse-opts')) s -= 20;
+            if (b.closest('nav, .tabs, .tab, [role="tablist"]')) s -= 20;
+            s += Math.min(5, r.top / 160);       // 更靠下的操作按钮优先
+            s += Math.min(3, r.width / 80);
+            return s;
+        };
+        cands.sort((a, b) => score(b) - score(a));
+        return { ok: true, btn: cands[0], candidates: cands, labels: cands.map(labelOf) };
+    }
+
+    /** 单点验证前确认原生保护券已勾选，避免测试点击导致粉碎 */
+    async function ampEnsureProtectionChecked() {
+        const label = findCraftProtectLabel();
+        if (!label) return { ok: false, error: '未找到原生保护券选项，已取消点击' };
+        const isOn = () => {
+            if (label.querySelector('input[type="checkbox"]:checked, input[type="radio"]:checked, [aria-checked="true"]')) return true;
+            if (label.getAttribute('aria-checked') === 'true') return true;
+            return /(^|[\s_-])(checked|active|on|is-on)([\s_-]|$)/i.test(String(label.className || ''));
+        };
+        const hasControl = !!label.querySelector('input[type="checkbox"], input[type="radio"]')
+            || label.getAttribute('aria-checked') != null
+            || /(^|[\s_-])(checked|active|on|is-on)([\s_-]|$)/i.test(String(label.className || ''));
+        if (!hasControl) return { ok: false, error: '无法确认原生保护券勾选状态，已取消点击' };
+        if (!isOn()) {
+            try { label.click(); } catch (_) { }
+            await new Promise((r) => setTimeout(r, 250));
+        }
+        if (!isOn()) return { ok: false, error: '保护券未勾选，已取消点击（避免装备粉碎）' };
+        return { ok: true };
+    }
+
+    /** 单点验证：只点一次原生增幅，记录等级/文本变化和本次消耗，不循环、不自动购买 */
+    async function ampTestClick() {
+        if (ampTesting || ampRunning) return;
+        const cid = ampCharId();
+        if (!cid) { ampLog('请先进入一个角色页面（地址 #/game/<id>）', 'amp-err'); return; }
+        const panel = readAmpPanel();
+        if (!panel) { ampLog('请先在游戏里打开打造/增幅页面', 'amp-err'); return; }
+        if (!panel.ampMode) { ampLog('当前不是「增幅」页签，请切换到增幅', 'amp-err'); return; }
+        if (!panel.name) { ampLog('未识别到选中装备，请先点选装备', 'amp-err'); return; }
+        if (panel.level == null) { ampLog('未识别到当前增幅等级', 'amp-err'); return; }
+
+        const found = ampFindNativeAmplifyButton();
+        if (!found.ok) {
+            ampLog('单点验证失败：' + found.error, 'amp-err');
+            if (found.buttons && found.buttons.length) ampLog('弹窗内可见按钮：' + found.buttons.join(' | '), 'amp-info');
+            return;
+        }
+        const btn = found.btn;
+        if (found.labels && found.labels.length > 1) {
+            ampLog('候选原生按钮：' + found.labels.join(' | '), 'amp-info');
+        }
+        if (btn.disabled) { ampLog('原生增幅按钮当前为禁用状态，已取消点击', 'amp-err'); return; }
+
+        const beforeSnap = await ampSnapshot(cid);
+        if (!beforeSnap.ok) { ampLog('单点验证失败：读取开始库存失败', 'amp-err'); return; }
+        const beforeLevel = panel.level;
+        const beforeText = panel.text;
+        const beforeDisabled = !!btn.disabled;
+
+        ampTesting = true;
+        ampUpdateButtons();
+        ampLog('单点验证开始：装备「' + panel.name + '」 +' + beforeLevel
+            + '，点击原生按钮「' + ((btn.innerText || '').trim() || '增幅') + '」', 'amp-info');
+        try {
+            const prot = await ampEnsureProtectionChecked();
+            if (!prot.ok) { ampLog('单点验证中止：' + prot.error, 'amp-err'); return; }
+            // 勾选保护券可能触发 Vue 重渲染，重新找一次按钮，避免点到已脱离文档的旧节点
+            const found2 = ampFindNativeAmplifyButton();
+            const liveBtn = found2.ok ? found2.btn : btn;
+            if (liveBtn.disabled) { ampLog('勾选保护券后原生按钮仍禁用，已取消点击', 'amp-err'); return; }
+            try { liveBtn.click(); } catch (_) { liveBtn.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window })); }
+
+            const t0 = Date.now();
+            let settled = false;
+            while (Date.now() - t0 < 8000) {
+                await new Promise((r) => setTimeout(r, 300));
+                const p2 = readAmpPanel();
+                if (!p2) { settled = true; break; }
+                if (p2.level != null && p2.level !== beforeLevel) { settled = true; break; }
+                if (p2.text && p2.text !== beforeText
+                    && /粉碎|破坏|不足|无法增幅|失败|成功|保护券/.test(p2.text)) { settled = true; break; }
+                if (!liveBtn.isConnected || (!!liveBtn.disabled) !== beforeDisabled) { settled = true; break; }
+            }
+            await new Promise((r) => setTimeout(r, 350));
+            const after = readAmpPanel();
+            const afterLevel = after && after.level;
+            ampLog('单点结果：' + (settled ? '已检测到页面变化' : '8 秒内未检测到明显变化')
+                + '，等级 +' + beforeLevel + ' → ' + (afterLevel == null ? '?' : '+' + afterLevel),
+                settled ? 'amp-ok' : 'amp-fail');
+            if (after && after.text && after.text !== beforeText) {
+                const lines = after.text.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 10);
+                ampLog('弹窗文本：' + lines.join(' / '), 'amp-info');
+            }
+
+            const afterSnap = await ampSnapshot(cid);
+            if (afterSnap.ok) {
+                const s = ampSpentText(beforeSnap, afterSnap);
+                ampLog('本次单点消耗：' + s.text, 'amp-info');
+            } else {
+                ampLog('本次单点消耗：结束库存读取失败', 'amp-fail');
+            }
+        } catch (e) {
+            ampLog('单点验证异常：' + (e && e.message ? e.message : e), 'amp-err');
+        } finally {
+            ampTesting = false;
+            ampUpdateButtons();
+        }
     }
 
     /** 读取并粗判 dnf_idle_token（游戏登录后写入 localStorage）；非 JWT 时返回 unknown */
@@ -8757,6 +8972,8 @@ padding:6px;font-size:11px;line-height:1.6;overscroll-behavior:contain}
             ok: true,
             pool: pool,
             protect: ampCountItem(invList, AMP_PROTECT_IDS),
+            p8325: ampCountItem(invList, [8325]),
+            p8326: ampCountItem(invList, [8326]),
             mono: ampCountItem(invList, [AMP_MONO_ID]),
             gold: gold
         };
@@ -8824,6 +9041,16 @@ padding:6px;font-size:11px;line-height:1.6;overscroll-behavior:contain}
                 : pool.error);
             return false;
         }
+        if (!ctx.startSnapshot) {
+            ctx.startSnapshot = {
+                ok: true,
+                gold: pool.gold,
+                mono: pool.mono,
+                p8325: pool.p8325,
+                p8326: pool.p8326
+            };
+        }
+        if (ctx.attempts == null) ctx.attempts = 0;
         ampRenderStatus(readAmpPanel(), { protect: pool.protect, mono: pool.mono, gold: pool.gold });
         if (pool.protect <= 0) { ampStop(false, '无增幅保护券，已停止（避免装备粉碎）'); return false; }
         if (pool.mono <= 0) { ampStop(false, '矛盾结晶不足，已停止'); return false; }
@@ -8951,6 +9178,7 @@ padding:6px;font-size:11px;line-height:1.6;overscroll-behavior:contain}
         if (counts.mono <= 0) { ampStop(false, '矛盾结晶不足，已停止'); return; }
         if (counts.gold != null && Number(counts.gold) <= 0) { ampStop(false, '金币不足，已停止'); return; }
 
+        ctx.attempts = (ctx.attempts || 0) + 1;
         const res = await ampPost(ctx.cid, {
             instance_id: Number(ctx.instanceId),
             use_protection: true,
