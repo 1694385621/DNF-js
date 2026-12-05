@@ -1,8 +1,8 @@
 ﻿// ==UserScript==
 // @name         DNF挂机助手
 // @namespace    http://tampermonkey.net/
-// @version      6.14
-// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券低于10自动补到10后继续；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮）
+// @version      6.15
+// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮）
 // @author       You
 // @match        *://shileshihu.cn/*
 // @match        *://www.shileshihu.cn/*
@@ -265,7 +265,7 @@
     };
 
     /** 脚本版本（正文统一引用，升级只需改这里 + @version 元数据） */
-    const VERSION = '6.14';
+    const VERSION = '6.15';
 
     /**
      * 游戏接口 GET 统一超时（v5.90）
@@ -8393,7 +8393,7 @@
         return Math.max(min, Math.min(max, n));
     }
     function ampDefaultState() {
-        return { target: 15, interval: AMP_DEFAULT_INTERVAL, pos: null, collapsed: false };
+        return { target: 15, interval: AMP_DEFAULT_INTERVAL, protectThreshold: 10, pos: null, collapsed: false };
     }
     function ampLoadState() {
         const s = ampDefaultState();
@@ -8402,6 +8402,7 @@
             if (p && typeof p === 'object') {
                 s.target = ampClampInt(p.target, s.target, 1, AMP_MAX_LEVEL);
                 s.interval = ampClampInt(p.interval, s.interval, AMP_MIN_INTERVAL, AMP_MAX_INTERVAL);
+                s.protectThreshold = ampClampInt(p.protectThreshold, s.protectThreshold, 0, 999);
                 if (p.pos && Number.isFinite(p.pos.left) && Number.isFinite(p.pos.top)) {
                     s.pos = { left: p.pos.left, top: p.pos.top };
                 }
@@ -8479,6 +8480,7 @@ height:30px;min-width:32px;cursor:pointer;font-size:14px;line-height:1}
 #dnf-amp-panel.amp-below{width:100%!important;margin-top:10px;background:rgba(26,18,10,.72)!important;
 border:1px solid #5a4520!important;border-radius:8px!important;padding:8px 10px!important;box-sizing:border-box}
 #dnf-amp-panel.amp-below .amp-body{padding:0!important;gap:6px!important}
+#dnf-amp-panel.amp-below .amp-row{flex-wrap:wrap}
 #dnf-amp-panel.amp-below .amp-log{height:110px}
 #dnf-amp-panel.amp-below .amp-consume{background:#171006;border:1px solid #3a2a12;border-radius:6px;
 padding:6px;color:#ffd97a;font-size:11px;line-height:1.5}
@@ -8583,6 +8585,7 @@ padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowra
             '  </div>' +
             '  <div class="amp-row">' +
             '    <span class="amp-label">目标 +</span><input id="amp-target" type="number" min="1" max="20" class="amp-input" />' +
+            '    <span class="amp-label amp-gap">青铜补到</span><input id="amp-protect-threshold" type="number" min="0" max="999" class="amp-input" title="青铜券低于该数量时自动补到该数量；填 0 关闭自动补券" />' +
             '    <span class="amp-label amp-gap">间隔</span><input id="amp-interval" type="number" min="300" step="100" class="amp-input amp-w" />' +
             '    <button type="button" data-amp="refresh" class="amp-btn" style="flex:0 0 auto;padding:4px 10px">刷新</button>' +
             '  </div>' +
@@ -8597,7 +8600,7 @@ padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowra
             '  </div>' +
             '  <div id="amp-consume" class="amp-consume">本次消耗：—</div>' +
             '  <div id="amp-log" class="amp-log"></div>' +
-            '  <div class="amp-tip">目标 +N 到达即停止。青铜券低于 10 张会自动补到 10 张后继续，不会购买后停止。单点验证会先确认保护券再点击一次原生按钮。任何原因停止都会在这里输出本次消耗。</div>' +
+            '  <div class="amp-tip">目标 +N 到达即停止。青铜券低于设定值会自动补到该值后继续，不会购买后停止；填 0 关闭自动补券。单点验证会先确认保护券再点击一次原生按钮。任何原因停止都会在这里输出本次消耗。</div>' +
             '</div>';
         modal.appendChild(panel);
         ampPanelEl = panel;
@@ -8611,8 +8614,10 @@ padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowra
 
         const targetInput = panel.querySelector('#amp-target');
         const intervalInput = panel.querySelector('#amp-interval');
+        const thresholdInput = panel.querySelector('#amp-protect-threshold');
         targetInput.value = ampState.target;
         intervalInput.value = ampState.interval;
+        thresholdInput.value = ampState.protectThreshold;
 
         panel.querySelector('[data-amp="refresh"]').addEventListener('click', (e) => {
             e.stopPropagation();
@@ -8628,6 +8633,11 @@ padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowra
             ampState.interval = ampClampInt(intervalInput.value, ampState.interval, AMP_MIN_INTERVAL, AMP_MAX_INTERVAL);
             intervalInput.value = ampState.interval;
             if (ampCtx) ampCtx.interval = ampState.interval;
+            ampSaveState();
+        });
+        thresholdInput.addEventListener('change', () => {
+            ampState.protectThreshold = ampClampInt(thresholdInput.value, ampState.protectThreshold, 0, 999);
+            thresholdInput.value = ampState.protectThreshold;
             ampSaveState();
         });
         panel.querySelector('#amp-test').addEventListener('click', (e) => {
@@ -8748,7 +8758,7 @@ padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowra
     async function ampBuyBronze(cid, count) {
         const store = getGameStore();
         if (!store) return { ok: false, error: '未找到游戏状态，无法自动购买' };
-        const n = Math.max(1, Math.min(10, Number(count) || 10));
+        const n = Math.max(1, Math.min(999, Number(count) || 10));
         const beforeInv = await ampGetAbs('/api/characters/' + cid + '/inventory');
         const beforeList = beforeInv.ok ? ((beforeInv.data && beforeInv.data.inventory) || []) : [];
         const before = ampCountItem(beforeList, [8325]);
@@ -8768,14 +8778,17 @@ padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowra
         return { ok: true, count: after, bought: after - before };
     }
 
-    /** 青铜券低于 10 张时补到 10 张；返回 bought 供调用方继续执行 */
+    /** 青铜券低于自定义阈值时补到该阈值；返回 bought 供调用方继续执行 */
     async function ampTopUpBronze(cid, current) {
         const cur = Math.max(0, Number(current) || 0);
-        if (cur >= 10) return { ok: true, bought: 0, count: cur };
-        const need = 10 - cur;
+        const threshold = ampClampInt(ampState.protectThreshold, 10, 0, 999);
+        if (threshold <= 0 || cur >= threshold) {
+            return { ok: true, bought: 0, count: cur, threshold: threshold };
+        }
+        const need = threshold - cur;
         const buy = await ampBuyBronze(cid, need);
         if (!buy.ok) return buy;
-        return { ok: true, bought: buy.bought, count: buy.count };
+        return { ok: true, bought: buy.bought, count: buy.count, threshold: threshold };
     }
 
     function ampSpentText(start, end) {
@@ -8907,11 +8920,11 @@ padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowra
 
         let beforeSnap = await ampSnapshot(cid);
         if (!beforeSnap.ok) { ampLog('单点验证失败：读取开始库存失败', 'amp-err'); return; }
-        if (beforeSnap.p8325 <= 0 && beforeSnap.p8326 <= 0) {
-            ampLog('无保护券，尝试自动购买青铜增幅保护券 ×10…', 'amp-info');
-            const buy = await ampBuyBronze(cid, 10);
-            if (!buy.ok) { ampLog('自动补券失败：' + buy.error, 'amp-err'); return; }
-            ampLog('已自动购买青铜增幅保护券，当前 ' + buy.count + ' 张', 'amp-info');
+        if (ampState.protectThreshold > 0 && beforeSnap.p8325 < ampState.protectThreshold) {
+            ampLog('青铜券低于 ' + ampState.protectThreshold + '，尝试自动补到该值…', 'amp-info');
+            const top = await ampTopUpBronze(cid, beforeSnap.p8325);
+            if (!top.ok) { ampLog('自动补券失败：' + top.error, 'amp-err'); return; }
+            if (top.bought) ampLog('已补充青铜券 ' + top.bought + ' 张，当前 ' + top.count + ' 张', 'amp-info');
             beforeSnap = await ampSnapshot(cid);
             if (!beforeSnap.ok) { ampLog('单点验证失败：补券后读取库存失败', 'amp-err'); return; }
         }
@@ -9375,12 +9388,13 @@ padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowra
             const ok = await ampResolveTarget(gen);
             if (!ok || gen !== ampRunGen) return;
         }
-        if (counts.p8325 < 10) {
+        const protectThreshold = ampClampInt(ampState.protectThreshold, 10, 0, 999);
+        if (protectThreshold > 0 && counts.p8325 < protectThreshold) {
             const top = await ampTopUpBronze(ctx.cid, counts.p8325);
             if (gen !== ampRunGen) return;
             if (!top.ok) { ampStop(false, '青铜券不足且自动补充失败：' + top.error); return; }
             if (top.bought) {
-                ampLog('青铜券不足 10，已补充 ' + top.bought + ' 张，当前 ' + top.count + ' 张，继续增幅', 'amp-info');
+                ampLog('青铜券低于 ' + protectThreshold + '，已补充 ' + top.bought + ' 张，当前 ' + top.count + ' 张，继续增幅', 'amp-info');
                 if (ctx.startSnapshot) ctx.startSnapshot.p8325 = (ctx.startSnapshot.p8325 || 0) + top.bought;
                 counts.p8325 = top.count;
                 counts.protect += top.bought;
@@ -9496,11 +9510,14 @@ padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowra
 
         const target = ampClampInt(ampPanelEl.querySelector('#amp-target').value, ampState.target, 1, AMP_MAX_LEVEL);
         const interval = ampClampInt(ampPanelEl.querySelector('#amp-interval').value, ampState.interval, AMP_MIN_INTERVAL, AMP_MAX_INTERVAL);
+        const threshold = ampClampInt(ampPanelEl.querySelector('#amp-protect-threshold').value, ampState.protectThreshold, 0, 999);
         ampState.target = target;
         ampState.interval = interval;
+        ampState.protectThreshold = threshold;
         ampSaveState();
         ampPanelEl.querySelector('#amp-target').value = target;
         ampPanelEl.querySelector('#amp-interval').value = interval;
+        ampPanelEl.querySelector('#amp-protect-threshold').value = threshold;
 
         if (panel.level >= target) {
             ampLog('当前 +' + panel.level + ' 已达目标 +' + target, 'amp-ok');
