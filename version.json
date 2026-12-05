@@ -1,1 +1,1 @@
-{"version":"5.99","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"整合自动增幅：HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；增加停止重启并发防护、同名装备唯一匹配、材料预检和登录凭据过期提示。"}
+﻿{"version":"6.09","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"以 6.08 为底稿整合自动增幅：HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示。更新检查改为多源取最高版本，避免代理缓存旧版本导致不弹更新。"}
