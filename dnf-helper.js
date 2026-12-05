@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         DNF挂机助手
 // @namespace    http://tampermonkey.net/
-// @version      6.08
-// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。
+// @version      5.99
+// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 屏蔽游戏自带挂机浮窗（可开关）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（161 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）+ 自动增幅（跟随打造/增幅页面：识别选中装备与当前等级，强制保护券，到目标等级/粉碎/无券/材料不足自动停止；含停止重启并发防护、同名装备唯一匹配校验、原生自动增幅冲突提示）。
 // @author       You
 // @match        *://shileshihu.cn/*
 // @match        *://www.shileshihu.cn/*
@@ -194,7 +194,7 @@
     function renderSettingsPanel() {
         if(!settingsPanelEl?.isConnected)return;
         const body=settingsPanelEl.querySelector('.dnf-settings-body');
-        const options=[['功能栏下移','relocateTabsAfterSettlement','功能栏放到最近结算下方'],['特性技能过滤','hideUnlearnedSkills','只显示已学前置的特性'],['装备拥有数量','showOwnedCounts','装备角标：红=背包，蓝=仓库'],['统一 UI 主题','uiTheme','深色底、金色边框'],['诊断信息','debugHud','显示血条同步状态'],['启动时自动检查更新','autoCheckUpdate','读 version.json，只提示不自动安装']];
+        const options=[['屏蔽挂机浮窗','hideGameAssistant','隐藏游戏原生挂机浮窗/折叠球（可恢复）'],['功能栏下移','relocateTabsAfterSettlement','功能栏放到最近结算下方'],['特性技能过滤','hideUnlearnedSkills','只显示已学前置的特性'],['统一 UI 主题','uiTheme','深色底、金色边框'],['诊断信息','debugHud','显示血条同步状态'],['启动时自动检查更新','autoCheckUpdate','读 version.json，只提示不自动安装']];
         body.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:8px">'+options.map(args=>'<div style="padding:8px 10px;border:1px solid #56422f;border-radius:8px;background:#2b2118">'+renderSettingsRow(...args)+'</div>').join('')+'</div>'+(moduleLayoutMode()!=='desktop'?'<div style="margin-top:12px">'+renderModuleOrderRows()+'</div>':'')+renderUpdateBlock();
         body.querySelectorAll('[data-setkey]').forEach(el=>{el.setAttribute('role','switch');el.tabIndex=0;el.setAttribute('aria-checked',String(CONFIG[el.dataset.setkey]));el.setAttribute('aria-label',options.find(o=>o[1]===el.dataset.setkey)[0]);el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();el.click();}});});
         bindSettingsToggles(body);
@@ -251,8 +251,9 @@
         moduleOrder: ['char', 'status', 'dungeon', 'settle', 'log', 'tabs'],
         // 特性技能按前置主动/被动是否已学过滤（主动/被动面板始终全部显示）
         hideUnlearnedSkills: true,
-        // v6.07：背包/仓库装备角标显示拥有数量（红=背包件数，蓝=仓库件数）
-        showOwnedCounts: true,
+        // 屏蔽游戏自带的「挂机助手」悬浮窗/页面（含折叠后的圆球）；默认开启，
+        // 关闭则恢复显示。仅用 CSS 隐藏，不影响游戏逻辑与收益。
+        hideGameAssistant: true,
         // 统一游戏 UI 风格：深底 + 金边 + 圆角（与背包标签行一致）
         uiTheme: true,
         // v5.81：启动后自动联网检查更新（只提示，不下载执行脚本）。默认开启。
@@ -263,7 +264,7 @@
     };
 
     /** 脚本版本（正文统一引用，升级只需改这里 + @version 元数据） */
-    const VERSION = '6.08';
+    const VERSION = '5.99';
 
     /**
      * 游戏接口 GET 统一超时（v5.90）
@@ -285,7 +286,7 @@
     /**
      * 可持久化的用户设置白名单（只存这些，其它运行期配置不写盘）。
      */
-    const SETTING_KEYS = ['relocateTabsAfterSettlement', 'hudCorner', 'hudPos', 'hudDock', 'uiTheme', 'debugHud', 'moduleOrder', 'hideUnlearnedSkills', 'showOwnedCounts', 'hudCollapsed', 'autoCheckUpdate'];
+    const SETTING_KEYS = ['relocateTabsAfterSettlement', 'hudCorner', 'hudPos', 'hudDock', 'uiTheme', 'debugHud', 'moduleOrder', 'hideUnlearnedSkills', 'hideGameAssistant', 'hudCollapsed', 'autoCheckUpdate'];
 
     /** 可自定义上下顺序的六大模块（v5.95：按栏分组；v5.98：功能框并入中栏） */
     const MODULE_DEFS = [
@@ -411,9 +412,6 @@
      */
     function softReloadScriptRuntime() {
         log('[软重置] 清除所有运行时状态（视作页面刷新）');
-
-        // 角色切换后，原生挂机助手恢复到默认隐藏；不放行上一次打开的面板
-        try { document.documentElement.classList.remove('dnf-show-native-assist'); } catch (_) {}
 
         // --- Store 缓存 ---
         _cachedGameStore = null;
@@ -803,43 +801,13 @@
         });
     }
 
-    /** 游戏自带的「挂机助手」光标/悬浮面板默认隐藏（仅 CSS，不改原生 DOM 结构） */
-    let gameAssistRevealAt = 0;
+    /** 显示 / 隐藏游戏自带的「挂机助手」悬浮窗（含折叠球） */
     function applyGameAssistantVisibility() {
         const root = document.documentElement;
-        if (!root) return;
-        if (!root.classList.contains('dnf-hide-game-assist')) {
-            root.classList.add('dnf-hide-game-assist');
+        const want = !!CONFIG.hideGameAssistant;
+        if (root && root.classList.contains('dnf-hide-game-assist') !== want) {
+            root.classList.toggle('dnf-hide-game-assist', want);
         }
-        // 原生面板已收起或组件被卸载后撤销放行，保证重新挂载时仍默认隐藏
-        if (root.classList.contains('dnf-show-native-assist') &&
-            !document.querySelector('.assist.panel') &&
-            Date.now() - gameAssistRevealAt > 1500) {
-            root.classList.remove('dnf-show-native-assist');
-        }
-    }
-
-    /**
-     * 插件内的替代入口：效果等同点击原生挂机助手光球。
-     * 原生光球（.assist-dot）的 onClick 会把 dnf_assistant_hide_<charId> 置 0 并展开面板；
-     * 这里优先直接调用原生节点的 click()，复用同一套逻辑，不另写开面板代码。
-     * 若面板已处于展开态（原生默认状态、尚未收成光球），最终状态本就与点击光球一致，只需放行显示。
-     */
-    function openGameAssistantPanel() {
-        const root = document.documentElement;
-        if (!root) return false;
-        gameAssistRevealAt = Date.now();
-        const dot = document.querySelector('.assist-dot');
-        if (dot) {
-            root.classList.add('dnf-show-native-assist');
-            dot.click();   // 原生节点的点击处理：hide=0 + 展开面板
-            return true;
-        }
-        if (document.querySelector('.assist.panel')) {
-            root.classList.add('dnf-show-native-assist');
-            return true;
-        }
-        return false;
     }
 
     // 安装 fetch 拦截器（必须在游戏加载前生效，脚本 @run-at document-start）
@@ -1485,7 +1453,7 @@
         logBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleLogViewer(); });
         // v5.83：装备图鉴按钮（紧挨日志按钮，沿用同一套圆形图标样式）
         const atlasBtn = document.createElement('span');
-        atlasBtn.title = '装备图鉴（神器 / 史诗 / 传说）';
+        atlasBtn.title = '史诗图鉴（装备查询）';
         atlasBtn._colorStyle = 'color:#ffd76b';
         atlasBtn.style.cssText = btnBase + atlasBtn._colorStyle;
         atlasBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" ' +
@@ -1496,6 +1464,14 @@
             '</svg>';
         applyHover(atlasBtn);
         atlasBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleEquipAtlas(); });
+        // v5.99：自动增幅入口（原独立油猴脚本并入，面板内完成识别/开始/停止）
+        const ampBtn = document.createElement('span');
+        ampBtn.title = '自动增幅（跟随打造/增幅页面）';
+        ampBtn._colorStyle = 'color:#ffb84d';
+        ampBtn.style.cssText = btnBase + ampBtn._colorStyle + ';font-size:11px;font-weight:700';
+        ampBtn.textContent = '增';
+        applyHover(ampBtn);
+        ampBtn.addEventListener('click', (e) => { e.stopPropagation(); ampTogglePanel(); });
         // 重置按钮
         const resetBtn = document.createElement('span');
         resetBtn.title = '点击重置统计';
@@ -1532,6 +1508,7 @@
         applyHover(toggleSpan);
         rightGroup.appendChild(logBtn);
         rightGroup.appendChild(atlasBtn);
+        rightGroup.appendChild(ampBtn);
         rightGroup.appendChild(resetBtn);
         rightGroup.appendChild(gearBtn);
         rightGroup.appendChild(toggleSpan);
@@ -1544,9 +1521,9 @@
             hudEl.dataset.hudCollapsed = hudCollapsed ? '1' : '0';
             toggleSpan.textContent = hudCollapsed ? '+' : '—';
             // 折叠时隐藏其余按钮（只留「+」），展开时恢复
-            [logBtn, atlasBtn, resetBtn, gearBtn, toggleSpan].forEach((el, i) => {
+            [logBtn, atlasBtn, ampBtn, resetBtn, gearBtn, toggleSpan].forEach((el, i) => {
                 el.style.cssText = btnBase + (el._colorStyle || '') +
-                    (hudCollapsed && i < 4 ? ';display:none !important' : '');
+                    (hudCollapsed && i < 5 ? ';display:none !important' : '');
             });
             hudEl.style.minWidth = '0';
             hudEl.style.padding = '0';
@@ -1713,19 +1690,6 @@
         if (CONFIG.debugHud && bloodBarStatusText) {
             lines.push('血条同步: <span style="color:#8ecaff">' + escHtml(bloodBarStatusText) + '</span>');
         }
-        // 挂机页自己的设置区（v6.04 起独立；v6.06 光球改为默认隐藏 + 插件替代入口）
-        lines.push('<div style="border-top:1px dashed rgba(255,184,77,0.25);margin:6px 0 4px"></div>');
-        lines.push('<div style="font-size:11px;color:#a79070;margin-bottom:2px">挂机页设置</div>');
-        lines.push('<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin:3px 0">' +
-            '<div style="flex:1;min-width:0">' +
-                '<div style="font-size:12px;color:#ffd76b">打开游戏挂机面板</div>' +
-                '<div style="font-size:10px;color:#a79070">等同点击游戏原挂机助手光球</div>' +
-            '</div>' +
-            '<button type="button" data-open-game-assist="1" style="flex:0 0 auto;min-width:52px;min-height:28px;' +
-                'padding:0 10px;border-radius:6px;border:1px solid rgba(255,184,77,0.5);' +
-                'background:rgba(255,184,77,0.14);color:#ffd76b;font:12px/1 Microsoft YaHei,sans-serif;' +
-                'cursor:pointer">打开</button>' +
-            '</div>');
 
         const html = lines.join('<br>');
         if (html === hudLastHtml) return;   // 内容没变：不重建 DOM，保住滚动位置与点击态
@@ -1836,6 +1800,10 @@
                     if (CONFIG[k]) relocateTabsAfterSettlement();
                     else resetTabsPlacement();
                 }
+                if (k === 'hideGameAssistant') {
+                    // 立即生效：给 <html> 加/去类，CSS 同时隐藏展开面板与折叠球
+                    applyGameAssistantVisibility();
+                }
                 if (k === 'uiTheme') {
                     // 立即生效：整块移除 / 重新注入主题样式
                     applyUiTheme();
@@ -1843,15 +1811,6 @@
                 renderHud();
                 renderSettingsPanel();
                 showTip((CONFIG[k] ? '已开启' : '已关闭') + ': ' + k);
-            });
-        });
-
-        // 挂机页设置：「打开游戏挂机面板」替代入口（等同点击原生光球）
-        root.querySelectorAll('[data-open-game-assist]').forEach(el => {
-            el.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const ok = openGameAssistantPanel();
-                showTip(ok ? '已打开游戏挂机助手' : '游戏挂机助手未就绪，请稍后再试');
             });
         });
 
@@ -2855,23 +2814,9 @@
             '.dnf-epic-close{margin-top:12px;width:100%;padding:8px;border:none;border-radius:8px;' +
                 'cursor:pointer;font-family:inherit;font-size:13px;font-weight:800;color:#3a2500;' +
                 'background:linear-gradient(90deg,#ffd84a,#ff9d00);box-shadow:0 0 12px #ffb84a}',
-            // ===== 隐藏游戏自带的「挂机助手」光标（光球）与悬浮面板 =====
-            // 默认全部隐藏；插件按钮点击原生光球后，再放行原生面板显示。
+            // ===== 隐藏游戏自带的「挂机助手」悬浮窗（展开面板 + 折叠球）=====
             '.dnf-hide-game-assist .assist,' +
-            '.dnf-hide-game-assist .assist-collapsed,' +
-            '.dnf-hide-game-assist .assist-dot{display:none !important}',
-            '.dnf-show-native-assist .assist.panel{display:block !important}',
-            // ===== v6.07：装备拥有数量角标（红=背包件数，蓝=仓库件数，0 显示灰色）=====
-            // 只在背包/仓库装备格子上挂 data-dnf-own-* 属性，不动物品节点结构。
-            '.bag-slot[data-dnf-own-bag]::after,.bag-slot[data-dnf-own-wh]::before{' +
-                'position:absolute;right:1px;z-index:6;min-width:13px;height:13px;padding:0 2px;' +
-                'box-sizing:border-box;border-radius:7px;color:#fff;' +
-                'font:700 10px/13px "Microsoft YaHei",system-ui,sans-serif;text-align:center;' +
-                'pointer-events:none;text-shadow:0 1px 2px #000;box-shadow:0 1px 3px #000a}',
-            '.bag-slot[data-dnf-own-bag]::after{content:attr(data-dnf-own-bag);top:16px;background:#e11d2e}',
-            '.bag-slot[data-dnf-own-wh]::before{content:attr(data-dnf-own-wh);top:31px;background:#2563eb}',
-            '.bag-slot[data-dnf-own-bag="0"]::after,' +
-            '.bag-slot[data-dnf-own-wh="0"]::before{background:#4b5563;color:#cbd5e1;opacity:.6;box-shadow:none}',
+            '.dnf-hide-game-assist .assist-collapsed{display:none !important}',
             // ===== 移动端六大模块自定义排序 =====
             '@media (max-width:760px){' +
                 '.main.dnf-mod-stack{grid-template-columns:1fr !important;' +
@@ -3071,14 +3016,8 @@
             } catch (e) {
                 log('移动功能栏失败（可能被游戏重渲染覆盖）', e);
             }
-        } else if (moduleLayoutMode() === 'tablet') {
-            // v6.01：平板下功能框的父节点由 applyModuleOrder / syncTabletTabsParent
-            // 统一管理（临时放进 .center-col 参与栏内排序）。这里必须直接返回，
-            // 否则本函数与它每 1.2 秒把 .right-col 在 .main 与 .center-col 之间
-            // 来回搬一次，输入框子树被反复摘挂，虚拟键盘刚弹出就会立刻收起。
-            return;
         } else {
-            // 桌面：还原为 .main 的第三个栅格列
+            // 桌面/平板：还原为 .main 的第三个栅格列
             if (rightCol.parentElement === main) return; // 已还原
             try {
                 main.appendChild(rightCol);
@@ -3229,247 +3168,6 @@
     }
 
     /* ============================================================
-     * v6.03：打造页保护券「购买」入口 + 插件内购买面板
-     * ------------------------------------------------------------
-     * 数据源：GET /api/characters/{id}/material-shop
-     *   { gold, shop: [{ item_id, name, price, owned, desc }] }
-     * 购买：POST /api/characters/{id}/material-buy { item_id, count }
-     * 只列商城里的 3 个保护券（8050 装备强化 / 8325 青铜增幅 / 8326 强化增幅），
-     * 名称与价格全部取接口实际值；金币不足或价格异常时置灰并写明原因。
-     * 不跳转游戏商城页面，购买后刷新背包与角色金币。
-     * ============================================================ */
-    const PROTECT_BUY_IDS = [8050, 8325, 8326];
-    let _craftProtectBtn = null;
-    let _protectBuyMask = null;
-    let _protectBuyBusy = false;
-
-    function findCraftProtectLabel() {
-        const masks = document.querySelectorAll('.modal-mask');
-        for (const m of masks) {
-            if ((m.textContent || '').indexOf('打造') === -1) continue;
-            const opts = m.querySelector('.curse-opts');
-            if (!opts) continue;
-            const label = Array.prototype.find.call(opts.querySelectorAll('label'),
-                l => /保护券/.test(l.textContent || ''));
-            if (label) return label;
-        }
-        return null;
-    }
-
-    function applyCraftProtectBuyButton() {
-        const label = findCraftProtectLabel();
-        if (!label) {
-            if (_craftProtectBtn) { _craftProtectBtn.remove(); _craftProtectBtn = null; }
-            return;
-        }
-        let btn = label.parentElement.querySelector('[data-dnf-protect-buy]');
-        if (!btn) {
-            btn = document.createElement('button');
-            btn.type = 'button';
-            btn.setAttribute('data-dnf-protect-buy', '1');
-            btn.textContent = '购买';
-            btn.title = '打开插件内的保护券购买面板（不跳转游戏商城）';
-            btn.style.cssText = 'margin-left:6px;padding:2px 8px;border-radius:4px;cursor:pointer;' +
-                'border:1px solid #9b7645;background:#2a2118;color:#ffd794;font:12px/1.5 Microsoft YaHei,sans-serif';
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                const store = getGameStore();
-                if (!store) { showTip('未找到游戏状态，无法购买'); return; }
-                openProtectBuyPanel(store);
-            });
-            label.insertAdjacentElement('afterend', btn);
-        }
-        _craftProtectBtn = btn;
-    }
-
-    function closeProtectBuyPanel() {
-        if (_protectBuyMask && _protectBuyMask.parentNode) _protectBuyMask.parentNode.removeChild(_protectBuyMask);
-        _protectBuyMask = null;
-    }
-
-    function protectBuyRow(item, state) {
-        const row = document.createElement('div');
-        row.setAttribute('data-dnf-protect-row', String(item.item_id));
-        row.style.cssText = 'border:1px solid #3f3123;border-radius:6px;background:#1a130c;padding:8px 10px;margin-bottom:8px';
-        const head = document.createElement('div');
-        head.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap';
-        const name = document.createElement('div');
-        name.textContent = item.name;
-        name.style.cssText = 'color:#ffd794;font-weight:700;font-size:13px';
-        const owned = document.createElement('div');
-        owned.className = 'dnf-protect-owned';
-        owned.textContent = '持有 ' + (Number(item.owned) || 0);
-        owned.style.cssText = 'color:#baa78e;font-size:12px';
-        head.append(name, owned);
-
-        const price = document.createElement('div');
-        price.style.cssText = 'color:#c8b593;font-size:12px;margin:4px 0 6px';
-        price.textContent = '价格 ' + (Number(item.price) || 0).toLocaleString('zh-CN') + ' 金币 / 个';
-
-        const ctl = document.createElement('div');
-        ctl.className = 'dnf-qty-row';
-        ctl.style.margin = '0';
-        const qtyLabel = document.createElement('span');
-        qtyLabel.className = 'dnf-qty-label';
-        qtyLabel.textContent = '数量';
-        const input = document.createElement('input');
-        input.className = 'dnf-qty-input';
-        input.type = 'number';
-        input.min = '1';
-        input.max = '99';
-        input.step = '1';
-        input.value = '1';
-        input.style.width = '80px';
-        const buy = document.createElement('button');
-        buy.type = 'button';
-        buy.className = 'dnf-qty-ok';
-        buy.textContent = '购买';
-        const msg = document.createElement('div');
-        msg.className = 'dnf-qty-msg';
-        ctl.append(qtyLabel, input, buy);
-
-        const clampQty = () => {
-            let n = parseInt(input.value, 10);
-            if (!Number.isFinite(n) || n < 1) n = 1;
-            if (n > 99) n = 99;
-            input.value = String(n);
-            return n;
-        };
-        const refreshAfford = () => {
-            const n = clampQty();
-            const total = (Number(item.price) || 0) * n;
-            const gold = Number(state.gold) || 0;
-            const badPrice = !(Number(item.price) > 0);
-            const short = gold < total;
-            buy.disabled = badPrice || short || _protectBuyBusy;
-            buy.textContent = '购买' + (n > 1 ? ' ×' + n : '');
-            msg.classList.remove('is-err');
-            if (badPrice) msg.textContent = '该保护券当前不可购买（价格异常）';
-            else if (short) msg.textContent = '金币不足：需 ' + total.toLocaleString('zh-CN')
-                + '，持有 ' + gold.toLocaleString('zh-CN');
-            else msg.textContent = '合计 ' + total.toLocaleString('zh-CN') + ' 金币';
-            if (badPrice || short) msg.classList.add('is-err');
-        };
-        input.addEventListener('input', () => { if (String(input.value || '').trim()) refreshAfford(); });
-        input.addEventListener('change', refreshAfford);
-        buy.addEventListener('click', async () => {
-            if (_protectBuyBusy) return;
-            const n = clampQty();
-            const total = (Number(item.price) || 0) * n;
-            if (!(Number(item.price) > 0)) return;
-            if ((Number(state.gold) || 0) < total) { refreshAfford(); return; }
-            _protectBuyBusy = true;
-            buy.disabled = true;
-            input.disabled = true;
-            buy.textContent = '购买中…';
-            msg.classList.remove('is-err');
-            msg.textContent = '';
-            try {
-                await postCharacterApi(state.store, 'material-buy',
-                    { item_id: Number(item.item_id), count: n }, 15000, '购买失败');
-                showTip('已购买 ' + item.name + ' ×' + n);
-                try { if (typeof state.store.loadInventory === 'function') await state.store.loadInventory(); } catch (_) {}
-                try { if (typeof state.store.refreshSettle === 'function') await state.store.refreshSettle(); } catch (_) {}
-                _protectBuyBusy = false;
-                state.reload();
-            } catch (err) {
-                msg.textContent = (err && err.message) ? err.message : '购买失败，请稍后重试';
-                msg.classList.add('is-err');
-                buy.disabled = false;
-                input.disabled = false;
-                _protectBuyBusy = false;
-                refreshAfford();
-            }
-        });
-        refreshAfford();
-        row.append(head, price, ctl, msg);
-        return row;
-    }
-
-    function openProtectBuyPanel(store) {
-        closeProtectBuyPanel();
-        const mask = document.createElement('div');
-        mask.className = 'dnf-qty-mask';
-        mask.setAttribute('data-dnf-protect-buy-panel', '1');
-        _protectBuyMask = mask;
-        const panel = document.createElement('div');
-        panel.className = 'dnf-qty-panel';
-        panel.style.width = 'min(460px,calc(100vw - 32px))';
-        const title = document.createElement('div');
-        title.className = 'dnf-qty-title';
-        title.textContent = '保护券购买';
-        const sub = document.createElement('div');
-        sub.className = 'dnf-qty-sub';
-        sub.textContent = '读取商城材料中…';
-        const body = document.createElement('div');
-        const foot = document.createElement('div');
-        foot.className = 'dnf-qty-actions';
-        const close = document.createElement('button');
-        close.type = 'button';
-        close.className = 'dnf-qty-cancel';
-        close.textContent = '关闭';
-        close.addEventListener('click', closeProtectBuyPanel);
-        foot.append(close);
-        mask.addEventListener('click', (e) => { if (e.target === mask) closeProtectBuyPanel(); });
-        panel.addEventListener('click', (e) => e.stopPropagation());
-        panel.append(title, sub, body, foot);
-        mask.appendChild(panel);
-        document.body.appendChild(mask);
-
-        const state = {
-            store,
-            gold: 0,
-            reload: async () => {
-                body.textContent = '读取中…';
-                let data = null;
-                try {
-                    const charId = store.charId ? store.charId.value : null;
-                    data = await fetchJson('/api/characters/' + charId + '/material-shop');
-                } catch (err) {
-                    body.textContent = '';
-                    const e = document.createElement('div');
-                    e.className = 'dnf-qty-msg';
-                    e.style.color = '#ff9a9a';
-                    e.textContent = '读取商城材料失败：' + (err && err.message ? err.message : '未知错误');
-                    body.append(e);
-                    return;
-                }
-                const shop = Array.isArray(data && data.shop) ? data.shop : [];
-                state.gold = Number(data && data.gold) || 0;
-                sub.textContent = '商城材料 · 金币支付 · 当前金币 ' + state.gold.toLocaleString('zh-CN');
-                let rows = shop.filter(x => x && PROTECT_BUY_IDS.indexOf(Number(x.item_id)) !== -1);
-                if (!rows.length) rows = shop.filter(x => x && /保护券/.test(x.name || ''));
-                body.textContent = '';
-                if (!rows.length) {
-                    const e = document.createElement('div');
-                    e.className = 'dnf-qty-msg';
-                    e.textContent = '商城材料中没有找到保护券。';
-                    body.append(e);
-                    return;
-                }
-                const enhance = rows.filter(x => Number(x.item_id) === 8050);
-                const amplify = rows.filter(x => Number(x.item_id) !== 8050);
-                const section = (label, items) => {
-                    if (!items.length) return;
-                    const h = document.createElement('div');
-                    h.textContent = label;
-                    h.style.cssText = 'color:#ffd794;font-weight:700;font-size:13px;margin:2px 0 6px';
-                    body.append(h);
-                    items.forEach(x => body.append(protectBuyRow(x, state)));
-                };
-                section('强化保护券', enhance);
-                section('增幅保护券', amplify);
-                const tip = document.createElement('div');
-                tip.className = 'dnf-qty-msg';
-                tip.textContent = '购买后金币与持有数会立即刷新；不跳转游戏商城页面。';
-                body.append(tip);
-            }
-        };
-        state.reload();
-    }
-
-    /* ============================================================
      * 物品详情「存仓」按钮（v5.68）
      *
      * 需求：背包【装备】/【材料】标签的物品详情弹窗里能直接存入共享仓库。
@@ -3488,19 +3186,28 @@
     /* v5.91：详情页「分解」按钮的请求节流，避免连点并发 */
     let _decomposeBusy = false;
 
-    // v6.03：与游戏 warehouse-deposit-batch 的 du 过滤保持一致（这四件不参与存入）
-    const DEPOSIT_EXCLUDED_IDS = new Set([1, 690000111, 202, 2660417]);
-
-    // v6.03：药剂等消耗品的详情接口不带 count（返回 0），实际持有数在 detailInInventory 里
-    function detailStackCount(store, item) {
-        const inBag = store && store.detailInInventory ? store.detailInInventory.value : null;
-        const n = Number(inBag && inBag.count);
-        if (Number.isFinite(n) && n > 0) return n;
-        return Math.max(0, Number(item && item.count) || 0);
-    }
-
-    /** v6.07：详情不再按类型/白名单预判，一律放行；失败由服务端 error 文案提示 */
-    function depositDisabledReason() {
+    function depositDisabledReason(store, item) {
+        if (!item) return '没有可存入的物品';
+        const slot = store.detailEquippedSlot ? store.detailEquippedSlot.value : '';
+        if (slot) return '已穿戴，请先卸下再存入';
+        // v5.73：去掉「物品已锁定」禁用条件，锁定装备同样允许存仓。
+        // 注意：detailInInventory 是「背包中对应物品对象」的 ref，而不是布尔值
+        const inBag = store.detailInInventory ? store.detailInInventory.value : null;
+        if (!inBag) return '物品不在背包中，无法存入';
+        const wh = store.warehouse ? store.warehouse.value : null;
+        if (wh && Number(wh.used) >= Number(wh.capacity)) {
+            return '仓库已满（' + wh.used + '/' + wh.capacity + '）';
+        }
+        if (item.kind === 'equipment') {
+            if (!(Number(item.instance_id) > 0)) return '该装备没有实例编号，无法存入';
+            return '';
+        }
+        if (!(Number(item.count) > 0)) return '该物品数量不足，无法存入';
+        // 游戏内部 warehouseDepositItems 就是「可存入材料」白名单（排除消耗品与特殊/绑定道具）
+        const list = store.warehouseDepositItems ? store.warehouseDepositItems.value : null;
+        if (Array.isArray(list) && !list.some(x => x && x.item_id === item.item_id)) {
+            return '该物品不可存入仓库（绑定/特殊道具）';
+        }
         return '';
     }
 
@@ -3559,13 +3266,14 @@
         const item = store.detailItem.value;
         if (!item) return;
 
-        // v6.07：不再做前置拦截，直接提交；失败由服务端 error 文案提示
+        const reason = depositDisabledReason(store, item);
+        if (reason) { setDepositMsg(box, reason, true); return; }
 
         const isEquip = item.kind === 'equipment';
         let qty = 1;
         const input = box.querySelector('.dnf-deposit-qty');
         if (!isEquip) {
-            const max = Math.max(1, detailStackCount(store, item));
+            const max = Math.max(1, Number(item.count) || 0);
             if (input) {
                 let n = parseInt(input.value, 10);
                 if (!Number.isFinite(n) || n < 1) n = max;
@@ -3646,22 +3354,18 @@
 
         if (!mask || !actions || !item) return;
         if (!store.tab || store.tab.value !== 'bag') return;
-        // v6.07：删掉子页/物品类型拦截，背包内所有单件详情都注入
         const sub = store.bagSub ? store.bagSub.value : '';
+        if (sub !== 'equip' && sub !== 'material') return;
+        if (sub === 'equip' && item.kind !== 'equipment') return;
+        if (sub === 'material' && item.kind === 'equipment') return;
 
-        const stackCount = detailStackCount(store, item);
         const reason = depositDisabledReason(store, item);
-        const key = [sub, item.kind, item.instance_id || 0, item.item_id, stackCount,
+        const key = [sub, item.kind, item.instance_id || 0, item.item_id, item.count,
             item.locked ? 1 : 0, reason].join('|');
 
         const existing = actions.querySelector('[data-dnf-deposit-box]');
         if (existing && existing.dataset.depositKey === key) return;
         if (existing) existing.remove();
-
-        // v6.08：详情里已有游戏原生「上架拍卖」时不再重复注入；
-        // 存仓/分解在背包所有子页、所有类型都保留（锁定装备分解置灰）。
-        const nativeAuction = Array.from(actions.querySelectorAll('button')).some(b =>
-            !b.closest('[data-dnf-deposit-box]') && /上架\s*拍卖/.test((b.textContent || '').trim()));
 
         const box = document.createElement('div');
         box.className = 'dnf-deposit-box';
@@ -3670,7 +3374,7 @@
         _depositBoxEl = box;
 
         // 材料可堆叠时给数量输入：默认整组，可改，上限=持有数
-        if (item.kind !== 'equipment' && stackCount > 1) {
+        if (item.kind !== 'equipment' && Number(item.count) > 1) {
             const label = document.createElement('span');
             label.className = 'dnf-deposit-label';
             label.textContent = '数量';
@@ -3678,13 +3382,13 @@
             input.type = 'number';
             input.className = 'dnf-deposit-qty';
             input.min = '1';
-            input.max = String(stackCount);
+            input.max = String(item.count);
             input.step = '1';
-            input.value = String(stackCount);
-            input.title = '存入数量（最多 ' + stackCount + ' 个）';
+            input.value = String(item.count);
+            input.title = '存入数量（最多 ' + item.count + ' 个）';
             input.setAttribute('aria-label', '存入数量');
             input.addEventListener('input', () => {
-                const max = Math.max(1, stackCount);
+                const max = Math.max(1, Number(item.count) || 1);
                 let n = parseInt(input.value, 10);
                 if (!Number.isFinite(n) || n < 1) return; // 允许暂时清空输入
                 if (n > max) { n = max; input.value = String(n); }
@@ -3697,10 +3401,15 @@
         btn.className = 'da-btn dnf-deposit-btn';
         btn.textContent = '存仓';
         btn.title = '存入共享仓库';
-        // v6.07：不再按类型/白名单预判，按钮始终可点，失败由服务端文案提示
 
         const msg = document.createElement('div');
         msg.className = 'dnf-deposit-msg';
+        if (reason) {
+            btn.disabled = true;
+            btn.title = '无法存入：' + reason;
+            msg.textContent = reason;
+            msg.classList.add('is-err');
+        }
 
         btn.addEventListener('click', (e) => {
             e.preventDefault();
@@ -3708,557 +3417,16 @@
             depositDetailItem(store, box);
         });
         box.append(btn);
-        // 上架拍卖：原生已有就不重复加（装备原生已有上架入口，插件也不再加）
-        if (!nativeAuction && item.kind !== 'equipment') {
+        // v5.98：材料/消耗品详情在「存仓」右侧加上架拍卖（装备不显示，装备请在拍卖行内上架）
+        if (item.kind !== 'equipment') {
             box.append(createAuctionButton(store, box, item));
         }
-        // 存仓/分解在背包所有类型都显示；锁定装备的分解按钮置灰
-        box.append(createDecomposeButton(store, box, item));
+        // v5.91：背包装备详情在「存仓」右侧加「分解」（与存仓同一行）
+        if (sub === 'equip' && item.kind === 'equipment') {
+            box.append(createDecomposeButton(store, box, item));
+        }
         box.append(msg);
         actions.appendChild(box);
-    }
-
-    /* ============================================================
-     * v6.03：仓库页「一键存仓」（按仓库已有品类匹配）
-     * ------------------------------------------------------------
-     * 语义：先看仓库现有哪些材料/消耗品，只把背包中同款（同 item_id）
-     * 的那些一次性存进去；仓库没有的品类不动。
-     *   - 匹配键固定 item_id，不按名字（仓库道具名可能带前后空格）；
-     *   - 只处理材料（material）与消耗品（potion / consumable），装备不参与；
-     *   - 排除游戏自身 du 过滤里的 4 个特殊 ID；
-     *   - 复用原生批量接口 POST warehouse-deposit-batch
-     *     { instance_ids: [], items: [{ item_id, count }] }，
-     *     一次请求提交全部条目，返回 { moved, skipped, view }。
-     * ============================================================ */
-    const QUICK_DEPOSIT_KINDS = { material: 1, consumable: 1, potion: 1 };
-    let _quickDepositBtn = null;
-    let _quickDepositBusy = false;
-    let _quickDepositMask = null;
-
-    /** 仓库已有道具的 item_id 集合（堆叠物品在 warehouse.items，装备在 equipment） */
-    function warehouseItemIdSet(store) {
-        const wh = store && store.warehouse ? store.warehouse.value : null;
-        const ids = new Set();
-        const list = wh && Array.isArray(wh.items) ? wh.items : [];
-        for (const x of list) {
-            const id = x ? Number(x.item_id) : 0;
-            if (id > 0) ids.add(id);
-        }
-        return ids;
-    }
-
-    /** 背包条目的原始名称（可能为空）；空名称由面板按 item_id 解析并兜底 */
-    function trimmedItemName(item) {
-        return item && item.name != null ? String(item.name).trim() : '';
-    }
-
-    /**
-     * 生成一键存仓计划：
-     *   items   将存入的条目（同 item_id 已合并数量）
-     *   skipped 背包有、但仓库没有同 item_id 的材料/消耗品（不处理，仅面板提示）
-     */
-    function quickDepositPlan(store) {
-        const inv = store && store.inventory ? store.inventory.value : null;
-        const whIds = warehouseItemIdSet(store);
-        const plan = { items: [], skipped: [], groups: 0, total: 0, haveWarehouse: whIds.size > 0 };
-        if (!Array.isArray(inv)) return plan;
-        const byId = new Map();
-        for (const x of inv) {
-            if (!x || !QUICK_DEPOSIT_KINDS[x.kind]) continue;
-            const count = Math.floor(Number(x.count) || 0);
-            if (count <= 0) continue;
-            const id = Number(x.item_id);
-            if (!(id > 0) || DEPOSIT_EXCLUDED_IDS.has(id)) continue;
-            if (!whIds.has(id)) {
-                plan.skipped.push({ item_id: id, name: trimmedItemName(x), count: count });
-                continue;
-            }
-            const hit = byId.get(id);
-            if (hit) hit.count += count;
-            else byId.set(id, { item_id: id, name: trimmedItemName(x), count: count });
-        }
-        plan.items = Array.from(byId.values());
-        plan.groups = plan.items.length;
-        plan.total = plan.items.reduce((sum, x) => sum + x.count, 0);
-        return plan;
-    }
-
-    function closeQuickDepositConfirm() {
-        if (_quickDepositMask && _quickDepositMask.parentNode) _quickDepositMask.parentNode.removeChild(_quickDepositMask);
-        _quickDepositMask = null;
-    }
-
-    function openQuickDepositConfirm(store, plan) {
-        closeQuickDepositConfirm();
-        const items = plan.items;
-        const wh = store.warehouse ? store.warehouse.value : null;
-        const remain = wh ? Math.max(0, Number(wh.capacity) - Number(wh.used)) : null;
-
-        const mask = document.createElement('div');
-        mask.className = 'dnf-qty-mask';
-        mask.setAttribute('data-dnf-quick-deposit-panel', '1');
-        _quickDepositMask = mask;
-        const panel = document.createElement('div');
-        panel.className = 'dnf-qty-panel';
-        panel.style.width = 'min(480px,calc(100vw - 32px))';
-
-        const title = document.createElement('div');
-        title.className = 'dnf-qty-title';
-        title.textContent = '一键存仓（按仓库已有品类匹配）';
-        const sub = document.createElement('div');
-        sub.className = 'dnf-qty-sub';
-        sub.textContent = '匹配仓库已有 ' + plan.groups + ' 个品类 · 涉及背包 ' + plan.groups + ' 组 / 共 '
-            + plan.total + ' 件' + (remain == null ? '' : ' · 仓库剩余 ' + remain + ' 格');
-
-        const list = document.createElement('div');
-        list.style.cssText = 'max-height:220px;overflow:auto;border:1px solid #3f3123;border-radius:6px;' +
-            'background:#1a130c;padding:6px 8px;font:12px/1.6 Microsoft YaHei,sans-serif;color:#c8b593;margin-bottom:8px';
-
-        const selected = new Set(items.map(x => Number(x.item_id)));
-        const statLine = document.createElement('div');
-        statLine.className = 'dnf-qty-sub';
-
-        const headRow = (text, color) => {
-            const d = document.createElement('div');
-            d.style.cssText = 'margin:2px 0;color:' + color + ';font-weight:600';
-            d.textContent = text;
-            return d;
-        };
-
-        list.appendChild(headRow('可存入品类（默认全选，取消勾选即不存）', '#ffd794'));
-        items.forEach(x => {
-            const row = document.createElement('label');
-            row.style.cssText = 'display:flex;align-items:center;gap:8px;justify-content:space-between;' +
-                'padding:2px 0;cursor:pointer';
-            const left = document.createElement('span');
-            left.style.cssText = 'display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto';
-            const cb = document.createElement('input');
-            cb.type = 'checkbox';
-            cb.checked = true;
-            cb.setAttribute('data-dnf-quick-deposit-item', String(x.item_id));
-            // 游戏全局样式给裸 input 设了 width:100%，不显式限宽会把整行占满、把名称挤成 0 宽
-            cb.style.cssText = 'flex:0 0 auto;width:14px;height:14px;margin:0;accent-color:#c08b4a';
-            const n = document.createElement('span');
-            n.style.cssText = 'min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
-            const rawName = x.name != null ? String(x.name).trim() : '';
-            n.textContent = rawName || ('物品 #' + x.item_id);
-            n.title = n.textContent;
-            // 背包条目可能不带 name（或只有空白）：按 item_id 走既有物品名缓存/接口解析
-            if (!rawName) {
-                resolveItemName(Number(x.item_id)).then(name => {
-                    const text = String(name || '').trim();
-                    // resolveItemName 失败时会返回「物品 3129」，这里统一成「物品 #3129」
-                    const finalText = text && !/^物品\s*\d+$/.test(text) ? text : ('物品 #' + x.item_id);
-                    if (n.isConnected) { n.textContent = finalText; n.title = finalText; }
-                    x.name = finalText;
-                }).catch(() => { });
-            }
-            left.append(cb, n);
-            const c = document.createElement('span');
-            c.style.cssText = 'flex:0 0 auto;color:#e8d3ad';
-            c.textContent = '×' + x.count;
-            row.append(left, c);
-            cb.addEventListener('change', () => {
-                if (cb.checked) selected.add(Number(x.item_id));
-                else selected.delete(Number(x.item_id));
-                refreshStat();
-            });
-            list.appendChild(row);
-        });
-
-        const tip = document.createElement('div');
-        tip.className = 'dnf-qty-msg';
-        tip.textContent = '仅存入勾选的品类；同款会并入仓库已有堆叠，装备不参与。';
-
-        const msg = document.createElement('div');
-        msg.className = 'dnf-qty-msg';
-
-        const actions = document.createElement('div');
-        actions.className = 'dnf-qty-actions';
-        const cancel = document.createElement('button');
-        cancel.type = 'button';
-        cancel.className = 'dnf-qty-cancel';
-        cancel.textContent = '取消';
-        const ok = document.createElement('button');
-        ok.type = 'button';
-        ok.className = 'dnf-qty-ok';
-        actions.append(cancel, ok);
-
-        function chosenItems() {
-            return items.filter(x => selected.has(Number(x.item_id)));
-        }
-        function refreshStat() {
-            const chosen = chosenItems();
-            const total = chosen.reduce((sum, x) => sum + x.count, 0);
-            statLine.textContent = '将存入 ' + chosen.length + ' 组 / 共 ' + total + ' 件';
-            ok.disabled = !chosen.length;
-            ok.textContent = chosen.length ? '存入 ' + chosen.length + ' 组' : '请至少勾选 1 个品类';
-        }
-        refreshStat();
-
-        cancel.addEventListener('click', closeQuickDepositConfirm);
-        mask.addEventListener('click', (e) => { if (e.target === mask) closeQuickDepositConfirm(); });
-        panel.addEventListener('click', (e) => e.stopPropagation());
-
-        ok.addEventListener('click', async () => {
-            if (_quickDepositBusy) return;
-            _quickDepositBusy = true;
-            ok.disabled = true;
-            cancel.disabled = true;
-            ok.textContent = '存入中…';
-            msg.textContent = '';
-            msg.classList.remove('is-err', 'is-ok');
-            try {
-                const chosen = chosenItems();
-                if (!chosen.length) {
-                    msg.textContent = '请至少勾选 1 个品类';
-                    msg.classList.add('is-err');
-                    ok.disabled = true;
-                    cancel.disabled = false;
-                    ok.textContent = '请至少勾选 1 个品类';
-                    return;
-                }
-                const data = await postCharacterApi(store, 'warehouse-deposit-batch', {
-                    instance_ids: [],
-                    items: chosen.map(x => ({ item_id: Number(x.item_id), count: Number(x.count) }))
-                }, 20000, '批量存入失败');
-                if (data && data.view && store.warehouse) store.warehouse.value = data.view;
-                const moved = Number(data && data.moved) || 0;
-                const skipped = Number(data && data.skipped) || 0;
-                showTip('已存入 ' + moved + ' 组' + (skipped ? '，跳过 ' + skipped + ' 组' : ''));
-                closeQuickDepositConfirm();
-                try {
-                    const tasks = [];
-                    if (typeof store.loadInventory === 'function') tasks.push(store.loadInventory());
-                    if (typeof store.loadWarehouse === 'function') tasks.push(store.loadWarehouse());
-                    if (tasks.length) await Promise.all(tasks);
-                } catch (refreshErr) {
-                    log('[一键存仓] 已存入但刷新失败:', refreshErr && refreshErr.message);
-                }
-            } catch (err) {
-                msg.textContent = (err && err.message) ? err.message : '批量存入失败，请稍后重试';
-                msg.classList.add('is-err');
-                ok.disabled = false;
-                cancel.disabled = false;
-                refreshStat();
-            } finally {
-                _quickDepositBusy = false;
-            }
-        });
-
-        panel.append(title, sub, list, statLine, tip, msg, actions);
-        mask.appendChild(panel);
-        document.body.appendChild(mask);
-    }
-
-    function applyWarehouseQuickDeposit() {
-        const store = getGameStore();
-        const isWh = !!(store && store.tab && store.tab.value === 'bag'
-            && store.bagSub && store.bagSub.value === 'warehouse');
-        if (_quickDepositBtn && (!_quickDepositBtn.isConnected || !isWh)) {
-            _quickDepositBtn.remove();
-            _quickDepositBtn = null;
-        }
-        if (!isWh) return;
-        const tab = document.querySelector('.bag-tab');
-        if (!tab) return;
-        const toolbar = Array.prototype.find.call(tab.children, c => c && c.classList && c.classList.contains('bag-toolbar'));
-        if (!toolbar) return;
-
-        let btn = toolbar.querySelector('[data-dnf-quick-deposit]');
-        if (!btn) {
-            btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'sm';
-            btn.setAttribute('data-dnf-quick-deposit', '1');
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                const st = getGameStore();
-                const plan = quickDepositPlan(st);
-                if (!plan.haveWarehouse) {
-                    showTip('仓库里还没有材料或消耗品，无法按已有品类匹配存入');
-                    return;
-                }
-                if (!plan.groups) {
-                    showTip(plan.skipped.length
-                        ? '背包里的材料/消耗品仓库都没有同款（item_id 不匹配），已跳过 ' + plan.skipped.length + ' 组'
-                        : '背包里没有可存入的材料或消耗品');
-                    return;
-                }
-                openQuickDepositConfirm(st, plan);
-            });
-            toolbar.appendChild(btn);
-        }
-        _quickDepositBtn = btn;
-        const plan = quickDepositPlan(store);
-        // 0 匹配时保持可点击：点击后明确提示原因，不做静默无反应
-        btn.disabled = false;
-        btn.textContent = '一键存仓' + (plan.groups ? '（' + plan.groups + '）' : '');
-        btn.title = !plan.haveWarehouse
-            ? '仓库里还没有材料或消耗品，无法按已有品类匹配'
-            : (plan.groups
-                ? '把背包中与仓库同款（item_id 相同）的 ' + plan.groups + ' 组材料/消耗品一次性存入'
-                : (plan.skipped.length
-                    ? '背包中的材料/消耗品仓库都没有同款，暂无可以一键存入的物品'
-                    : '背包中没有可存入的材料或消耗品'));
-    }
-
-    /* ============================================================
-     * 背包装备页「按打造程度排序」
-     * v6.07：改为全局重排（原 CSS order 只能排当前页，跨页无效）
-     * ------------------------------------------------------------
-     * 游戏分页先按 bagViewItems 切片再渲染，所以这里直接重排
-     * store.inventory 里的装备对象（只交换装备行，材料/消耗品位置不动），
-     * 使 bagEquip → bagViewItems → bagPagedItems 全局有序，第 1 页即最强。
-     *   - 保留原始装备顺序快照，切默认/离开装备页/切角色时还原；
-     *   - 每次扫描按 instance_id 序列比对，不一致才写，幂等；
-     *   - 原生「稀有度整理」会在视图层再排序，开启时界面上给出提示。
-     * ============================================================ */
-    const EQUIP_SORT_MODES = { none: '默认顺序', enhance: '强化等级↓', amplify: '增幅等级↓', mix: '打造综合↓' };
-    let _equipSortMode = 'none';
-    let _equipSortSelect = null;
-    let _equipSortWarn = null;
-    let _equipSortOriginal = null;   // { charId, ids: [] } 原始装备 instance_id 顺序
-    let _equipSortCharId = null;
-
-    function equipCraftValue(it, mode) {
-        const enhance = Number(it && it.enhance_level) || 0;
-        const amplify = Number(it && it.amplify_level) || 0;
-        if (mode === 'enhance') return enhance;
-        if (mode === 'amplify') return amplify;
-        return enhance + amplify;   // 综合：强化等级 + 增幅等级
-    }
-
-    function clearEquipSortOrders(grid) {
-        for (const cell of grid.children) {
-            if (cell.style && cell.style.order) cell.style.order = '';
-        }
-    }
-
-    /** 背包数组里可重排的装备下标（kind=equipment 且有实例编号） */
-    function equipInventoryIndexes(inv) {
-        const idx = [];
-        if (!Array.isArray(inv)) return idx;
-        for (let i = 0; i < inv.length; i++) {
-            const x = inv[i];
-            if (x && x.kind === 'equipment' && Number(x.instance_id) > 0) idx.push(i);
-        }
-        return idx;
-    }
-
-    /** 还原原始装备顺序；快照里已不存在的装备丢弃，新装备按当前顺序补到末尾 */
-    function restoreEquipInventory(store) {
-        const inv = store && store.inventory ? store.inventory.value : null;
-        if (!Array.isArray(inv)) { _equipSortOriginal = null; return; }
-        const idx = equipInventoryIndexes(inv);
-        if (_equipSortOriginal && _equipSortOriginal.ids.length && idx.length) {
-            const byId = new Map();
-            for (const i of idx) byId.set(Number(inv[i].instance_id), inv[i]);
-            const ordered = [];
-            const used = new Set();
-            for (const id of _equipSortOriginal.ids) {
-                const x = byId.get(Number(id));
-                if (x && !used.has(Number(id))) { ordered.push(x); used.add(Number(id)); }
-            }
-            for (const i of idx) {
-                const x = inv[i];
-                const id = Number(x.instance_id);
-                if (!used.has(id)) { ordered.push(x); used.add(id); }
-            }
-            idx.forEach((slot, k) => {
-                if (ordered[k] && inv[slot] !== ordered[k]) inv[slot] = ordered[k];
-            });
-        }
-        _equipSortOriginal = null;
-    }
-
-    /** 按当前打造模式重排 inventory 里的装备对象（幂等：顺序一致就不写） */
-    function applyEquipGlobalSort(store) {
-        const inv = store && store.inventory ? store.inventory.value : null;
-        if (!Array.isArray(inv)) return;
-        const charId = store.charId ? store.charId.value : null;
-        if (_equipSortCharId !== charId) {
-            _equipSortCharId = charId;
-            _equipSortOriginal = null;
-        }
-        if (_equipSortMode === 'none') {
-            if (_equipSortOriginal) restoreEquipInventory(store);
-            return;
-        }
-        const idx = equipInventoryIndexes(inv);
-        if (idx.length < 2) return;
-        if (!_equipSortOriginal) {
-            _equipSortOriginal = { charId: charId, ids: idx.map(i => Number(inv[i].instance_id)) };
-        }
-        const rank = new Map();
-        _equipSortOriginal.ids.forEach((id, i) => rank.set(Number(id), i));
-        const rows = idx.map((slot, pos) => {
-            const it = inv[slot];
-            const id = Number(it.instance_id);
-            return { slot: slot, it: it, id: id, rank: rank.has(id) ? rank.get(id) : 1e9 + pos };
-        });
-        rows.sort((a, b) => {
-            const dv = equipCraftValue(b.it, _equipSortMode) - equipCraftValue(a.it, _equipSortMode);
-            if (dv) return dv;
-            if (a.rank !== b.rank) return a.rank - b.rank;
-            return a.id - b.id;
-        });
-        let same = true;
-        for (let k = 0; k < rows.length; k++) {
-            if (inv[idx[k]] !== rows[k].it) { same = false; break; }
-        }
-        if (same) return;
-        idx.forEach((slot, k) => { inv[slot] = rows[k].it; });
-    }
-
-    function applyEquipBagSort() {
-        const store = getGameStore();
-        const isEquip = !!(store && store.tab && store.tab.value === 'bag'
-            && store.bagSub && store.bagSub.value === 'equip');
-        if (_equipSortSelect && (!_equipSortSelect.isConnected || !isEquip)) {
-            _equipSortSelect.remove();
-            _equipSortSelect = null;
-        }
-        if (_equipSortWarn && (!_equipSortWarn.isConnected || !isEquip)) {
-            _equipSortWarn.remove();
-            _equipSortWarn = null;
-        }
-        if (!isEquip) {
-            // 离开装备页：恢复原始装备顺序
-            if (store && _equipSortOriginal) restoreEquipInventory(store);
-            return;
-        }
-        const grid = document.querySelector('.bag-page-grid');
-        if (grid) clearEquipSortOrders(grid);   // 兜底：清掉旧版本可能残留的 CSS order
-        const tab = document.querySelector('.bag-tab');
-        const toolbar = tab && Array.prototype.find.call(tab.children, c => c && c.classList && c.classList.contains('bag-toolbar'));
-        if (toolbar && !_equipSortSelect) {
-            const sel = document.createElement('select');
-            sel.className = 'sm';
-            sel.setAttribute('data-dnf-equip-sort', '1');
-            sel.title = '按打造程度全局重排背包装备（跨页生效，只改顺序，不改变物品）';
-            sel.style.cssText = 'flex:0 0 auto;min-height:26px;padding:2px 6px;border-radius:6px;' +
-                'border:1px solid #9b7645;background:#2b2118;color:#ffd76b;' +
-                'font:12px/1.2 Microsoft YaHei,sans-serif;cursor:pointer';
-            Object.keys(EQUIP_SORT_MODES).forEach(mode => {
-                const opt = document.createElement('option');
-                opt.value = mode;
-                opt.textContent = EQUIP_SORT_MODES[mode];
-                sel.appendChild(opt);
-            });
-            sel.value = _equipSortMode;
-            sel.addEventListener('change', () => {
-                _equipSortMode = sel.value;
-                // 切换排序后回到第 1 页，直接看到全局最强的一批
-                if (store.bagPage) store.bagPage.value = 1;
-                // 原生「稀有度整理」会覆盖打造排序：用户主动选排序时帮他关掉并说明
-                if (_equipSortMode !== 'none' && store.bagSortRarity && store.bagSortRarity.value) {
-                    store.bagSortRarity.value = false;
-                    showTip('已关闭游戏「稀有度整理」，避免覆盖打造排序');
-                }
-                applyEquipBagSort();
-            });
-            const search = toolbar.querySelector('.bag-search');
-            if (search) toolbar.insertBefore(sel, search);
-            else toolbar.appendChild(sel);
-            _equipSortSelect = sel;
-            const warn = document.createElement('span');
-            warn.setAttribute('data-dnf-equip-sort-warn', '1');
-            warn.textContent = '稀有度整理会覆盖此排序';
-            warn.title = '游戏自带的「稀有度整理」开启时，视图会按品质重排；关闭后打造排序才会生效';
-            warn.style.cssText = 'flex:0 0 auto;display:none;font:11px/1.2 Microsoft YaHei,sans-serif;' +
-                'color:#ff9a9a;white-space:nowrap';
-            sel.insertAdjacentElement('afterend', warn);
-            _equipSortWarn = warn;
-        }
-        if (_equipSortWarn) {
-            const conflict = !!(store && store.bagSortRarity && store.bagSortRarity.value);
-            _equipSortWarn.style.display = conflict && _equipSortMode !== 'none' ? 'inline-block' : 'none';
-        }
-        applyEquipGlobalSort(store);
-    }
-
-    /* ============================================================
-     * v6.07：背包装备 / 仓库装备「拥有数量」角标
-     * ------------------------------------------------------------
-     * 数据全部取自 store（bagEquip + warehouse.equipment），不新增
-     * fetch 钩子、不自己取 token 拉接口；按名称聚合同名不同强化。
-     * 红圈=背包件数，蓝圈=仓库件数，没有的一侧显示灰色 0。
-     * 只在格子上挂插件专属 data 属性，由 CSS 伪元素绘制，pointer-events:none。
-     * ============================================================ */
-    const OWNED_BAG_ATTR = 'data-dnf-own-bag';
-    const OWNED_WH_ATTR = 'data-dnf-own-wh';
-
-    function ownedNameKey(name) {
-        return String(name == null ? '' : name).trim();
-    }
-
-    /** 背包/仓库装备按名称聚合件数（同名不同强化视为同一款） */
-    function ownedCountMaps(store) {
-        const bag = new Map();
-        const wh = new Map();
-        const add = (map, list) => {
-            if (!Array.isArray(list)) return;
-            for (const x of list) {
-                if (!x) continue;
-                const key = ownedNameKey(x.name);
-                if (!key) continue;
-                const c = Number(x.count);
-                map.set(key, (map.get(key) || 0) + (c > 0 ? c : 1));
-            }
-        };
-        add(bag, store.bagEquip ? store.bagEquip.value : null);
-        const w = store.warehouse ? store.warehouse.value : null;
-        add(wh, w && w.equipment);
-        return { bag: bag, wh: wh };
-    }
-
-    function clearOwnedBadges(keep) {
-        document.querySelectorAll('.bag-slot[data-dnf-own-bag],.bag-slot[data-dnf-own-wh]').forEach(cell => {
-            if (keep && keep.has(cell)) return;
-            cell.removeAttribute(OWNED_BAG_ATTR);
-            cell.removeAttribute(OWNED_WH_ATTR);
-        });
-    }
-
-    function applyOwnedCountBadges() {
-        if (!CONFIG.showOwnedCounts) { clearOwnedBadges(null); return; }
-        const store = getGameStore();
-        if (!store || !store.tab || store.tab.value !== 'bag') { clearOwnedBadges(null); return; }
-        const sub = store.bagSub ? store.bagSub.value : '';
-        if (sub !== 'equip' && sub !== 'warehouse') { clearOwnedBadges(null); return; }
-        const maps = ownedCountMaps(store);
-        const keep = new Set();
-        const apply = (cell, item) => {
-            if (!item) return;
-            const key = ownedNameKey(item.name);
-            if (!key) return;
-            const b = String(maps.bag.get(key) || 0);
-            const w = String(maps.wh.get(key) || 0);
-            if (cell.getAttribute(OWNED_BAG_ATTR) !== b) cell.setAttribute(OWNED_BAG_ATTR, b);
-            if (cell.getAttribute(OWNED_WH_ATTR) !== w) cell.setAttribute(OWNED_WH_ATTR, w);
-            keep.add(cell);
-        };
-        if (sub === 'equip') {
-            const grid = document.querySelector('.bag-page-grid');
-            const paged = store.bagPagedItems ? store.bagPagedItems.value : null;
-            if (!grid || !Array.isArray(paged)) { clearOwnedBadges(null); return; }
-            const cells = grid.children;
-            const n = Math.min(paged.length, cells.length);
-            for (let i = 0; i < n; i++) {
-                const item = paged[i];
-                if (item && item.kind === 'equipment') apply(cells[i], item);
-            }
-        } else {
-            const cells = document.querySelectorAll('.bag-slot.wh-action');
-            for (const cell of cells) {
-                // 仓库装备格的 title 带「（存入者：」，材料/消耗品格子不处理
-                if ((cell.getAttribute('title') || '').indexOf('（存入者：') === -1) continue;
-                apply(cell, warehouseEquipFromCell(store, cell));
-            }
-        }
-        clearOwnedBadges(keep);
     }
 
     /* ============================================================
@@ -4323,12 +3491,6 @@
                 return;
             }
             if (typeof store.pickAuctionTarget === 'function') store.pickAuctionTarget(hit);
-            // v5.99：原生上架面板（.modal-mask z-index:200）低于详情弹窗（z-index:260），
-            // 面板弹出后详情会把「上架数量 / 单件价格 / 确认上架」整块压住。
-            // 这里在预选成功后直接关闭详情（与游戏原生「上架拍卖」的行为一致），
-            // 不改 z-index、不加 !important；详情关掉后拍卖面板仍保持打开且可正常操作。
-            // 原生面板之后被关闭时，用户回到背包即可，不会残留悬空浮层。
-            closeGameDetail(store);
         } catch (err) {
             setDepositMsg(box, (err && err.message) ? err.message : '打开拍卖行失败', true);
         } finally {
@@ -4361,10 +3523,15 @@
         return Number.isFinite(n) && RARITY_NAMES[n] ? RARITY_NAMES[n] : '';
     }
 
-    /** v6.07：只保留「锁定装备」这道保护，其余交给服务端校验 */
     function decomposeDisabledReason(store, item) {
-        if (!item) return '没有可分解的物品';
+        if (!item) return '没有可分解的装备';
+        if (item.kind !== 'equipment') return '只有装备可以分解';
         if (item.locked) return '装备已锁定，请先解锁';
+        if (item.cursed) return '红字（被诅咒）装备无法分解';
+        const slot = store.detailEquippedSlot ? store.detailEquippedSlot.value : '';
+        if (slot) return '已穿戴，请先卸下再分解';
+        if (store.detailInInventory && !store.detailInInventory.value) return '物品不在背包中，无法分解';
+        if (!(Number(item.instance_id) > 0)) return '该装备没有实例编号，无法分解';
         return '';
     }
 
@@ -4390,9 +3557,7 @@
     }
 
     function canUseNativeDecompose(store, item) {
-        // 原生批量分解只处理背包里的装备实例；其它类型一律走单件接口
-        return !!(item && item.kind === 'equipment' && Number(item.instance_id) > 0
-            && store && typeof store.decomposeBagSelection === 'function'
+        return !!(store && typeof store.decomposeBagSelection === 'function'
             && typeof store.toggleBagItemSelect === 'function'
             && store.bagSelectedItems && store.bagViewItems
             && itemInBagView(store, item));
@@ -4409,9 +3574,7 @@
             btn.disabled = true;
             btn.title = '无法分解：' + reason;
         } else {
-            btn.title = item.kind === 'equipment'
-                ? ('分解这件装备' + (rn ? '（' + rn + '）' : ''))
-                : '分解该物品';
+            btn.title = '分解这件装备' + (rn ? '（' + rn + '）' : '');
         }
         btn.addEventListener('click', (e) => {
             e.preventDefault();
@@ -4460,7 +3623,7 @@
         }
         if (still === true) {
             const err = store.error ? store.error.value : '';
-            setDepositMsg(box, err ? String(err) : '未分解（已取消或游戏不允许该操作）', true);
+            if (err) setDepositMsg(box, String(err), true);
         }
         return false;
     }
@@ -5519,10 +4682,6 @@
         applyDetailDepositButton();
         applyNativeProfileCopyButton();
         applyWarehouseWithdrawBox();
-        applyWarehouseQuickDeposit();
-        applyEquipBagSort();
-        applyOwnedCountBadges();
-        applyCraftProtectBuyButton();
         applyClearBoxAllButton();
     }
     function runScans() {
@@ -5550,534 +4709,14 @@
      * ============================================================ */
     const ATLAS_API = (function () {
         'use strict';
-    /* ============================================================
-     * 装备图鉴数据（v5.100：首次打开时才加载）
-     * ------------------------------------------------------------
-     * 旧版把 446 条史诗以数组字面量内联（约 210KB，脚本启动即解析）。
-     * 现在只保留两样小数据：
-     *   ① ATLAS_SEED      —— 最小基线（11 条），断网或接口全挂时图鉴也不会空白；
-     *   ② ATLAS_ID_RANGES —— ID 段枚举表（[start,end] 扁平成对存放），
-     *                        由「装备商店 / 编年史商店 / 兑换商店 / 拍卖行 /
-     *                        /api/item-effects / 上一轮 ID 段扫描」的结果去重后，
-     *                        按「间隔 ≤2 合并」压缩成 1862 段、共 7745 个 id。
-     * 用户第一次点开「装备」页时才开始逐件 GET /api/items/{id}，
-     * 只保留 rarity 4（史诗）与 6（传说），结果写入 localStorage 缓存。
-     * 稀有度数值取自游戏自身映射：
-     *   ["普通","高级","稀有","神器","史诗","勇者","传说"] → 4=史诗、6=传说。
-     * 不做等级限制。详情字段由接口数据映射，技能名走
-     * /api/meta/skill-names（"职业:技能id" → 中文名）。
-     * ============================================================ */
-    const ATLAS_SEED = [
-        {"id":101000199,"name":"天丛云","level":85,"slot":"weapon","armor":"","wg":"ssword","type":"短剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_sswd_sswd_107.png","rarity":4},
-        {"id":100050203,"name":"逝魔之疾咒长袍","level":85,"slot":"coat","armor":"cloth","wg":"","type":"布甲上衣","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_coat_cloth_coat_21.png","rarity":4},
-        {"id":100100133,"name":"逝魔之暴烈长裤","level":85,"slot":"pants","armor":"cloth","wg":"","type":"布甲下装","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_pants_cloth_pants_19.png","rarity":4},
-        {"id":100150124,"name":"逝魔之灵悟肩甲","level":85,"slot":"shoulder","armor":"cloth","wg":"","type":"布甲头肩","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_neck_cloth_neck_17.png","rarity":4},
-        {"id":100200104,"name":"逝魔之灵心腰带","level":85,"slot":"belt","armor":"cloth","wg":"","type":"布甲腰带","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_belt_cloth_belt_17.png","rarity":4},
-        {"id":100250109,"name":"逝魔之风速短靴","level":85,"slot":"shoes","armor":"cloth","wg":"","type":"布甲鞋","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_shoes_cloth_shoes_17.png","rarity":4},
-        {"id":100300212,"name":"贪食之影","level":85,"slot":"amulet","armor":"","wg":"","type":"项链","icon":"/assets/icons/sprite_item_new_equipment_08_necklace_necklace_172.png","rarity":4},
-        {"id":100310527,"name":"被囚者的染血手铐","level":85,"slot":"wrist","armor":"","wg":"","type":"手镯","icon":"/assets/icons/sprite_item_new_equipment_09_bracelet_bracelet_96.png","rarity":4},
-        {"id":100320591,"name":"冰雪公主的霜语戒指","level":85,"slot":"ring","armor":"","wg":"","type":"戒指","icon":"/assets/icons/sprite_item_new_equipment_07_ring_ring_144.png","rarity":4},
-        {"id":100350657,"name":"空城泪 - 旧王愁","level":85,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_124.png","rarity":4},
-        {"id":100340219,"name":"诸神之智 - 剑魂","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","rarity":4}
-    ];
-    const ATLAS_ID_RANGES = [
-        10030,10030,10034,10034,10038,10039,10049,10049,10069,10070,10073,10074,10077,10077,10098,10103,10110,10111,10114,10116,10120,10120,10134,10134,10143,10146,10185,10185,
-        10190,10192,10205,10205,10442,10442,10469,10469,10473,10473,10477,10479,10486,10487,10492,10493,10505,10505,10514,10514,10517,10517,10551,10551,10554,10554,10559,10561,
-        10572,10572,10816,10816,10830,10830,10843,10843,10850,10850,10856,10856,10868,10870,10874,10874,10883,10884,10887,10889,10895,10895,10908,10908,10914,10914,10917,10919,
-        10956,10959,10963,10965,10969,10971,11230,11230,11256,11256,11279,11279,11283,11284,11287,11287,11291,11293,11307,11307,11313,11313,11317,11317,11344,11346,11355,11358,
-        11605,11605,11619,11619,11631,11631,11637,11637,11652,11653,11656,11659,11668,11668,11672,11673,11700,11702,12131,12131,12187,12189,12197,12197,12503,12503,12556,12558,
-        12569,12569,12887,12887,12905,12905,12913,12913,12957,12959,12963,12965,13287,13287,13290,13291,13306,13306,13312,13313,13316,13316,13343,13344,13348,13348,13353,13353,
-        13655,13655,13666,13666,13670,13670,13699,13701,14030,14032,14046,14046,14064,14064,14069,14069,14079,14079,14118,14118,14126,14126,14171,14173,14493,14493,14502,14502,
-        14547,14548,14552,14552,14878,14878,14882,14882,14897,14898,14904,14908,14953,14955,15278,15281,15296,15296,15302,15305,15334,15336,15663,15663,15667,15667,15698,15699,
-        16108,16108,16163,16164,16481,16481,16492,16492,16503,16503,16545,16547,16895,16895,16946,16947,17294,17294,17328,17330,17661,17661,17692,17693,17697,17697,18115,18115,
-        18171,18172,18500,18500,18555,18556,18902,18902,18955,18956,19300,19300,19335,19336,19667,19667,19700,19702,19705,19705,20016,20016,20060,20060,20080,20080,20100,20101,
-        20105,20114,20117,20117,20120,20125,20129,20133,20136,20136,20139,20145,20166,20166,20188,20189,20240,20244,20254,20254,22030,22030,22072,22072,22109,22109,22112,22112,
-        22115,22121,22124,22124,22128,22132,22136,22136,22181,22181,22228,22228,22232,22232,22247,22247,24014,24014,24023,24023,24046,24046,24060,24060,24064,24064,24081,24081,
-        24108,24115,24118,24120,24125,24129,24133,24134,24137,24145,24148,24149,24159,24159,24177,24190,24210,24210,24259,24262,24265,24267,26034,26034,26043,26043,26049,26049,
-        26054,26055,26059,26059,26071,26071,26074,26074,26081,26081,26084,26084,26092,26094,26100,26103,26108,26119,26125,26134,26151,26152,26155,26160,26164,26165,26168,26170,
-        26173,26173,26176,26183,26197,26197,26212,26228,26231,26234,26242,26247,26251,26258,26263,26280,26301,26310,26313,26314,26319,26338,26341,26342,26348,26348,26356,26368,
-        26372,26373,26376,26381,26392,26392,26395,26495,26498,26500,26503,26516,26530,26540,26550,26550,26560,26560,26564,26564,26567,26567,26573,26573,26580,26581,26586,26586,
-        26589,26589,26596,26596,26600,26600,26604,26606,26620,26620,26626,26627,26634,26634,26645,26650,26661,26661,26666,26666,26669,26669,26685,26685,26689,26689,26694,26695,
-        26709,26709,26719,26734,26738,26751,26754,26759,26762,26775,26778,26783,26787,26792,26798,26804,26807,26814,26817,26822,26828,26832,27013,27013,27020,27020,27027,27027,
-        27032,27033,27038,27038,27041,27041,27055,27055,27059,27059,27063,27063,27066,27069,27075,27075,27078,27081,27093,27093,27096,27103,27106,27106,27114,27116,27122,27122,
-        27130,27131,27138,27139,27142,27142,27148,27154,27165,27168,27320,27320,27325,27327,27332,27332,27337,27337,27347,27347,27351,27351,27359,27359,27362,27362,27500,27500,
-        27509,27509,27513,27514,27518,27518,27522,27522,27529,27533,27546,27547,27550,27553,27556,27556,27559,27560,27565,27568,27573,27573,27579,27579,27583,27583,27588,27591,
-        27598,27598,27615,27615,27622,27622,27628,27628,27632,27633,27638,27638,27650,27651,27661,27662,27667,27668,27673,27679,27690,27692,27696,27701,27704,27705,27709,27714,
-        27718,27718,27721,27721,27726,27726,27729,27732,27737,27739,27742,27742,27747,27747,27752,27754,27762,27767,27901,28047,28052,28061,28207,28207,28216,28216,28220,28220,
-        28223,28223,28231,28232,28239,28240,28246,28251,28255,28255,28264,28265,28268,28271,28274,28274,28279,28281,28284,28285,28288,28288,28293,28293,28296,28298,28304,28307,
-        28310,28310,28316,28320,28328,28328,28332,28333,29018,29020,29025,29025,29035,29036,29047,29047,29053,29053,29057,29057,29060,29060,29068,29071,29079,29081,29093,29094,
-        29097,29100,29103,29104,29107,29107,29112,29112,29115,29116,29119,29121,29124,29124,29130,29134,29139,29142,29145,29146,29157,29159,29168,29168,29171,29171,29319,29319,
-        29327,29329,29332,29332,29335,29335,29344,29344,29351,29352,29355,29355,29360,29363,29368,29368,29373,29373,29376,29378,29384,29389,29397,29400,29410,29411,29414,29415,
-        29616,29618,29623,29623,29627,29628,29632,29633,29636,29636,29645,29645,29650,29650,29654,29654,29657,29658,29661,29662,29665,29667,29674,29679,29695,29702,29705,29705,
-        29710,29713,29719,29719,29724,29724,29727,29729,29735,29736,29740,29740,29744,29744,29747,29752,29760,29760,29763,29766,29918,29918,29926,29926,29938,29938,29941,29941,
-        29944,29945,29952,29952,29959,29959,29967,29969,29977,29979,29993,30000,30003,30004,30008,30012,30031,30035,30042,30043,30046,30047,30055,30058,30062,30062,30200,30261,
-        30264,30315,30320,30329,31037,31039,31060,31060,31064,31064,31077,31080,31093,31100,31103,31104,31107,31107,31112,31116,31119,31119,31124,31124,31129,31129,31134,31134,
-        31138,31142,31148,31148,31151,31154,31167,31170,31333,31335,31338,31339,31342,31342,31354,31354,31357,31357,31362,31362,31367,31368,31375,31379,31394,31394,31397,31400,
-        31403,31403,31409,31411,31416,31416,31425,31426,31432,31435,31441,31444,31457,31460,31632,31632,31637,31638,31653,31653,31661,31661,31667,31667,31670,31674,31689,31689,
-        31693,31694,31697,31698,31701,31701,31707,31709,31713,31713,31722,31723,31729,31733,31741,31742,31757,31757,31932,31936,31939,31941,31945,31945,31950,31951,31957,31957,
-        31961,31961,31966,31967,31972,31978,31992,31995,31998,31998,32004,32007,32010,32010,32015,32015,32018,32020,32026,32027,32030,32030,32035,32038,32041,32041,32049,32053,
-        32234,32235,32238,32238,32244,32244,32256,32256,32260,32260,32266,32266,32273,32278,32290,32297,32300,32301,32305,32309,32315,32315,32323,32323,32333,32336,32348,32350,
-        32361,32364,33022,33024,33027,33036,33042,33043,33055,33056,33059,33060,33063,33064,33067,33067,33072,33072,33075,33076,33079,33079,33083,33083,33091,33093,33098,33100,
-        33103,33104,33110,33113,33121,33128,33324,33326,33330,33330,33333,33333,33342,33342,33355,33359,33363,33368,33371,33371,33378,33384,33388,33388,33394,33398,33403,33405,
-        33408,33408,33415,33418,33427,33432,33627,33627,33635,33635,33639,33641,33658,33660,33663,33664,33667,33667,33672,33678,33683,33683,33688,33688,33693,33693,33699,33704,
-        33707,33707,33712,33714,33722,33722,33725,33727,33730,33730,33926,33926,33931,33932,33942,33942,33958,33960,33965,33966,33969,33969,33976,33976,33988,33991,33998,33999,
-        34009,34009,34013,34014,34028,34028,34031,34031,34217,34220,34223,34223,34226,34226,34229,34230,34242,34242,34245,34245,34250,34252,34256,34259,34262,34262,34268,34268,
-        34272,34272,34278,34283,34288,34288,34291,34294,34298,34304,35025,35025,35033,35037,35040,35041,35053,35053,35059,35059,35062,35063,35066,35066,35071,35075,35088,35088,
-        35096,35098,35101,35101,35110,35113,35127,35128,35327,35327,35333,35333,35336,35336,35340,35340,35351,35351,35354,35354,35358,35359,35362,35362,35367,35371,35380,35380,
-        35391,35394,35400,35400,35403,35405,35417,35417,35420,35420,35623,35623,35633,35633,35637,35640,35652,35653,35659,35659,35662,35663,35669,35672,35677,35677,35682,35682,
-        35686,35687,35693,35698,35702,35707,35716,35722,35923,35927,35931,35936,35939,35945,35948,35948,35964,35969,35978,35980,35987,35992,35997,36003,36012,36013,36016,36018,
-        36223,36223,36228,36230,36233,36233,36237,36240,36251,36254,36257,36258,36261,36261,36267,36272,36276,36276,36286,36286,36293,36298,36303,36309,36318,36319,37021,37021,
-        37030,37030,37033,37033,37037,37048,37061,37065,37072,37072,37077,37077,37081,37081,37085,37085,37091,37096,37099,37109,37117,37124,37310,37310,37316,37316,37319,37319,
-        37328,37328,37337,37339,37342,37346,37359,37361,37366,37366,37371,37371,37376,37376,37382,37387,37390,37392,37395,37397,37408,37409,37412,37412,37610,37610,37622,37622,
-        37628,37628,37637,37645,37659,37662,37672,37672,37675,37676,37683,37688,37692,37698,37706,37706,37709,37713,39353,39353,39356,39357,39361,39361,39364,39365,39368,39368,
-        39378,39380,39393,39394,39397,39397,100152,100169,100176,100177,100332,100349,100356,100357,100360,100362,105001,105026,110102,110115,110144,110146,110249,110262,110291,110296,115001,115023,
-        120086,120096,120127,120129,120138,120140,120229,120239,120270,120272,120281,120283,125001,125019,125025,125025,130092,130101,130195,130208,130224,130226,135001,135015,140046,140048,140063,140067,
-        140122,140124,140139,140143,145001,145010,160152,160169,160176,160177,160332,160349,160356,160357,160360,160362,165001,165026,170102,170115,170144,170146,170249,170262,170291,170296,175001,175023,
-        180086,180096,180127,180129,180138,180140,180229,180239,180270,180272,180281,180283,185001,185019,185025,185025,190092,190101,190195,190208,190224,190226,195001,195015,200046,200048,200063,200067,
-        200122,200124,200139,200143,205001,205010,220152,220169,220176,220177,220332,220349,220356,220357,220360,220362,225001,225026,230102,230115,230144,230146,230249,230262,230291,230296,235001,235023,
-        240086,240096,240127,240129,240138,240140,240229,240239,240270,240272,240281,240283,245001,245019,245025,245025,250092,250101,250195,250208,250224,250226,255001,255015,260046,260048,260063,260067,
-        260122,260124,260139,260143,265001,265010,280152,280169,280176,280177,280332,280349,280356,280357,280360,280362,285001,285026,290102,290115,290144,290146,290249,290262,290291,290296,295001,295023,
-        300086,300096,300127,300129,300138,300140,300229,300239,300270,300272,300281,300283,305001,305019,305025,305025,310092,310101,310195,310208,310224,310226,315001,315015,320046,320048,320063,320067,
-        320122,320124,320139,320143,325001,325010,340152,340169,340176,340177,340332,340349,340356,340357,340360,340362,345001,345026,350102,350115,350144,350146,350249,350262,350291,350296,355001,355023,
-        360086,360096,360127,360129,360138,360140,360229,360239,360270,360272,360281,360283,365001,365019,365025,365025,370092,370101,370195,370208,370224,370226,375001,375015,380046,380048,380063,380067,
-        380122,380124,380139,380143,385001,385010,400478,400533,400567,400569,400598,400600,400627,400636,401127,401182,401216,401218,401247,401249,401276,401285,401298,401300,401316,401318,401335,401340,
-        405000,405063,405087,405089,405092,405098,410478,410533,410567,410569,410598,410600,410627,410636,411127,411182,411216,411218,411247,411249,411276,411285,411298,411300,411316,411318,411335,411340,
-        415000,415063,415087,415089,415092,415098,420478,420533,420567,420569,420598,420600,420627,420636,421127,421182,421216,421218,421247,421249,421276,421285,421298,421300,421316,421318,421335,421340,
-        425000,425063,425087,425089,425092,425098,440041,440041,440167,440167,440300,440300,440304,440305,440365,440366,440415,440415,445000,445063,445087,445089,445092,445098,450009,450010,450100,450104,
-        450135,450135,455000,455063,455087,455089,455092,455098,500060,500067,500134,500141,505001,505012,510048,510054,510104,510110,515001,515008,520074,520085,520160,520171,525001,525016,530000,530075,
-        535000,535008,540022,540024,540047,540049,545001,545004,560026,560029,560056,560059,565001,565003,570025,570031,570057,570063,575001,575003,580022,580024,580047,580049,585001,585003,590032,590045,
-        590078,590091,595001,595011,600000,600055,605000,605003,620028,620030,620059,620061,625001,625003,630026,630028,630055,630057,635001,635003,640016,640018,640035,640037,645001,645003,650024,650026,
-        650051,650053,655001,655003,660026,660028,660055,660057,665001,665003,680026,680029,680056,680059,685001,685003,690054,690060,690115,690127,695001,695007,695010,695015,700026,700029,700056,700059,
-        705001,705003,710046,710052,710099,710111,715001,715007,715010,715015,720024,720027,720052,720055,725001,725003,740024,740026,740053,740055,740058,740060,740076,740078,745001,745007,750022,750024,
-        750061,750063,755001,755006,760024,760026,760053,760055,765001,765003,770018,770019,770042,770043,775001,775002,780042,780046,780095,780099,780106,780108,780124,780126,785001,785010,800029,800031,
-        800060,800062,805001,805003,810029,810031,810060,810062,815001,815003,830029,830031,830060,830062,835001,835003,2014385,2014385,2214100,2214110,2222102,2222114,2241111,2241111,2312900,2312900,2680037,2680037,
-        2680079,2680079,2681001,2681002,2681005,2681007,2681010,2681010,2681016,2681016,2681021,2681021,2681026,2681026,2681037,2681049,2681061,2681062,2681066,2681073,2681082,2681088,2681097,2681100,2681104,2681104,2681120,2681127,
-        2681130,2681131,2681136,2681139,2681158,2681171,2681176,2681187,2681205,2681205,2681228,2681230,2681243,2681248,2681263,2681271,2681298,2681312,2681323,2681323,2681332,2681335,2681340,2681347,2681350,2681353,2681360,2681360,
-        2681482,2681492,2681495,2681499,2681502,2681507,2747003,2747004,2747042,2747042,2747049,2747049,2747080,2747084,2747101,2747108,2747114,2747116,2747119,2747128,2747133,2747134,2747145,2747154,2747205,2747212,2747341,2747341,
-        2747458,2747468,2747472,2747473,2747476,2747476,2747483,2747485,2747488,2747494,2747497,2747500,2747526,2747531,2747697,2747699,27564001,27564001,100050020,100050023,100050050,100050052,100050070,100050074,100050077,100050077,100050190,100050190,
-        100050202,100050204,100050210,100050211,100050283,100050285,100050614,100050615,100050622,100050622,100050637,100050637,100050662,100050666,100060007,100060010,100060016,100060021,100060026,100060029,100060120,100060120,100060130,100060132,100060137,100060138,100060223,100060225,
-        100060476,100060478,100060502,100060502,100060516,100060516,100060542,100060546,100070005,100070009,100070013,100070013,100070020,100070023,100070137,100070137,100070157,100070159,100070163,100070164,100070234,100070236,100070466,100070469,100070483,100070483,100070504,100070508,
-        100080005,100080011,100080016,100080019,100080121,100080121,100080137,100080139,100080145,100080146,100080211,100080213,100080434,100080439,100080453,100080453,100080480,100080484,100090005,100090013,100090017,100090020,100090063,100090063,100090073,100090075,100090079,100090080,
-        100090158,100090160,100090289,100090289,100090312,100090315,100090319,100090319,100090350,100090354,100100006,100100009,100100012,100100014,100100022,100100023,100100123,100100123,100100132,100100134,100100138,100100138,100100142,100100143,100100204,100100206,100100531,100100532,
-        100100535,100100535,100100550,100100550,100100574,100100578,100110005,100110008,100110011,100110013,100110016,100110017,100110108,100110108,100110118,100110122,100110126,100110127,100110211,100110213,100110433,100110433,100110463,100110464,100110489,100110489,100110503,100110503,
-        100110528,100110532,100120005,100120009,100120012,100120012,100120016,100120017,100120131,100120131,100120150,100120153,100120157,100120158,100120227,100120229,100120436,100120436,100120459,100120462,100120476,100120476,100120497,100120501,100130005,100130011,100130014,100130015,
-        100130117,100130117,100130131,100130135,100130139,100130140,100130204,100130206,100130428,100130431,100130445,100130445,100130472,100130476,100140005,100140015,100140058,100140058,100140068,100140071,100140075,100140076,100140153,100140155,100140284,100140284,100140307,100140310,
-        100140322,100140322,100140345,100140349,100150006,100150009,100150012,100150013,100150113,100150113,100150123,100150125,100150131,100150132,100150191,100150193,100150425,100150425,100150514,100150514,100150517,100150517,100150525,100150525,100150542,100150547,100160005,100160008,
-        100160011,100160013,100160078,100160078,100160085,100160087,100160090,100160091,100160171,100160173,100160419,100160419,100160443,100160443,100160450,100160450,100160468,100160473,100170005,100170009,100170012,100170012,100170123,100170123,100170141,100170143,100170147,100170148,
-        100170218,100170220,100170448,100170451,100170458,100170458,100170471,100170476,100180005,100180009,100180012,100180012,100180108,100180108,100180123,100180125,100180129,100180130,100180189,100180191,100180410,100180413,100180439,100180444,100190005,100190011,100190050,100190050,
-        100190057,100190059,100190063,100190064,100190135,100190137,100190265,100190265,100190287,100190290,100190297,100190298,100190315,100190320,100200006,100200009,100200013,100200013,100200095,100200095,100200103,100200105,100200111,100200112,100200169,100200171,100200489,100200492,
-        100200499,100200500,100200517,100200522,100210005,100210008,100210012,100210014,100210098,100210098,100210107,100210109,100210113,100210114,100210193,100210195,100210414,100210414,100210443,100210443,100210467,100210467,100210474,100210475,100210492,100210497,100220005,100220009,
-        100220120,100220120,100220136,100220138,100220142,100220143,100220208,100220210,100220442,100220443,100220450,100220450,100220457,100220457,100220470,100220475,100230005,100230009,100230108,100230108,100230123,100230125,100230129,100230130,100230189,100230191,100230410,100230413,
-        100230420,100230420,100230439,100230444,100240005,100240009,100240053,100240053,100240060,100240062,100240065,100240066,100240143,100240145,100240274,100240274,100240295,100240297,100240304,100240304,100240322,100240327,100250006,100250009,100250013,100250013,100250021,100250022,
-        100250099,100250099,100250108,100250110,100250113,100250113,100250117,100250118,100250175,100250177,100250498,100250502,100250513,100250513,100250536,100250540,100260005,100260008,100260012,100260013,100260017,100260018,100260101,100260101,100260109,100260113,100260117,100260118,
-        100260197,100260199,100260449,100260451,100260475,100260475,100260486,100260486,100260509,100260513,100270005,100270009,100270015,100270016,100270116,100270116,100270133,100270136,100270140,100270141,100270207,100270209,100270436,100270439,100270450,100270450,100270468,100270472,
-        100280005,100280009,100280014,100280015,100280095,100280095,100280109,100280112,100280116,100280117,100280174,100280176,100280397,100280400,100280411,100280411,100280435,100280439,100290005,100290009,100290014,100290015,100290053,100290053,100290063,100290067,100290073,100290074,
-        100290144,100290146,100290275,100290275,100290298,100290302,100290313,100290313,100290336,100290340,100300003,100300010,100300059,100300060,100300063,100300067,100300076,100300091,100300209,100300209,100300212,100300213,100300216,100300216,100300221,100300221,100300327,100300327,
-        100300330,100300333,100300497,100300497,100300506,100300508,100300541,100300541,100300555,100300555,100300605,100300609,100310003,100310009,100310061,100310061,100310070,100310076,100310527,100310528,100310532,100310532,100310547,100310547,100310553,100310554,100310605,100310606,
-        100310656,100310656,100310785,100310786,100310790,100310790,100310805,100310805,100310813,100310813,100310869,100310870,100310916,100310916,100312092,100312092,100312095,100312096,100312099,100312099,100312103,100312103,100312192,100312192,100312197,100312197,100312200,100312204,
-        100312235,100312235,100312249,100312250,100312299,100312303,100320005,100320012,100320064,100320068,100320077,100320093,100320585,100320588,100320591,100320591,100320595,100320595,100320619,100320619,100320625,100320626,100320696,100320697,100320756,100320756,100321954,100321955,
-        100321958,100321958,100321962,100321962,100322049,100322065,100322071,100322071,100322104,100322104,100322118,100322119,100322168,100322172,100330003,100330071,100330074,100330075,100330088,100330104,100330574,100330601,100340137,100340309,100340325,100340325,100340334,100340334,
-        100340345,100340345,100340350,100340350,100340354,100340356,100341669,100341669,100341775,100341775,100341800,100341800,100341825,100341825,100341850,100341850,100343175,100343176,100344040,100344040,100344050,100344050,100344065,100344065,100344071,100344072,100344075,100344075,
-        100344087,100344087,100344097,100344100,100344125,100344125,100344150,100344150,100344168,100344168,100344174,100344176,100344184,100344186,100344191,100344191,100344225,100344225,100344255,100344257,100344261,100344263,100344300,100344300,100344402,100344406,100350006,100350093,
-        100350096,100350097,100350104,100350112,100350125,100350125,100350130,100350134,100350577,100350577,100350657,100350657,100350696,100350698,100350716,100350718,100350825,100350825,100350850,100350850,100350875,100350875,100350897,100350897,100352097,100352097,100352104,100352107,
-        100352113,100352115,100352134,100352134,100352575,100352575,100352599,100352602,100352608,100352611,100352614,100352614,100352618,100352619,100352659,100352659,100352670,100352672,100352732,100352736,100352814,100352815,100352818,100352820,101000001,101000002,101000006,101000010,
-        101000013,101000023,101000027,101000030,101000162,101000162,101000196,101000196,101000199,101000200,101000225,101000226,101000320,101000320,101000497,101000497,101000539,101000539,101000543,101000543,101000574,101000575,101010001,101010002,101010023,101010027,101010031,101010041,
-        101010044,101010047,101010299,101010299,101010325,101010328,101010652,101010653,101010699,101010699,101010731,101010732,101013025,101013025,101013050,101013050,101013075,101013075,101013100,101013100,101013125,101013125,101013150,101013150,101013175,101013175,101013200,101013200,
-        101013225,101013225,101013250,101013250,101013275,101013275,101013300,101013300,101013325,101013325,101013350,101013350,101013375,101013375,101013400,101013400,101013425,101013425,101013450,101013450,101013475,101013475,101013500,101013500,101013525,101013525,101013550,101013550,
-        101013575,101013575,101013600,101013600,101013625,101013625,101013650,101013650,101013675,101013675,101013700,101013700,101013725,101013725,101013750,101013750,101013775,101013775,101013800,101013800,101013825,101013825,101013875,101013875,101013900,101013900,101013925,101013925,
-        101013950,101013950,101013975,101013975,101014000,101014000,101014025,101014025,101014050,101014050,101014100,101014100,101014125,101014125,101014150,101014150,101014175,101014175,101014200,101014200,101014225,101014225,101014250,101014250,101014275,101014275,101014300,101014300,
-        101014325,101014325,101014350,101014350,101014375,101014375,101014400,101014400,101014450,101014450,101014475,101014475,101014500,101014500,101014525,101014525,101014550,101014550,101014575,101014575,101014600,101014600,101020001,101020002,101020025,101020029,101020033,101020042,
-        101020046,101020049,101020229,101020229,101020254,101020259,101020283,101020284,101020353,101020355,101020458,101020459,101020506,101020507,101020542,101020545,101020564,101020564,101020579,101020580,101030001,101030002,101030020,101030024,101030027,101030032,101030035,101030037,
-        101030041,101030044,101030172,101030172,101030211,101030212,101030215,101030215,101030239,101030240,101030330,101030330,101030517,101030517,101030561,101030561,101030565,101030565,101030598,101030599,101030638,101030638,101040001,101040002,101040021,101040025,101040029,101040038,
-        101040041,101040041,101040045,101040047,101040127,101040127,101040144,101040148,101040156,101040156,101040172,101040173,101040259,101040261,101040332,101040332,101040373,101040375,101040405,101040406,101040436,101040436,102000001,102000002,102000029,102000033,102000039,102000046,
-        102000051,102000053,102000056,102000058,102000121,102000121,102000132,102000132,102000135,102000136,102000193,102000194,102000266,102000268,102000327,102000327,102000374,102000374,102000399,102000400,102010001,102010002,102010091,102010095,102010098,102010104,102010108,102010110,
-        102010113,102010115,102010179,102010179,102010188,102010193,102010229,102010229,102010246,102010247,102010391,102010392,102010433,102010433,102010463,102010464,102010566,102010566,102020001,102020002,102020025,102020029,102020032,102020039,102020042,102020044,102020049,102020052,
-        102020110,102020110,102020123,102020123,102020126,102020127,102020180,102020181,102020244,102020246,102020299,102020300,102020345,102020345,102020368,102020368,102020371,102020371,102030001,102030002,102030024,102030035,102030038,102030040,102030045,102030048,102030138,102030138,
-        102030149,102030149,102030152,102030153,102030205,102030206,102030270,102030272,102030330,102030331,102030372,102030372,102030375,102030375,102030397,102030401,102030417,102030417,102030432,102030432,102030440,102030440,102040001,102040002,102040025,102040029,102040032,102040042,
-        102040045,102040048,102040086,102040086,102040096,102040100,102040152,102040153,102040223,102040225,102040364,102040364,102040408,102040408,104000001,104000002,104000024,104000028,104000032,104000042,104000046,104000049,104000134,104000134,104000150,104000150,104000153,104000154,
-        104000178,104000179,104000252,104000254,104000341,104000341,104000392,104000392,104000468,104000469,104010001,104010002,104010020,104010024,104010027,104010037,104010040,104010043,104010126,104010126,104010134,104010135,104010138,104010138,104010163,104010164,104010233,104010235,
-        104010322,104010322,104010370,104010370,104010375,104010375,104010450,104010452,104020001,104020002,104020021,104020025,104020028,104020039,104020042,104020044,104020129,104020129,104020141,104020141,104020145,104020146,104020169,104020170,104020232,104020235,104020322,104020323,
-        104020450,104020450,104020453,104020453,104030001,104030002,104030023,104030027,104030033,104030039,104030042,104030046,104030049,104030051,104030134,104030134,104030143,104030147,104030155,104030155,104030171,104030172,104030238,104030240,104030326,104030327,104030489,104030489,
-        104040001,104040002,104040023,104040027,104040031,104040041,104040044,104040047,104040132,104040132,104040153,104040156,104040181,104040182,104040249,104040251,104040343,104040343,104040394,104040394,104040468,104040469,104040542,104040542,106000001,106000002,106000022,106000026,
-        106000029,106000040,106000044,106000047,106000078,106000078,106000088,106000090,106000093,106000093,106000117,106000118,106000190,106000192,106000278,106000279,106000357,106000357,106010001,106010002,106010022,106010026,106010030,106010040,106010043,106010046,106010115,106010115,
-        106010123,106010125,106010128,106010128,106010136,106010136,106010153,106010154,106010218,106010220,106010306,106010307,106010387,106010387,106010421,106010421,106020001,106020002,106020020,106020024,106020027,106020031,106020034,106020038,106020041,106020043,106020075,106020075,
-        106020089,106020091,106020115,106020116,106020189,106020191,106020367,106020368,106020420,106020420,106020449,106020450,106020483,106020483,106030001,106030002,106030023,106030027,106030032,106030040,106030043,106030045,106030114,106030114,106030124,106030128,106030137,106030137,
-        106030154,106030155,106030224,106030226,106030403,106030403,106030482,106030482,106040001,106040002,106040021,106040025,106040028,106040044,106040047,106040050,106040081,106040081,106040093,106040097,106040126,106040127,106040195,106040197,106040283,106040284,106040363,106040363,
-        106040366,106040366,106040396,106040396,108000001,108000002,108000022,108000026,108000029,108000040,108000044,108000046,108000087,108000087,108000101,108000104,108000112,108000112,108000128,108000129,108000201,108000203,108000315,108000315,108000360,108000360,108000382,108000383,
-        108000418,108000418,108010001,108010002,108010020,108010024,108010028,108010039,108010042,108010044,108010078,108010078,108010087,108010091,108010100,108010100,108010117,108010118,108010191,108010193,108010284,108010285,108010325,108010325,108010328,108010328,108010350,108010352,
-        108020001,108020002,108020020,108020024,108020027,108020037,108020041,108020044,108020073,108020073,108020083,108020086,108020112,108020113,108020177,108020179,108020260,108020261,108020307,108020307,108020333,108020333,108020370,108020370,108030001,108030002,108030021,108030025,
-        108030028,108030037,108030040,108030043,108030069,108030069,108030081,108030084,108030109,108030110,108030186,108030188,108030320,108030320,108030363,108030363,108030386,108030386,108030422,108030422,108040001,108040002,108040020,108040024,108040028,108040038,108040041,108040044,
-        108040093,108040093,108040103,108040103,108040107,108040108,108040130,108040131,108040201,108040203,108040274,108040275,108040317,108040317,108040376,108040376,109000001,109000002,109000021,109000025,109000029,109000039,109000042,109000045,109000087,109000087,109000102,109000106,
-        109000131,109000132,109000206,109000208,109000261,109000262,109000333,109000333,109000425,109000425,109010001,109010002,109010020,109010024,109010027,109010037,109010041,109010044,109010083,109010083,109010094,109010097,109010122,109010123,109010195,109010197,109010250,109010251,
-        109010291,109010291,109010295,109010295,109010321,109010321,109010392,109010392,109020001,109020002,109020020,109020024,109020027,109020036,109020039,109020042,109020072,109020072,109020084,109020087,109030024,109030025,109030092,109030094,109030147,109030148,109030189,109030189,
-        109030192,109030192,109030217,109030221,109030269,109030269,109030284,109030285,110300332,110300332,110300508,110300508,110300605,110300609,110312197,110312197,110312203,110312203,110312299,110312303,110322052,110322053,110322168,110322172,110344261,110344263,110344402,110344406,
-        110352609,110352610,110352732,110352736,120300332,120300332,120300508,120300508,120300605,120300609,120312197,120312197,120312203,120312203,120312299,120312303,120322052,120322053,120322168,120322172,120344261,120344263,120344402,120344406,120352609,120352610,120352732,120352736,
-        130300332,130300332,130300508,130300508,130300605,130300609,130312197,130312197,130312203,130312203,130312299,130312303,130322052,130322053,130322168,130322172,130344261,130344263,130344402,130344406,130352609,130352610,130352732,130352736,140300332,140300332,140300508,140300508,
-        140300605,140300609,140312197,140312197,140312203,140312203,140312299,140312303,140322052,140322053,140322168,140322172,140344261,140344263,140344402,140344406,140352609,140352610,140352732,140352736,600330000,600330012,601030000,601030001,602040000,602040001,2024100201,2024100229
-    ];
-
-    /* ---------- 图鉴数据加载器（v5.100） ---------- */
-    const ATLAS_RARITY_LABEL = { 3: '神器', 4: '史诗', 6: '传说' };
-    // v5.101：收纳范围变为「史诗 + 传说 + Lv85 神器散件」，缓存版本必须升，旧缓存自然失效
-    const ATLAS_CACHE_KEY = 'dnf_atlas_equip_v5101';
-    const ATLAS_CACHE_VER = 5101;
-    const ATLAS_TTL_FULL = 7 * 24 * 60 * 60 * 1000;   // 完整数据：7 天
-    const ATLAS_TTL_PART = 12 * 60 * 60 * 1000;        // 未跑完的数据：12 小时
-    const ATLAS_CONCURRENCY = 6;                        // 与上一轮 ID 段扫描一致，实测 0 次 429
-    const ATLAS_REQ_TIMEOUT = 8000;
-
-    const ATLAS_AFFIX_LABEL = {
-        'attack speed': '攻击速度', 'cast speed': '施放速度', 'move speed': '移动速度',
-        'stuck': '硬直', 'stuck resistance': '硬直抗性', 'hit recovery': '硬直恢复',
-        'physical critical hit': '物理暴击', 'magical critical hit': '魔法暴击',
-        'HP MAX': 'HP 上限', 'MP MAX': 'MP 上限',
-        'HP regen speed': 'HP 恢复速度', 'MP regen speed': 'MP 恢复速度',
-        'anti evil': '抗魔值', 'inventory limit': '背包上限', 'jump power': '跳跃力',
-        'all elemental attack': '全属性强化', 'all elemental resistance': '全属性抗性',
-        'all activestatus resistance': '全异常状态抗性',
-        'fire attack': '火属性强化', 'water attack': '冰属性强化', 'light attack': '光属性强化', 'dark attack': '暗属性强化',
-        'fire resistance': '火属性抗性', 'water resistance': '冰属性抗性', 'dark resistance': '暗属性抗性',
-        'freeze resistance': '冰冻抗性', 'bleeding resistance': '出血抗性',
-        'curse resistance': '诅咒抗性', 'burn resistance': '灼伤抗性',
-    };
-    const ATLAS_ELEM_LABEL = { fire: '火', water: '冰', light: '光', dark: '暗' };
-    const ATLAS_ARMOR_LABEL = { cloth: '布甲', leather: '皮甲', light: '轻甲', heavy: '重甲', plate: '板甲' };
-    const ATLAS_SLOT_TYPE = {
-        coat: '上衣', pants: '下装', shoulder: '头肩', belt: '腰带', shoes: '鞋',
-        amulet: '项链', wrist: '手镯', ring: '戒指', magicstone: '魔法石', support: '辅助装备',
-    };
-
-    let equipData = ATLAS_SEED.slice();
-    let equipLoad = { status: 'idle', done: 0, total: 0, hit: 0, next: 0, source: '', err: '' };
-    let equipAbort = false;
-    let equipRun = 0;
-    let atlasFound = null;
-    let atlasSkillNames = null;
-    let _atlasIds = null;
-    let _atlasRenderAt = 0;
-
-    /** ID 段展开成候选 id（只算一次，7745 个） */
-    function atlasCandidateIds() {
-        if (_atlasIds) return _atlasIds;
-        const out = [];
-        for (let i = 0; i < ATLAS_ID_RANGES.length; i += 2) {
-            const s = ATLAS_ID_RANGES[i], e = ATLAS_ID_RANGES[i + 1];
-            for (let id = s; id <= e; id++) out.push(id);
-        }
-        _atlasIds = out;
-        return out;
-    }
-
-    function atlasCacheRead() {
-        try {
-            const raw = localStorage.getItem(ATLAS_CACHE_KEY);
-            if (!raw) return null;
-            const obj = JSON.parse(raw);
-            if (!obj || obj.v !== ATLAS_CACHE_VER || !Array.isArray(obj.items) || !obj.items.length) return null;
-            const ttl = obj.complete ? ATLAS_TTL_FULL : ATLAS_TTL_PART;
-            if (!Number.isFinite(obj.ts) || Date.now() - obj.ts > ttl) return null;
-            return obj;
-        } catch (_) { return null; }
-    }
-    function atlasCacheWrite(items, complete, next) {
-        try {
-            localStorage.setItem(ATLAS_CACHE_KEY, JSON.stringify({
-                v: ATLAS_CACHE_VER, ts: Date.now(), complete: !!complete, next: Number(next) || 0, items: items,
-            }));
-        } catch (err) {
-            // 配额不足只影响下次冷启动速度，不影响本次已展示的数据
-            log('[图鉴] 缓存写入失败:', err && err.name);
-        }
-    }
-
-    function atlasTypeText(raw) {
-        if (!raw) return '';
-        if (raw.slot === 'weapon') return WG_LABEL[raw.weapon_group] || '';
-        if (Object.prototype.hasOwnProperty.call(ATLAS_SLOT_TYPE, raw.slot)
-            && ['coat', 'pants', 'shoulder', 'belt', 'shoes'].indexOf(raw.slot) >= 0) {
-            return (ATLAS_ARMOR_LABEL[raw.armor_type] || '') + ATLAS_SLOT_TYPE[raw.slot];
-        }
-        return ATLAS_SLOT_TYPE[raw.slot] || '';
-    }
-    /** 与旧图鉴一致：大~小（接口给的是 [小,大]） */
-    function atlasRangeText(r) {
-        if (!Array.isArray(r) || r.length < 2) return '';
-        const a = Number(r[0]), b = Number(r[1]);
-        if (!Number.isFinite(a) || !Number.isFinite(b) || (!a && !b)) return '';
-        return Math.max(a, b) + '~' + Math.min(a, b);
-    }
-    // 只有这些词条按百分比展示，其余（HP/MP 上限、抗魔值等）是固定值
-    const ATLAS_PCT_KEYS = new Set([
-        'attack speed', 'cast speed', 'move speed', 'stuck resistance', 'hit recovery',
-        'physical critical hit', 'magical critical hit',
-        'all elemental attack', 'all elemental resistance', 'all activestatus resistance',
-        'fire attack', 'water attack', 'light attack', 'dark attack',
-        'fire resistance', 'water resistance', 'dark resistance',
-        'freeze resistance', 'bleeding resistance', 'curse resistance', 'burn resistance',
-    ]);
-    function atlasAffixText(list) {
-        if (!Array.isArray(list) || !list.length) return '';
-        const out = [];
-        for (const x of list) {
-            if (!x || !x.key) continue;
-            const v = Number(x.value) || 0;
-            out.push((ATLAS_AFFIX_LABEL[x.key] || x.key) + ' ' + (v >= 0 ? '+' : '-') + Math.abs(v)
-                + (ATLAS_PCT_KEYS.has(x.key) ? '%' : ''));
-        }
-        return out.join('　');
-    }
-    /** 技能加成按「名字+等级」去重（同一技能在多个职业分支重复出现时只留一条） */
-    function atlasSkillText(list) {
-        if (!Array.isArray(list) || !list.length) return [];
-        const names = atlasSkillNames || {};
-        const seen = new Set(), out = [];
-        for (const s of list) {
-            if (!s) continue;
-            const nm = names[s.job + ':' + s.skill_id] || ('技能 ' + s.skill_id);
-            const text = '[' + nm + '] +' + (Number(s.level_bonus) || 0) + '级';
-            if (seen.has(text)) continue;
-            seen.add(text);
-            out.push(text);
-            if (out.length >= 12) break;
-        }
-        return out;
-    }
-    function atlasIconPath(path, index) {
-        if (!path) return '';
-        const key = String(path).toLowerCase().replace(/\.img$/, '').replace(/\//g, '_');
-        return '/assets/icons/sprite_' + key + '_' + (Number(index) || 0) + '.png';
-    }
-    /** 接口记录 → 图鉴记录；只收史诗(4)、传说(6)、以及 Lv85 神器散件(3 且无套装) */
-    function atlasFromApi(raw) {
-        if (!raw) return null;
-        const rarity = Number(raw.rarity);
-        const keep = rarity === 4 || rarity === 6
-            || (rarity === 3 && Number(raw.level) === 85 && !raw.set_name);
-        if (!keep) return null;
-        const explain = String(raw.basic_explain || '').split(/\r?\n/)
-            .map(s => s.trim()).filter(Boolean);
-        return {
-            id: Number(raw.item_id),
-            rarity: Number(raw.rarity),
-            name: raw.name || ('物品 ' + raw.item_id),
-            level: Number(raw.level) || 0,
-            slot: raw.slot || '',
-            armor: raw.armor_type || '',
-            wg: raw.weapon_group || '',
-            type: atlasTypeText(raw),
-            icon: atlasIconPath(raw.icon_path, raw.icon_index),
-            atk: atlasRangeText(raw.patk_range),
-            matk: atlasRangeText(raw.matk_range),
-            ind: 0,
-            pdef: atlasRangeText(raw.pdef_range),
-            mdef: atlasRangeText(raw.mdef_range),
-            str: Number(raw.str) || 0,
-            intel: Number(raw.intel) || 0,
-            vit: Number(raw.vit) || 0,
-            spr: Number(raw.spr) || 0,
-            elem: ATLAS_ELEM_LABEL[raw.elemental_property] || '',
-            addDmg: Number(raw.add_damage) || 0,
-            incDmg: Number(raw.increase_damage) || 0,
-            affix: atlasAffixText(raw.affixes),
-            skills: atlasSkillText(raw.skill_bonuses),
-            explain: explain,
-            set: raw.set_name || '',
-        };
-    }
-
-    function atlasMerge(base, add) {
-        const map = new Map();
-        base.forEach(x => map.set(Number(x.id), x));
-        add.forEach(x => map.set(Number(x.id), x));
-        return [...map.values()].sort((a, b) =>
-            (Number(b.rarity) - Number(a.rarity)) || (Number(b.level) - Number(a.level))
-            || String(a.name).localeCompare(String(b.name), 'zh'));
-    }
-
-    /** 单个接口 GET：统一超时与 429/404 区分 */
-    async function atlasFetch(url) {
-        const token = localStorage.getItem('dnf_idle_token') || '';
-        const headers = token ? { Accept: 'application/json', Authorization: 'Bearer ' + token } : { Accept: 'application/json' };
-        const ac = new AbortController();
-        const timer = setTimeout(() => ac.abort(), ATLAS_REQ_TIMEOUT);
-        try {
-            const res = await fetch(url, { headers: headers, signal: ac.signal });
-            if (res.status === 404) return { notFound: true };
-            if (res.status === 429) return { rateLimited: true };
-            if (!res.ok) return { bad: res.status };
-            return { data: await res.json() };
-        } finally {
-            clearTimeout(timer);
-        }
-    }
-
-    /**
-     * 首次打开装备页时调用：
-     *   ① 命中未过期缓存 → 直接用（未跑完的继续在后台补）；
-     *   ② 否则先用最小基线渲染，再后台逐件拉取，边拉边刷新列表。
-     */
-    function ensureEquipData(force) {
-        if (!force) {
-            if (equipLoad.status === 'loading') return;
-            if (equipLoad.status === 'ready') return;
-        }
-        const cached = force ? null : atlasCacheRead();
-        if (cached) {
-            equipData = atlasMerge(ATLAS_SEED, cached.items);
-            equipLoad = { status: 'ready', done: 0, total: 0, hit: cached.items.length, next: 0, source: 'cache', err: '' };
-            renderAtlasProgress();
-            if (state && state.detail === null) renderList();
-            if (!cached.complete) atlasScan(Number(cached.next) || 0, cached.items);
-            return;
-        }
-        atlasScan(0, []);
-    }
-
-    function atlasStopScan() {
-        if (equipLoad.status !== 'loading') return;
-        equipAbort = true;
-        equipRun++;
-        const items = atlasFound ? [...atlasFound.values()] : [];
-        atlasCacheWrite(items, false, equipLoad.next);
-        equipLoad.status = 'aborted';
-        equipLoad.err = '已停止：已加载 ' + items.length + ' 件，可继续';
-        renderAtlasProgress();
-    }
-
-    async function atlasScan(start, seedItems) {
-        const run = ++equipRun;
-        equipAbort = false;
-        const ids = atlasCandidateIds();
-        const found = new Map();
-        (seedItems || []).forEach(x => found.set(Number(x.id), x));
-        atlasFound = found;
-        equipData = atlasMerge(ATLAS_SEED, [...found.values()]);
-        equipLoad = { status: 'loading', done: start, total: ids.length, hit: found.size, next: start, source: 'network', err: '' };
-        renderAtlasProgress();
-        if (state && state.detail === null) renderList();
-
-        if (!atlasSkillNames) {
-            try {
-                const r = await atlasFetch('/api/meta/skill-names');
-                if (r && r.data && r.data.skill_names) atlasSkillNames = r.data.skill_names;
-            } catch (_) { /* 拿不到就退回「技能 <id>」显示 */ }
-        }
-
-        let idx = start, done = start, rateLimited = 0, netFail = 0, halt = false;
-        const failed = [];
-        const flush = (force) => {
-            const now = Date.now();
-            if (!force && now - _atlasRenderAt < 800) return;
-            _atlasRenderAt = now;
-            equipData = atlasMerge(ATLAS_SEED, [...found.values()]);
-            renderAtlasProgress();
-            if (panel && panel.style.display !== 'none' && state.detail === null) renderList();
-        };
-
-        const worker = async () => {
-            while (true) {
-                if (run !== equipRun || equipAbort || halt) return;
-                const i = idx++;
-                if (i >= ids.length) return;
-                let r;
-                try { r = await atlasFetch('/api/items/' + ids[i]); }
-                catch (_) { r = { failed: true }; }
-                if (r && r.rateLimited) {
-                    rateLimited++;
-                    await new Promise(res => setTimeout(res, 1500));
-                    if (rateLimited <= 20) failed.push(ids[i]);
-                } else if (r && r.failed) {
-                    netFail++;
-                    failed.push(ids[i]);
-                } else if (r && r.bad) {
-                    netFail++;
-                    failed.push(ids[i]);
-                } else if (r && r.data) {
-                    const rec = atlasFromApi(r.data);
-                    if (rec) found.set(rec.id, rec);
-                }
-                // 连续 30 个请求全挂且一条都没命中 → 判定网络/接口不可用，立刻停下回到基线
-                if (netFail >= 30 && found.size <= ATLAS_SEED.length) halt = true;
-                done++;
-                equipLoad.done = done;
-                equipLoad.hit = found.size;
-                equipLoad.next = Math.min(idx, ids.length);
-                flush(false);
-            }
-        };
-        await Promise.all(Array.from({ length: ATLAS_CONCURRENCY }, worker));
-        if (run !== equipRun) return;
-
-        // 失败（超时/网络）重试一轮
-        for (const id of failed) {
-            if (run !== equipRun || equipAbort) break;
-            try {
-                const r = await atlasFetch('/api/items/' + id);
-                if (r && r.data) {
-                    const rec = atlasFromApi(r.data);
-                    if (rec) found.set(rec.id, rec);
-                }
-            } catch (_) { }
-        }
-        if (run !== equipRun) return;
-
-        const items = [...found.values()];
-        // 整段网络失败（一条都没拉到）时不当成正常加载完成，也不写「完整」缓存
-        if (netFail > 0 && items.length <= ATLAS_SEED.length && !equipAbort) {
-            equipData = atlasMerge(ATLAS_SEED, items);
-            equipLoad.status = 'error';
-            equipLoad.hit = items.length;
-            equipLoad.err = '拉取失败（' + netFail + ' 个请求异常），当前显示内置基线 ' + ATLAS_SEED.length + ' 件';
-            renderAtlasProgress();
-            if (!state.detail) renderList();
-            return;
-        }
-        const complete = !equipAbort && equipLoad.next >= ids.length && netFail === 0;
-        equipData = atlasMerge(ATLAS_SEED, items);
-        equipLoad.status = 'ready';
-        equipLoad.hit = items.length;
-        equipLoad.source = 'network';
-        equipLoad.err = '';
-        if (equipAbort) {
-            equipLoad.status = 'aborted';
-            equipLoad.err = '已停止：已加载 ' + items.length + ' 件，可继续';
-        }
-        atlasCacheWrite(items, complete, complete ? 0 : equipLoad.next);
-        renderAtlasProgress();
-        if (!state.detail) renderList();
-    }
-
-    function renderAtlasProgress() {
-        if (!loadEl) return;
-        const L = equipLoad;
-        if (L.status === 'loading') {
-            const pct = L.total ? Math.round(L.done / L.total * 100) : 0;
-            loadEl.style.display = 'flex';
-            loadEl.innerHTML = '<div class="g85-lbar"><i style="width:' + pct + '%"></i></div>' +
-                '<span class="g85-ltxt">加载 ' + L.done + '/' + L.total + ' · 命中 ' + L.hit + '</span>' +
-                '<button type="button" data-act="stop">停止</button>';
-        } else if (L.status === 'aborted' || L.status === 'error') {
-            loadEl.style.display = 'flex';
-            loadEl.innerHTML = '<span class="g85-ltxt">' + esc(L.err || '加载中断') + '</span>' +
-                '<button type="button" data-act="retry">' + (L.status === 'error' ? '重试' : '继续') + '</button>';
-        } else {
-            loadEl.style.display = 'none';
-            loadEl.innerHTML = '';
-        }
-        const stop = loadEl.querySelector('[data-act="stop"]');
-        if (stop) stop.onclick = atlasStopScan;
-        const retry = loadEl.querySelector('[data-act="retry"]');
-        if (retry) retry.onclick = () => ensureEquipData(false);
-    }
+    const ITEMS = [{"id":100050203,"name":"逝魔之疾咒长袍","level":85,"slot":"coat","armor":"cloth","wg":"","type":"布甲上衣","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_coat_cloth_coat_21.png","atk":"","matk":"","ind":0,"pdef":"1224~1116","mdef":"","str":0,"intel":46,"vit":0,"spr":46,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["施放技能时， 可以通过消耗自身1%的MP值， 增加15%的魔法攻击力和独立攻击力， 效果持续60秒。"],"set":""},{"id":100050204,"name":"封霜雪影长袍","level":85,"slot":"coat","armor":"cloth","wg":"","type":"布甲上衣","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_coat_cloth_coat_22.png","atk":"","matk":"","ind":0,"pdef":"1224~1116","mdef":"","str":0,"intel":46,"vit":0,"spr":46,"elem":"","addDmg":0,"incDmg":0,"affix":"魔法暴击 +5%　水属性攻击 +10%","skills":[],"explain":["装备时， 可以使300px范围内的所有敌人减少44点的冰属性抗性。"],"set":""},{"id":100060131,"name":"暗魅之影上衣","level":85,"slot":"coat","armor":"leather","wg":"","type":"皮甲上衣","icon":"/assets/icons/sprite_item_new_equipment_03_leather_coat_leather_coat_22.png","atk":"","matk":"","ind":0,"pdef":"2448~2232","mdef":"","str":84,"intel":84,"vit":0,"spr":42,"elem":"","addDmg":0,"incDmg":18,"affix":"","skills":[],"explain":["背击攻击时，有1%的几率使自身进入伪装状态5秒。 (冷却时间5秒)","攻击时伤害 +18%"],"set":""},{"id":100060132,"name":"战术之王的御敌胸甲","level":85,"slot":"coat","armor":"leather","wg":"","type":"皮甲上衣","icon":"/assets/icons/sprite_item_new_equipment_03_leather_coat_leather_coat_23.png","atk":"","matk":"","ind":0,"pdef":"2448~2232","mdef":"","str":69,"intel":69,"vit":0,"spr":42,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 +2%　stuck resistance +2%","skills":[],"explain":["装备时，可以使300px范围内的队员增加80点物理攻击力。","装备时，可以使300px范围内的队员增加80点魔法攻击力。","装备时，可以使300px范围内的队员增加80点独立攻击力。"],"set":""},{"id":100070158,"name":"天御雷罚战甲","level":85,"slot":"coat","armor":"light","wg":"","type":"轻甲上衣","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_coat_larmor_coat_21.png","atk":"59~59","matk":"59~59","ind":67,"pdef":"3672~3348","mdef":"","str":46,"intel":31,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +3%　魔法暴击 +3%　光属性攻击 +20%","skills":[],"explain":["攻击时， 有5%的几率发动雷电之怒。 (冷却时间0.5秒)","攻击时， 有5%的几率发动雷电之怒攻击400px范围内的所有敌人。 (冷却时间15秒)"],"set":""},{"id":100070159,"name":"最佳球手的暴走战衣","level":85,"slot":"coat","armor":"light","wg":"","type":"轻甲上衣","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_coat_larmor_coat_22.png","atk":"","matk":"","ind":0,"pdef":"3672~3348","mdef":"","str":46,"intel":31,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":18,"affix":"","skills":[],"explain":["攻击时， 增加18%的伤害。"],"set":""},{"id":100080138,"name":"誓血之盟铠甲","level":85,"slot":"coat","armor":"heavy","wg":"","type":"重甲上衣","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_coat_harmor_coat_20.png","atk":"","matk":"","ind":0,"pdef":"4896~4464","mdef":"","str":242,"intel":231,"vit":39,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["HP为100%时， 会减少15%的HP值。","HP从100%起每减少1%时， 会额外增加10点力量和智力、 0.7%的攻击速度和1.1%的施放速度。"],"set":""},{"id":100080139,"name":"千蛛碎影之毒牙胸甲","level":85,"slot":"coat","armor":"heavy","wg":"","type":"重甲上衣","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_coat_harmor_coat_21.png","atk":"","matk":"","ind":0,"pdef":"4896~4464","mdef":"","str":182,"intel":171,"vit":39,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["攻击时， 有10%的几率使敌人进入中毒状态。","攻击中毒状态的敌人时， 敌人的防御力减少， 效果持续10秒。","地下城中：中毒伤害 +20%"],"set":""},{"id":100090074,"name":"魔战无双胸甲","level":85,"slot":"coat","armor":"plate","wg":"","type":"板甲上衣","icon":"/assets/icons/sprite_item_new_equipment_06_plate_coat_plate_coat_21.png","atk":"","matk":"","ind":0,"pdef":"6120~5580","mdef":"","str":39,"intel":39,"vit":42,"spr":0,"elem":"","addDmg":0,"incDmg":10,"affix":"施放速度 +5%　最大MP +300%","skills":[],"explain":["所有技能MP消耗量 +15%","所有技能冷却时间 -12%","对敌人的伤害 +10%"],"set":""},{"id":100090075,"name":"霸域英豪胸甲","level":85,"slot":"coat","armor":"plate","wg":"","type":"板甲上衣","icon":"/assets/icons/sprite_item_new_equipment_06_plate_coat_plate_coat_22.png","atk":"","matk":"","ind":0,"pdef":"6120~5580","mdef":"","str":89,"intel":89,"vit":42,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["被物理攻击时， 使自身进入霸体状态5秒。 (冷却时间5秒)","物理攻击时， 有10%的几率使自身进入霸体状态5秒。 (冷却时间5秒)","该装备的霸体效果发动后， 使自身时增加100点物理攻击力、 100点魔法攻击力和100点独立攻击力。","(解除装备后效果消失)"],"set":""},{"id":100100133,"name":"逝魔之暴烈长裤","level":85,"slot":"pants","armor":"cloth","wg":"","type":"布甲下装","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_pants_cloth_pants_19.png","atk":"","matk":"","ind":0,"pdef":"1020~930","mdef":"","str":0,"intel":46,"vit":0,"spr":46,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["攻击和施放技能时， 消耗1%的MP值， 增加15%的魔法暴击伤害， 效果持续60秒。"],"set":""},{"id":100100134,"name":"火殒灭炎长裤","level":85,"slot":"pants","armor":"cloth","wg":"","type":"布甲下装","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_pants_cloth_pants_20.png","atk":"","matk":"","ind":0,"pdef":"1020~930","mdef":"","str":0,"intel":46,"vit":0,"spr":46,"elem":"","addDmg":0,"incDmg":0,"affix":"魔法暴击 +5%　火属性攻击 +10%","skills":[],"explain":["装备时， 可以使300px范围内的所有敌人减少44点的火属性抗性。"],"set":""},{"id":100110119,"name":"血舞之牙护腿","level":85,"slot":"pants","armor":"leather","wg":"","type":"皮甲下装","icon":"/assets/icons/sprite_item_new_equipment_03_leather_pants_leather_pants_18.png","atk":"","matk":"","ind":0,"pdef":"2040~1860","mdef":"","str":84,"intel":84,"vit":0,"spr":42,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["破招攻击时， 有1%的几率进入伪装状态5秒。 (冷却时间5秒)","暴击伤害 +15%"],"set":""},{"id":100110120,"name":"战术之王的御敌腿甲","level":85,"slot":"pants","armor":"leather","wg":"","type":"皮甲下装","icon":"/assets/icons/sprite_item_new_equipment_03_leather_pants_leather_pants_19.png","atk":"","matk":"","ind":0,"pdef":"2040~1860","mdef":"","str":69,"intel":69,"vit":0,"spr":42,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 +2%　stuck resistance +2%","skills":[],"explain":["装备时，可以使300px范围内的队员增加10%的物理暴击率。","装备时，可以使300px范围内的队员增加10%的魔法暴击率。"],"set":""},{"id":100120151,"name":"天御炎袭护腿","level":85,"slot":"pants","armor":"light","wg":"","type":"轻甲下装","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_pants_larmor_pants_19.png","atk":"59~59","matk":"59~59","ind":67,"pdef":"3060~2790","mdef":"","str":46,"intel":31,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +3%　魔法暴击 +3%　火属性攻击 +20%","skills":[],"explain":["攻击时， 有5%的几率生成烈焰攻击敌人。 (冷却时间0.5秒)","攻击时， 有5%的几率生成烈焰攻击400px范围内的所有敌人。 (冷却时间15秒)"],"set":""},{"id":100120152,"name":"最佳球手的奇袭长裤","level":85,"slot":"pants","armor":"light","wg":"","type":"轻甲下装","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_pants_larmor_pants_20.png","atk":"","matk":"","ind":0,"pdef":"3060~2790","mdef":"","str":46,"intel":31,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["暴击伤害 +15%","背击攻击时， 暴击伤害 +20%"],"set":""},{"id":100130132,"name":"誓血之盟腿甲","level":85,"slot":"pants","armor":"heavy","wg":"","type":"重甲下装","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_pants_harmor_pants_18.png","atk":"","matk":"","ind":0,"pdef":"4080~3720","mdef":"","str":42,"intel":31,"vit":39,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +15%　魔法暴击 +15%","skills":[],"explain":["MP为100%时， 会减少15%的MP值。","MP从100%起每减少1%时， 会增加1%的物理暴击率和魔法暴击率。"],"set":""},{"id":100130133,"name":"千蛛碎影之蛛网护腿","level":85,"slot":"pants","armor":"heavy","wg":"","type":"重甲下装","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_pants_harmor_pants_19.png","atk":"","matk":"","ind":0,"pdef":"4080~3720","mdef":"","str":182,"intel":173,"vit":39,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["攻击时有10%的几率使敌人进入束缚状态。","攻击束缚状态的敌人时， 敌人的防御力减少， 效果持续10秒。"],"set":""},{"id":100140069,"name":"魔战无双腿甲","level":85,"slot":"pants","armor":"plate","wg":"","type":"板甲下装","icon":"/assets/icons/sprite_item_new_equipment_06_plate_pants_plate_pants_18.png","atk":"","matk":"","ind":0,"pdef":"5100~4650","mdef":"","str":39,"intel":39,"vit":42,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +5%　施放速度 +5%　移动速度 +5%","skills":[],"explain":["所有技能冷却时间 -10%"],"set":""},{"id":100140070,"name":"霸域英豪护腿","level":85,"slot":"pants","armor":"plate","wg":"","type":"板甲下装","icon":"/assets/icons/sprite_item_new_equipment_06_plate_pants_plate_pants_19.png","atk":"","matk":"","ind":0,"pdef":"5100~4650","mdef":"","str":89,"intel":89,"vit":42,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["被魔法攻击时， 可以进入霸体状态5秒。 (冷却时间5秒)","魔法攻击时， 有10%的几率发动霸体状态,， 效果持续5秒。 (冷却时间5秒)","该装备的霸体状态下， 增加100点物理攻击力、 魔法攻击力和独立攻击力。","(解除装备后效果消失)"],"set":""},{"id":100150124,"name":"逝魔之灵悟肩甲","level":85,"slot":"shoulder","armor":"cloth","wg":"","type":"布甲头肩","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_neck_cloth_neck_17.png","atk":"","matk":"","ind":0,"pdef":"816~744","mdef":"","str":0,"intel":37,"vit":0,"spr":37,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["每10秒减少1%的MP值。","攻击和施放技能时， 增加2%的魔法攻击力和独立攻击力， 效果持续60秒。"],"set":""},{"id":100150125,"name":"蚀日无辉肩甲","level":85,"slot":"shoulder","armor":"cloth","wg":"","type":"布甲头肩","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_neck_cloth_neck_18.png","atk":"","matk":"","ind":0,"pdef":"816~744","mdef":"","str":0,"intel":77,"vit":0,"spr":37,"elem":"","addDmg":0,"incDmg":0,"affix":"光属性攻击 +10%","skills":[],"explain":["装备时， 可以使300px范围内的所有敌人减少44点的光属性抗性。"],"set":""},{"id":100160086,"name":"冥殇之刃肩甲","level":85,"slot":"shoulder","armor":"leather","wg":"","type":"皮甲头肩","icon":"/assets/icons/sprite_item_new_equipment_03_leather_neck_leather_neck_17.png","atk":"","matk":"","ind":0,"pdef":"1632~1488","mdef":"","str":61,"intel":61,"vit":0,"spr":34,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +5%　魔法暴击 +5%","skills":[],"explain":["攻击时， 有1%的几率进入伪装状态5秒。 (冷却时间5秒)","攻击时， 使自身增加15%的攻击速度、 10%的物理暴击率和魔法暴击率， 效果持续10秒。 (冷却时间10秒)"],"set":""},{"id":100160087,"name":"战术之王的御敌肩甲","level":85,"slot":"shoulder","armor":"leather","wg":"","type":"皮甲头肩","icon":"/assets/icons/sprite_item_new_equipment_03_leather_neck_leather_neck_18.png","atk":"","matk":"","ind":0,"pdef":"1632~1488","mdef":"","str":61,"intel":61,"vit":0,"spr":34,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 +10%　stuck resistance +1%","skills":[],"explain":["装备时，可以使300px范围内的队员增加10%的攻击速度。","装备时，可以使300px范围内的队员增加15%的施放速度。","装备时，可以使300px范围内的队员增加10%的移动速度。"],"set":""},{"id":100170142,"name":"天御虫噬护肩","level":85,"slot":"shoulder","armor":"light","wg":"","type":"轻甲头肩","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_neck_larmor_neck_17.png","atk":"59~59","matk":"59~59","ind":67,"pdef":"2448~2232","mdef":"","str":37,"intel":25,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +3%　魔法暴击 +3%　暗属性攻击 +20%","skills":[],"explain":["攻击时， 有5%的几率召唤出黑色蜂群攻击敌人。 (冷却时间0.5秒)","攻击时， 有5%的几率召唤出黑色蜂群攻击400px范围内的所有敌人。 (冷却时间15秒)"],"set":""},{"id":100170143,"name":"最佳球手的反击护具","level":85,"slot":"shoulder","armor":"light","wg":"","type":"轻甲头肩","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_neck_larmor_neck_18.png","atk":"","matk":"","ind":0,"pdef":"2448~2232","mdef":"","str":337,"intel":325,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"最大HP +350%","skills":[],"explain":["被击时， 使自身进入霸体状态2秒。"],"set":""},{"id":100180124,"name":"誓血之盟肩甲","level":85,"slot":"shoulder","armor":"heavy","wg":"","type":"重甲头肩","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_neck_harmor_neck_18.png","atk":"","matk":"","ind":0,"pdef":"3264~2976","mdef":"","str":34,"intel":25,"vit":31,"spr":0,"elem":"","addDmg":0,"incDmg":15,"affix":"最大MP +500%","skills":[],"explain":["所有技能MP消耗量 +15%","对敌人的伤害 +15%"],"set":""},{"id":100180125,"name":"千蛛碎影之蛛丝肩甲","level":85,"slot":"shoulder","armor":"heavy","wg":"","type":"重甲头肩","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_neck_harmor_neck_19.png","atk":"","matk":"","ind":0,"pdef":"3264~2976","mdef":"","str":134,"intel":125,"vit":31,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["攻击时， 有10%的几率使敌人进入感电状态。","攻击感电状态的敌人时， 敌人的防御力减少， 效果持续10秒。","地下城中：感电伤害 +20%"],"set":""},{"id":100190058,"name":"魔战无双肩甲","level":85,"slot":"shoulder","armor":"plate","wg":"","type":"板甲头肩","icon":"/assets/icons/sprite_item_new_equipment_06_plate_neck_plate_neck_17.png","atk":"","matk":"","ind":0,"pdef":"4080~3720","mdef":"","str":31,"intel":31,"vit":34,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +12%　施放速度 +15%　移动速度 +5%","skills":[],"explain":["攻击时， 有5%几率发动提升3.5倍攻击力效果的[基础精通]。"],"set":""},{"id":100190059,"name":"霸域英豪护肩","level":85,"slot":"shoulder","armor":"plate","wg":"","type":"板甲头肩","icon":"/assets/icons/sprite_item_new_equipment_06_plate_neck_plate_neck_18.png","atk":"","matk":"","ind":0,"pdef":"4080~3720","mdef":"","str":31,"intel":31,"vit":34,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +7%　魔法暴击 +7%","skills":[],"explain":["被远程攻击时， 可以使自身进入霸体状态5秒。 (冷却时间5秒)","远程攻击时， 可以使自身进入霸体状态5秒。 (冷却时间5秒)","在该装备的霸体状态下， 增加15%暴击伤害。","(解除装备后效果消失)"],"set":""},{"id":100200104,"name":"逝魔之灵心腰带","level":85,"slot":"belt","armor":"cloth","wg":"","type":"布甲腰带","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_belt_cloth_belt_17.png","atk":"","matk":"","ind":0,"pdef":"408~372","mdef":"","str":0,"intel":28,"vit":0,"spr":28,"elem":"","addDmg":0,"incDmg":0,"affix":"inventory limit +3000%","skills":[],"explain":["攻击时， 可以通过消耗自身1%的MP值， 增加20%的魔法暴击率， 效果持续60秒。"],"set":""},{"id":100200105,"name":"暗殇绝影腰带","level":85,"slot":"belt","armor":"cloth","wg":"","type":"布甲腰带","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_belt_cloth_belt_18.png","atk":"","matk":"","ind":0,"pdef":"408~372","mdef":"","str":0,"intel":68,"vit":0,"spr":28,"elem":"","addDmg":0,"incDmg":0,"affix":"inventory limit +3000%　暗属性攻击 +10%","skills":[],"explain":["装备时， 可以使300px范围内的所有敌人减少44点的暗属性抗性。"],"set":""},{"id":100210108,"name":"亡灵之帐腰带","level":85,"slot":"belt","armor":"leather","wg":"","type":"皮甲腰带","icon":"/assets/icons/sprite_item_new_equipment_03_leather_belt_leather_belt_18.png","atk":"","matk":"","ind":0,"pdef":"816~744","mdef":"","str":53,"intel":53,"vit":0,"spr":25,"elem":"","addDmg":0,"incDmg":0,"affix":"inventory limit +3000%","skills":[],"explain":["施放技能时， 有5%的几率使自身进入伪装状态5秒。 (冷却时间5秒)","攻击时， 增加100点物理攻击力、 魔法攻击力和独立攻击力， 效果持续30秒。"],"set":""},{"id":100210109,"name":"战术之王的御敌腰带","level":85,"slot":"belt","armor":"leather","wg":"","type":"皮甲腰带","icon":"/assets/icons/sprite_item_new_equipment_03_leather_belt_leather_belt_19.png","atk":"","matk":"","ind":0,"pdef":"816~744","mdef":"","str":53,"intel":53,"vit":0,"spr":25,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 +1%　stuck resistance +1%　inventory limit +3000%","skills":[],"explain":["装备后， 可以使300px范围内的队员暗属性强化增加20。","装备后， 可以使300px范围内的队员光属性强化增加20。","装备后， 可以使300px范围内的队员火属性强化增加20。","装备后， 可以使300px范围内的队员冰属性强化增加20。"],"set":""},{"id":100220137,"name":"天御凝霜腰带","level":85,"slot":"belt","armor":"light","wg":"","type":"轻甲腰带","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_belt_larmor_belt_17.png","atk":"59~59","matk":"59~59","ind":67,"pdef":"1224~1116","mdef":"","str":28,"intel":18,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"inventory limit +3000%　物理暴击 +3%　魔法暴击 +3%　水属性攻击 +20%","skills":[],"explain":["攻击时， 有5%的几率生成冰霜爆炸。 (冷却时间0.5秒)","攻击时， 有5%的几率生成冰霜爆炸攻击400px范围内的所有敌人。 (冷却时间15秒)"],"set":""},{"id":100220138,"name":"最佳球手的冲锋腰带","level":85,"slot":"belt","armor":"light","wg":"","type":"轻甲腰带","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_belt_larmor_belt_18.png","atk":"","matk":"","ind":0,"pdef":"1224~1116","mdef":"","str":28,"intel":18,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 +5%　stuck resistance +5%　inventory limit +3000%　物理暴击 +15%　魔法暴击 +15%","skills":[],"explain":["破招攻击时， 有10%的几率使自身进入霸体状态， 效果持续20秒。"],"set":""},{"id":100230124,"name":"誓血之盟腰带","level":85,"slot":"belt","armor":"heavy","wg":"","type":"重甲腰带","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_belt_harmor_belt_18.png","atk":"","matk":"","ind":0,"pdef":"1632~1488","mdef":"","str":25,"intel":18,"vit":23,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"最大HP +1000%　inventory limit +3000%","skills":[],"explain":["消灭敌人时， 增加10点体力和100点HP最大值。","每400点HP最大值增加10点物理攻击力、魔法攻击力和独立攻击力。"],"set":""},{"id":100230125,"name":"千蛛碎影之蛛刺腰带","level":85,"slot":"belt","armor":"heavy","wg":"","type":"重甲腰带","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_belt_harmor_belt_19.png","atk":"","matk":"","ind":0,"pdef":"1632~1488","mdef":"","str":125,"intel":118,"vit":23,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"inventory limit +3000%","skills":[],"explain":["攻击时， 有10%的几率使敌人进入灼伤状态。","攻击灼伤状态的敌人时， 敌人的防御力减少， 效果持续10秒。","地下城中：灼伤伤害 +20%"],"set":""},{"id":100240061,"name":"魔战无双腰带","level":85,"slot":"belt","armor":"plate","wg":"","type":"板甲腰带","icon":"/assets/icons/sprite_item_new_equipment_06_plate_belt_plate_belt_17.png","atk":"","matk":"","ind":0,"pdef":"2040~1860","mdef":"","str":23,"intel":23,"vit":25,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"最大MP +500%　MP regen speed +26%　inventory limit +3000%","skills":[],"explain":["MP为70%以上时， 技能冷却时间将缩短10%。"],"set":""},{"id":100240062,"name":"霸域英豪腰带","level":85,"slot":"belt","armor":"plate","wg":"","type":"板甲腰带","icon":"/assets/icons/sprite_item_new_equipment_06_plate_belt_plate_belt_18.png","atk":"","matk":"","ind":0,"pdef":"2040~1860","mdef":"","str":173,"intel":173,"vit":173,"spr":150,"elem":"","addDmg":0,"incDmg":0,"affix":"inventory limit +3000%","skills":[],"explain":["被攻击时， 使自身进入霸体状态5秒。 (冷却时间5秒)","霸体状态下受到的伤害 -30%","(解除装备后效果消失)"],"set":""},{"id":100250109,"name":"逝魔之风速短靴","level":85,"slot":"shoes","armor":"cloth","wg":"","type":"布甲鞋","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_shoes_cloth_shoes_17.png","atk":"","matk":"","ind":0,"pdef":"612~558","mdef":"","str":0,"intel":28,"vit":0,"spr":28,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +6%","skills":[],"explain":["前冲时， 可以消耗1%的MP， 使自身增加10%的移动速度、 25%的施放速度， 以及20点所有属性强化， 效果持续60秒。"],"set":""},{"id":100250110,"name":"闲云碎步短靴","level":85,"slot":"shoes","armor":"cloth","wg":"","type":"布甲鞋","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_shoes_cloth_shoes_18.png","atk":"","matk":"","ind":0,"pdef":"612~558","mdef":"","str":0,"intel":68,"vit":0,"spr":28,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +6%　所有属性强化 +25%","skills":[],"explain":["装备时， 可以使300px范围内的所有敌人生成移动速度减少25%的光环。","装备时， 可以使300px范围内的所有敌人生成攻击速度减少25%的光环"],"set":""},{"id":100260110,"name":"黄泉之风战靴","level":85,"slot":"shoes","armor":"leather","wg":"","type":"皮甲鞋","icon":"/assets/icons/sprite_item_new_equipment_03_leather_shoes_leather_shoes_17.png","atk":"","matk":"","ind":0,"pdef":"1224~1116","mdef":"","str":53,"intel":53,"vit":0,"spr":25,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +7%","skills":[],"explain":["施放技能时， 有5%的几率使自身进入伪装状态5秒。","背击攻击时， 可以增加15%的攻击速度和8点所有属性强化， 效果持续10秒。","破招攻击时， 可以增加15%的移动速度和8点所有属性强化， 效果持续10秒。"],"set":""},{"id":100260111,"name":"战术之王的御敌长靴","level":85,"slot":"shoes","armor":"leather","wg":"","type":"皮甲鞋","icon":"/assets/icons/sprite_item_new_equipment_03_leather_shoes_leather_shoes_18.png","atk":"","matk":"","ind":0,"pdef":"1224~1116","mdef":"","str":53,"intel":53,"vit":0,"spr":25,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +4%　硬直 +1%　stuck resistance +1%","skills":[],"explain":["装备时， 可以使300px范围内的队员增加120点力量。","装备时， 可以使300px范围内的队员增加120点智力。"],"set":""},{"id":100270134,"name":"天御风行战靴","level":85,"slot":"shoes","armor":"light","wg":"","type":"轻甲鞋","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_shoes_larmor_shoes_17.png","atk":"59~59","matk":"59~59","ind":67,"pdef":"1836~1674","mdef":"","str":28,"intel":18,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +8%　施放速度 +12%　移动速度 +12%　物理暴击 +3%　魔法暴击 +3%　所有属性强化 +12%","skills":[],"explain":["攻击时， 有5%的几率生成飓风。 (冷却时间0.5秒)","攻击时， 有5%的几率生成飓风攻击400px范围内的所有敌人。 (冷却时间15秒)"],"set":""},{"id":100270135,"name":"最佳球手的逆袭跑鞋","level":85,"slot":"shoes","armor":"light","wg":"","type":"轻甲鞋","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_shoes_larmor_shoes_18.png","atk":"","matk":"","ind":0,"pdef":"1836~1674","mdef":"","str":28,"intel":18,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +6%","skills":[],"explain":["施放[受身蹲伏]时， 使自身进入霸体状态， 效果持续5秒。","前冲状态时， 施放霸体护甲并增加移动速度。","Y轴移动速度 +20%"],"set":""},{"id":100280110,"name":"誓血之盟战靴","level":85,"slot":"shoes","armor":"heavy","wg":"","type":"重甲鞋","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_shoes_harmor_shoes_17.png","atk":"80~80","matk":"80~80","ind":100,"pdef":"2448~2232","mdef":"","str":25,"intel":18,"vit":23,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +5%　施放速度 +7%　移动速度 +9%　所有属性强化 +12%","skills":[],"explain":["保持站立或行走状态时， 每10秒使自身减少1%的HP。"],"set":""},{"id":100280111,"name":"千蛛碎影之利齿战靴","level":85,"slot":"shoes","armor":"heavy","wg":"","type":"重甲鞋","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_shoes_harmor_shoes_18.png","atk":"","matk":"","ind":0,"pdef":"2448~2232","mdef":"","str":125,"intel":118,"vit":23,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +6%","skills":[],"explain":["攻击时有10%的几率使敌人进入出血状态。","攻击出血状态的敌人时， 敌人的防御力减少， 效果持续10秒。","地下城中：出血伤害 +20%"],"set":""},{"id":100290064,"name":"魔战无双短靴","level":85,"slot":"shoes","armor":"plate","wg":"","type":"板甲鞋","icon":"/assets/icons/sprite_item_new_equipment_06_plate_shoes_plate_shoes_17.png","atk":"","matk":"","ind":0,"pdef":"3060~2790","mdef":"","str":103,"intel":103,"vit":25,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +6%　最大MP +200%　物理暴击 +5%　魔法暴击 +5%","skills":[],"explain":["连击数达到20次时， 增加4%的物理、 魔法和独立攻击力， 效果持续30秒。"],"set":""},{"id":100290065,"name":"霸域英豪战靴","level":85,"slot":"shoes","armor":"plate","wg":"","type":"板甲鞋","icon":"/assets/icons/sprite_item_new_equipment_06_plate_shoes_plate_shoes_18.png","atk":"","matk":"","ind":0,"pdef":"3060~2790","mdef":"","str":23,"intel":23,"vit":25,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +2%　施放速度 +3%　移动速度 +6%　物理暴击 +10%　魔法暴击 +10%","skills":[],"explain":["前冲、 跳跃状态时， 可以进入霸体状态， 效果持续5秒。","该装备的霸体状态时， 增加30%的所有速度。"],"set":""},{"id":100300212,"name":"贪食之影","level":85,"slot":"amulet","armor":"","wg":"","type":"项链","icon":"/assets/icons/sprite_item_new_equipment_08_necklace_necklace_172.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"8160~7440","str":0,"intel":37,"vit":0,"spr":93,"elem":"","addDmg":9,"incDmg":0,"affix":"","skills":[],"explain":["攻击时， 附加9%的伤害。"],"set":""},{"id":100300213,"name":"源助力 - 克洛","level":85,"slot":"amulet","armor":"","wg":"","type":"项链","icon":"/assets/icons/sprite_item_new_equipment_08_necklace_necklace_171.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"8160~7440","str":0,"intel":37,"vit":0,"spr":93,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["荒古遗尘武器技能攻击力 +15%。"],"set":""},{"id":100300221,"name":"无尽贪食之影","level":85,"slot":"amulet","armor":"","wg":"","type":"项链","icon":"/assets/icons/sprite_item_new_equipment_08_necklace_necklace_170.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"8160~7440","str":0,"intel":37,"vit":0,"spr":93,"elem":"","addDmg":25,"incDmg":0,"affix":"","skills":[],"explain":["攻击时， 附加25%的伤害。"],"set":""},{"id":100310527,"name":"被囚者的染血手铐","level":85,"slot":"wrist","armor":"","wg":"","type":"手镯","icon":"/assets/icons/sprite_item_new_equipment_09_bracelet_bracelet_96.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"4896~4464","str":300,"intel":300,"vit":93,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +30%　魔法暴击 +30%","skills":[],"explain":["每存在1个束缚状态的敌人， 可增加自身10%的物理暴击率和魔法暴击率。(最多增加30%)","攻击时， 有5%的几率投掷罗网(冷却3秒)","被攻击时， 可使500px范围内的所有敌人进入束缚状态5秒(冷却30秒，若敌人高于Lv92，则减少进入异常的几率和效果，反之则增加几率和效果)"],"set":""},{"id":100310528,"name":"冰雪公主的霜语手镯","level":85,"slot":"wrist","armor":"","wg":"","type":"手镯","icon":"/assets/icons/sprite_item_new_equipment_09_bracelet_bracelet_97.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"4896~4464","str":37,"intel":0,"vit":93,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"水属性攻击 +18%","skills":[],"explain":["攻击时， 赋予武器冰属性， 效果持续20秒。","被攻击时， 使500px范围内的所有敌人进入冰冻状态。"],"set":""},{"id":100310532,"name":"精炼的毁伤魔石手环","level":85,"slot":"wrist","armor":"","wg":"","type":"手镯","icon":"/assets/icons/sprite_item_new_equipment_09_bracelet_bracelet_101.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"4896~4464","str":96,"intel":55,"vit":93,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["技能攻击力 +7%"],"set":""},{"id":100310606,"name":"焚天祭手环","level":85,"slot":"wrist","armor":"","wg":"","type":"手镯","icon":"/assets/icons/sprite_item_new_equipment_09_bracelet_bracelet_98.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"4896~4464","str":87,"intel":50,"vit":93,"spr":0,"elem":"","addDmg":0,"incDmg":18,"affix":"火属性攻击 +10%　物理暴击 +10%　魔法暴击 +10%","skills":[],"explain":["攻击时，伤害 +18%","(以上伤害加成效果按部位覆盖顺序原理取值，单件内取最高，且无法叠加)","攻击时， 有5%的几率使被击敌人周围200px范围内的敌人进入束缚状态4秒。(冷却10秒)","攻击时， 有5%的几率使被击敌人周围250px范围内的敌人进入灼烧状态4秒(冷却5秒)；灼伤状态下的敌人，每0.5秒受到2500点伤害。","(若敌人高于Lv92，则减少进入异常的几率和效果，反之则增加几率和效果)"],"set":""},{"id":100310785,"name":"刀锋女王的铁血项链","level":85,"slot":"amulet","armor":"","wg":"","type":"项链","icon":"/assets/icons/sprite_item_new_equipment_08_necklace_necklace_104.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"8160~7440","str":0,"intel":37,"vit":0,"spr":93,"elem":"","addDmg":0,"incDmg":20,"affix":"MP regen speed +1%　物理暴击 +2%　魔法暴击 +2%","skills":[],"explain":["装备后， 每20秒使自身进入出血状态， 效果持续20秒。出血状态下，每0.5秒受到20点伤害。(若自身高于Lv86，则减少进入异常的几率和效果，反之则增加几率和效果。装备10秒后生效)","攻击时伤害 +20%(该伤害加成效果按部位覆盖顺序原理取值，单件内取最高，且无法叠加)"],"set":""},{"id":100310786,"name":"冰雪公主的霜语项链","level":85,"slot":"amulet","armor":"","wg":"","type":"项链","icon":"/assets/icons/sprite_item_new_equipment_08_necklace_necklace_105.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"8160~7440","str":0,"intel":37,"vit":0,"spr":93,"elem":"","addDmg":0,"incDmg":0,"affix":"MP regen speed +1%　水属性攻击 +25%","skills":[],"explain":["施放时， 有5%的几率使周围250px范围内的所有敌人进入冰冻状态2秒,冷却5秒。","装备时， 会对周围300px范围内的所有敌人产生冰冻光环。"],"set":""},{"id":100310790,"name":"精炼的混沌魔石项链","level":85,"slot":"amulet","armor":"","wg":"","type":"项链","icon":"/assets/icons/sprite_item_new_equipment_08_necklace_necklace_109.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"8160~7440","str":0,"intel":37,"vit":0,"spr":93,"elem":"","addDmg":0,"incDmg":20,"affix":"","skills":[],"explain":["HP低于50%时， 会使自身进入混乱状态， 效果持续30秒。","增加20%的攻击伤害。"],"set":""},{"id":100310870,"name":"执刑者的刺杀项链","level":85,"slot":"amulet","armor":"","wg":"","type":"项链","icon":"/assets/icons/sprite_item_new_equipment_08_necklace_necklace_106.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"8160~7440","str":0,"intel":37,"vit":0,"spr":93,"elem":"","addDmg":0,"incDmg":65,"affix":"攻击速度 +5%　施放速度 +5%　物理暴击 +7%　魔法暴击 +7%","skills":[],"explain":["攻击HP为70%以上的敌人时， 增加15%的伤害。","攻击HP为20%以上70%以下的敌人时， 增加20%的伤害。","攻击HP为20%以下的敌人时， 增加30%的伤害。","(该伤害加成效果按部位覆盖顺序原理取值，单件内取最高，且无法叠加)"],"set":""},{"id":100312095,"name":"贪食之力","level":85,"slot":"wrist","armor":"","wg":"","type":"手镯","icon":"/assets/icons/sprite_item_new_equipment_09_bracelet_bracelet_167.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"4896~4464","str":37,"intel":0,"vit":93,"spr":0,"elem":"","addDmg":0,"incDmg":15,"affix":"物理暴击 +5%　魔法暴击 +5%","skills":[],"explain":["攻击伤害 +15%"],"set":""},{"id":100312096,"name":"源助力 - 玛特伽","level":85,"slot":"wrist","armor":"","wg":"","type":"手镯","icon":"/assets/icons/sprite_item_new_equipment_09_bracelet_bracelet_166.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"4896~4464","str":37,"intel":0,"vit":93,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["荒古遗尘武器技能攻击力 +15%"],"set":""},{"id":100312103,"name":"无尽贪食之力","level":85,"slot":"wrist","armor":"","wg":"","type":"手镯","icon":"/assets/icons/sprite_item_new_equipment_09_bracelet_bracelet_165.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"4896~4464","str":37,"intel":0,"vit":93,"spr":0,"elem":"","addDmg":0,"incDmg":30,"affix":"物理暴击 +10%　魔法暴击 +10%","skills":[],"explain":["攻击伤害 +30%"],"set":""},{"id":100320591,"name":"冰雪公主的霜语戒指","level":85,"slot":"ring","armor":"","wg":"","type":"戒指","icon":"/assets/icons/sprite_item_new_equipment_07_ring_ring_144.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"3264~2976","str":56,"intel":56,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"水属性攻击 +25%","skills":[],"explain":["攻击时， 有2%的几率使被命中敌人250px范围内的所有敌人进入冰冻状态， 效果持续2秒。"],"set":""},{"id":100320595,"name":"精炼的遗忘魔石戒指","level":85,"slot":"ring","armor":"","wg":"","type":"戒指","icon":"/assets/icons/sprite_item_new_equipment_07_ring_ring_148.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"3264~2976","str":56,"intel":56,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["施放技能时， 有15%的几率重置自身技能的冷却时间； 但只能随机重置一个已进入冷却时间的技能。","施放技能时， 有2%的几率重置自身使用过的所有技能的冷却时间。"],"set":""},{"id":100320697,"name":"暗杀者的锋芒戒指","level":85,"slot":"ring","armor":"","wg":"","type":"戒指","icon":"/assets/icons/sprite_item_new_equipment_07_ring_ring_145.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"3264~2976","str":56,"intel":56,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +7%　魔法暴击 +7%","skills":[],"explain":["攻击HP为70%以上的敌人时， 暴击伤害增加12%。","攻击HP为20%以上70%以下的敌人时， 暴击伤害增加20%。","攻击HP为20%以下的敌人时， 暴击伤害增加30%。","(暴击伤害加成效果取最高值，且无法叠加)"],"set":""},{"id":100321954,"name":"贪食之殇","level":85,"slot":"ring","armor":"","wg":"","type":"戒指","icon":"/assets/icons/sprite_item_new_equipment_07_ring_ring_217.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"3264~2976","str":56,"intel":56,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +5%　魔法暴击 +5%","skills":[],"explain":["暴击伤害 +15%"],"set":""},{"id":100321955,"name":"源助力 - 内尔贝","level":85,"slot":"ring","armor":"","wg":"","type":"戒指","icon":"/assets/icons/sprite_item_new_equipment_07_ring_ring_216.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"3264~2976","str":56,"intel":56,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["荒古遗尘武器技能攻击力 +15%"],"set":""},{"id":100321962,"name":"无尽贪食之殇","level":85,"slot":"ring","armor":"","wg":"","type":"戒指","icon":"/assets/icons/sprite_item_new_equipment_07_ring_ring_215.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"3264~2976","str":56,"intel":56,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +10%　魔法暴击 +10%","skills":[],"explain":["暴击伤害 +30%"],"set":""},{"id":100350657,"name":"空城泪 - 旧王愁","level":85,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_124.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":112,"intel":112,"vit":112,"spr":112,"elem":"","addDmg":18,"incDmg":0,"affix":"","skills":[],"explain":["攻击时， 附加18%的伤害。"],"set":""},{"id":100352106,"name":"贪食之源","level":85,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_169.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":55,"intel":55,"vit":55,"spr":55,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +40%","skills":[],"explain":[],"set":""},{"id":100352107,"name":"源助力 - 艾格尼丝","level":85,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_168.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":110,"intel":110,"vit":110,"spr":110,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["荒古遗尘武器技能攻击力 +20%"],"set":""},{"id":100352113,"name":"无尽贪食之源","level":85,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_167.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":55,"intel":55,"vit":55,"spr":55,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +65%","skills":[],"explain":[],"set":""},{"id":100352114,"name":"贪食之主","level":85,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_169.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":135,"intel":135,"vit":135,"spr":135,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":[],"set":""},{"id":100352115,"name":"无尽贪食之主","level":85,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_167.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":220,"intel":220,"vit":220,"spr":220,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":[],"set":""},{"id":100352814,"name":"杰克爆弹的记忆","level":85,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_209.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":57,"intel":57,"vit":57,"spr":57,"elem":"","addDmg":0,"incDmg":0,"affix":"火属性攻击 +50%　火属性抗性 +20%","skills":[],"explain":[],"set":""},{"id":100352815,"name":"冰霜雪人的记忆","level":85,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_210.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":57,"intel":57,"vit":57,"spr":57,"elem":"","addDmg":0,"incDmg":0,"affix":"水属性攻击 +50%　水属性抗性 +20%","skills":[],"explain":[],"set":""},{"id":100352818,"name":"光电鳗的记忆","level":85,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_211.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":57,"intel":57,"vit":57,"spr":57,"elem":"","addDmg":0,"incDmg":0,"affix":"光属性攻击 +50%　光属性抗性 +20%","skills":[],"explain":[],"set":""},{"id":100352819,"name":"暗影夜猫的记忆","level":85,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_212.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":57,"intel":57,"vit":57,"spr":57,"elem":"","addDmg":0,"incDmg":0,"affix":"暗属性攻击 +50%　暗属性抗性 +20%","skills":[],"explain":[],"set":""},{"id":100352820,"name":"卡巴拉的记忆","level":85,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_213.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":57,"intel":57,"vit":57,"spr":57,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +50%　all elemental resistance +20%","skills":[],"explain":[],"set":""},{"id":101000199,"name":"天丛云","level":85,"slot":"weapon","armor":"","wg":"ssword","type":"短剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_sswd_sswd_107.png","atk":"912~783","matk":"1104~948","ind":589,"pdef":"","mdef":"","str":0,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":27,"incDmg":0,"affix":"施放速度 +2%　stuck resistance +5%　魔法暴击 +2%","skills":["[心眼] +3级"],"explain":["攻击时， 附加27%的伤害"],"set":""},{"id":101000200,"name":"阴剑 - 莫邪","level":85,"slot":"weapon","armor":"","wg":"ssword","type":"短剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_sswd_sswd_108.png","atk":"912~783","matk":"1104~948","ind":589,"pdef":"","mdef":"","str":0,"intel":65,"vit":0,"spr":0,"elem":"水属性","addDmg":0,"incDmg":0,"affix":"施放速度 +2%　魔法暴击 +2%　水属性攻击 +35%　水属性抗性 +15%","skills":[],"explain":["↑↓+[宠物技能键]时， 发动阴气气息， 持续60秒， 阴气气息 :","- 赋予所有人暗属性和冰属性攻击","- 增加10%魔暴和30点冰强","- 每1点冰属性强化， 使自身增加1点暗属性强化(最多增加70点)","- 暴击伤害 +15%","- 攻击时， 附加5%冰属性伤害"],"set":""},{"id":101000497,"name":"荒古遗尘短剑","level":85,"slot":"weapon","armor":"","wg":"ssword","type":"短剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_sswd_sswd_140.png","atk":"912~783","matk":"1104~948","ind":589,"pdef":"","mdef":"","str":0,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"施放速度 +2%　魔法暴击 +2%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":101010327,"name":"别云剑 - 无用","level":85,"slot":"weapon","armor":"","wg":"lswd","type":"光剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_lswd_lswd_119.png","atk":"1177~1104","matk":"864~742","ind":589,"pdef":"","mdef":"","str":65,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":50,"affix":"攻击速度 +3%　施放速度 -2%　硬直 -5%","skills":[],"explain":["攻击速度 +12%","对敌人的伤害 +50%","攻击Miss时， 会有50%的几率减少自身20%的力量和智力， 持续15秒(冷却时间15秒，解除装备后效果不会消失)"],"set":""},{"id":101010328,"name":"阳剑 - 干将","level":85,"slot":"weapon","armor":"","wg":"lswd","type":"光剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_lswd_lswd_120.png","atk":"1152~989","matk":"864~742","ind":589,"pdef":"","mdef":"","str":65,"intel":0,"vit":0,"spr":0,"elem":"火属性","addDmg":0,"incDmg":0,"affix":"攻击速度 -9%　施放速度 -2%　火属性攻击 +35%　火属性抗性 +15%","skills":[],"explain":["↑↓+[宠物技能键]时， 发动阳气气息， 持续60秒， 阳气气息 :","- 赋予所有人光属性和火属性攻击","- 增加10%物暴和30点火强","- 每1点火属性强化， 使自身增加1点光属性强化(最多增加70点)","- 暴击伤害 +15%","- 攻击时， 附加5%火属性伤害"],"set":""},{"id":101010653,"name":"荒古遗尘太刀","level":85,"slot":"weapon","armor":"","wg":"katana","type":"太刀","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_katana_katana_151.png","atk":"912~783","matk":"1008~865","ind":589,"pdef":"","mdef":"","str":65,"intel":97,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +8%　施放速度 +4%　硬直 -1%　物理暴击 +2%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":101020256,"name":"三一真神","level":85,"slot":"weapon","armor":"","wg":"katana","type":"太刀","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_katana_katana_116.png","atk":"912~783","matk":"1008~865","ind":589,"pdef":"","mdef":"","str":65,"intel":97,"vit":0,"spr":0,"elem":"","addDmg":33,"incDmg":0,"affix":"攻击速度 +8%　施放速度 +4%　硬直 -1%　物理暴击 +3%　魔法暴击 +3%","skills":[],"explain":["攻击时， 附加33%伤害","物理、 魔法、 独立攻击力 +3%","攻击时， 有33%几率增加3%的三速、 33点力量、 智力， 持续33秒(冷却3秒， 可叠加2次， 解除装备后效果消失)","施放技能时， 有33%几率消耗1个无色重置一个剩余冷却时间最长的技能","HP为33%以上时， 被击有33%几率向敌人返还33%所受到的伤害(冷却33秒)"],"set":""},{"id":101020258,"name":"名刀 - 观世正宗","level":85,"slot":"weapon","armor":"","wg":"katana","type":"太刀","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_katana_katana_118.png","atk":"1003~803","matk":"1109~909","ind":648,"pdef":"","mdef":"","str":72,"intel":107,"vit":0,"spr":0,"elem":"光属性","addDmg":0,"incDmg":0,"affix":"攻击速度 +8%　施放速度 +4%　硬直 -1%　物理暴击 +20%　魔法暴击 +20%","skills":["[破极兵刃] +2级"],"explain":["物理背击暴击率 +30%","魔法背击暴击率 +30%","暴击伤害 +32%"],"set":""},{"id":101020259,"name":"御魂 - 七支刀","level":85,"slot":"weapon","armor":"","wg":"katana","type":"太刀","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_katana_katana_117.png","atk":"1040~911","matk":"1130~993","ind":717,"pdef":"","mdef":"","str":115,"intel":147,"vit":0,"spr":0,"elem":"","addDmg":18,"incDmg":0,"affix":"攻击速度 +18%　移动速度 +10%　施放速度 +19%　硬直 -1%　物理暴击 +8%　魔法暴击 +8%","skills":[],"explain":["攻击速度 +10%","攻击时， 附加18%伤害","施放技能时， 增加700点力量、 智力， 持续30秒(冷却30秒)","施放技能时， [冥炎之卡洛]、 [不动明王阵]、 [黑暗冥王阵]、 [崩山裂地斩]剩余冷却时间减少30%(冷却10秒)"],"set":""},{"id":101020459,"name":"荒古遗尘骨棒","level":85,"slot":"weapon","armor":"","wg":"club","type":"钝器","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_club_club_133.png","atk":"1056~906","matk":"912~783","ind":589,"pdef":"","mdef":"","str":97,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -3%　硬直 +1%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":101030212,"name":"米斯特汀","level":85,"slot":"weapon","armor":"","wg":"club","type":"钝器","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_club_club_103.png","atk":"1056~906","matk":"912~783","ind":589,"pdef":"","mdef":"","str":152,"intel":0,"vit":0,"spr":0,"elem":"暗属性","addDmg":22,"incDmg":0,"affix":"攻击速度 -3%　硬直 +1%　暗属性攻击 +45%　暗属性抗性 +35%","skills":[],"explain":["攻击时， 附加22%的伤害","攻击时， 有2%几率使敌人眩晕3秒"],"set":""},{"id":101030215,"name":"梁月的钝剑","level":85,"slot":"weapon","armor":"","wg":"club","type":"钝器","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_club_club_134.png","atk":"1056~906","matk":"912~783","ind":589,"pdef":"","mdef":"","str":97,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":30,"incDmg":0,"affix":"攻击速度 -3%　硬直 +1%","skills":[],"explain":["攻击时， 附加30%的伤害","全部Lv85~85  技能 Lv+1 (图内生效)","装备时， 增加15%攻击、 移动速度"],"set":""},{"id":101030517,"name":"荒古遗尘巨剑","level":85,"slot":"weapon","armor":"","wg":"beamswd","type":"巨剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_lswd_lswd_149.png","atk":"1152~989","matk":"864~742","ind":589,"pdef":"","mdef":"","str":65,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -9%　施放速度 -2%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":101040146,"name":"雷剑 - 苦轮","level":85,"slot":"weapon","armor":"","wg":"beamswd","type":"巨剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_beamswd_beamswd_96.png","atk":"893~766","matk":"864~742","ind":589,"pdef":"","mdef":"","str":65,"intel":0,"vit":0,"spr":0,"elem":"光属性","addDmg":15,"incDmg":0,"affix":"攻击速度 +10%　硬直 -1%　物理暴击 +10%　魔法暴击 +10%","skills":[],"explain":["攻击时， 附加15%光属性伤害","↑↓+[宠物技能键]时， 对敌人发动雷电效果， 持续60秒， 雷电效果 :","- 攻击时， 有5%几率对500范围内敌人发动闪电(冷却5秒)","- 施放技能时， 有10%几率对400范围内所有敌人发动闪电(冷却15秒)","- 被击时， 对800px范围内所有敌人发动闪电(冷却30秒)"],"set":""},{"id":101040148,"name":"巴鲁姆克之剑","level":85,"slot":"weapon","armor":"","wg":"beamswd","type":"巨剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_beamswd_beamswd_97.png","atk":"893~766","matk":"864~742","ind":589,"pdef":"","mdef":"","str":65,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　硬直 -1%　最大HP +500%","skills":["[破极兵刃] +2级"],"explain":["攻击时，有概率附加60%伤害；技能冷却时间 -10%；携带技能越多，触发概率越低。"],"set":""},{"id":101040332,"name":"荒古遗尘光剑","level":85,"slot":"weapon","armor":"","wg":"lswd","type":"光剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_beamswd_beamswd_125.png","atk":"893~766","matk":"864~742","ind":589,"pdef":"","mdef":"","str":65,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　硬直 -1%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":102000135,"name":"千鸟 - 雷切","level":85,"slot":"weapon","armor":"","wg":"knuckle","type":"拳套","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_knuckle_knuckle_119.png","atk":"1003~903","matk":"1214~1114","ind":648,"pdef":"","mdef":"","str":0,"intel":72,"vit":0,"spr":0,"elem":"光属性","addDmg":0,"incDmg":20,"affix":"攻击速度 +10%　施放速度 +2%　光属性攻击 +45%","skills":["[螺旋念气场] +3级","[念兽 : 龙虎啸] +3级","[念兽 : 猛虎震地] +3级","[螺旋念气场] +3级","[念兽 : 龙虎啸] +3级","[念兽 : 雷龙出海] +3级"],"explain":["对敌人的伤害 +20%(该伤害加成效果按部位覆盖顺序原理取值，单件内取最高，且无法叠加)","[念兽 : 龙虎啸]攻击速度 +15%","[念兽 : 龙虎啸]大小 +15%","[螺旋念气场]多段攻击速度 +25%","施放念兽技能后， 在技能持续期间，攻击时有20%的几率落下闪电攻击敌人。"],"set":""},{"id":102000136,"name":"拳风传奇","level":85,"slot":"weapon","armor":"","wg":"knuckle","type":"拳套","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_knuckle_knuckle_120.png","atk":"1003~903","matk":"1214~1114","ind":648,"pdef":"","mdef":"","str":0,"intel":72,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +15%　施放速度 +10%　最大HP +500%","skills":[],"explain":["攻击速度 +5%","攻击时， 增加6%的物理攻击力， 魔法攻击力和独立攻击力， 同时减少6%的防御力， 效果持续60秒。(效果可叠加，但增加或减少的上限为60%，冷却1秒)"],"set":""},{"id":102000327,"name":"荒古遗尘手套","level":85,"slot":"weapon","armor":"","wg":"knuckle","type":"拳套","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_knuckle_knuckle_148.png","atk":"912~783","matk":"1104~948","ind":589,"pdef":"","mdef":"","str":0,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　施放速度 +2%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":102010190,"name":"疾虎之力","level":85,"slot":"weapon","armor":"","wg":"gauntlet","type":"臂铠","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_gauntlet_gauntlet_104.png","atk":"1267~1167","matk":"950~850","ind":648,"pdef":"","mdef":"","str":107,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":20,"affix":"攻击速度 -8%　硬直 +1%　物理暴击 +10%","skills":[],"explain":["暴击伤害 +20%(暴击伤害加成效果取最高值，且无法叠加)","攻击时， 使自身增加20%的物理攻击力和20%的独立攻击力， 效果持续30秒。(冷却30秒，无法叠加，解除装备后效果消失)","施放技能时， 使自身增加50%的攻击速度， 效果持续30秒。(冷却30秒，无法叠加，解除装备后效果消失)"],"set":""},{"id":102010191,"name":"未完成的研发者臂铠","level":85,"slot":"weapon","armor":"","wg":"gauntlet","type":"臂铠","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_gauntlet_gauntlet_103.png","atk":"1267~1167","matk":"950~850","ind":648,"pdef":"","mdef":"","str":107,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":25,"incDmg":0,"affix":"攻击速度 -8%　硬直 +1%","skills":["[铁山靠] +2级","[蹲伏] +2级","[擒月炎] +2级","[碎骨] +2级","[后踢] +2级","[下段踢] +2级","[钢筋铁骨] +2级","[分身] +2级","[膝击] +2级","[连环抓取] +2级","[雷霆膝击] +2级","[念气波] +2级","[抛沙] +2级","[伏虎霸王拳] +2级","[狮子吼] +2级","[螺旋念气场] +2级","[鹰踏] +2级","[浮空凌云踢] +2级","[冲膝] +2级","[霸体护甲] +2级","[强制 - 念气波] +2级","[摔技强化] +2级","[飞燕旋风] +2级","[强袭重击] +2级","[光之亲和] +2级","[光之兵刃] +2级","[风之气息] +2级","[烈日光辉] +2级","[强拳] +2级","[毒瓶投掷] +2级","[弱点感知] +2级","[念气环绕] +2级","[烈焰焚步] +2级","[念气罩] +2级","[双重投掷] +2级","[挑衅] +2级","[爪精通] +2级","[前踢] +2级","[抛投] +2级","[暴力抓取] +2级","[滑行抓取] +2级","[罗网投掷] +2级","[野蛮冲撞] +2级","[抓轰炮] +2级","[散打轻甲专精] +2级","[柔道家轻甲专精] +2级","[旋风腿] +2级","[砖块投掷] +2级","[强制 - 投掷] +2级","[空绞锤] +2级","[死亡旋律] +2级","[烈焰燃烧] +2级","[念兽 : 审判之金雷虎] +2级","[闪电之舞] +2级","[幻影爆碎] +2级","[街霸重甲专精] +2级","[狂 · 霸王拳] +2级","[毒针投掷] +2级","[毒雷引爆] +2级","[血色风暴] +2级","[蓄念炮] +2级","[念兽 : 龙虎啸] +2级","[肘击] +2级","[折颈] +2级","[瞬影连环踢] +2级","[炽焰旋风腿] +2级","[疾风追击] +2级","[疾风连击] +2级","[金刚碎] +2级","[霹雳旋踢] +2级","[裂石破天] +2级","[地狱风火轮] +2级","[念兽 : 猛虎震地] +2级","[柔化肌肉] +2级","[气功师布甲专精] +2级","[天崩地裂] +2级","[螺旋滑铲] +2级","[瞬步] +2级","[投掷强化] +2级","[自动填充] +2级","[念气环绕 : 袭 ] +2级","[念气环绕 : 御] +2级","[念之奥义] +2级","[力之奥义] +2级","[千手奥义] +2级","[念之战矛] +2级","[彗星冲击] +2级","[冲云念气场] +2级","[武莲华] +2级","[旋风碎心踢] +2级","[千丝乱舞] +2级","[霹雳三重踢] +2级","[后跳] +2级","[轻甲精通] +2级","[重甲精通] +2级","[基础精通] +2级","[跃翔] +2级","[远古记忆] +2级","[投掷精通] +2级","[物理背击] +2级","[物品分解] +2级","[不屈意志] +2级","[精工] +2级","[纺织] +2级","[机械] +2级","[炼金] +2级","[皮甲精通] +2级","[物理暴击] +2级","[布甲精通] +2级","[魔法暴击] +2级","[魔法背击] +2级","[受身蹲伏] +2级","[附魔] +2级","[制作召唤人偶] +2级","[炼金术] +2级","[开启分解商店] +2级","[板甲精通] +2级","[攻击类型转换] +2级","[公会 : 增加角色属性] +2级","[极速成长] +2级","[命中精通] +2级","[回避精通] +2级","[HP恢复精通] +2级","[MP恢复精通] +2级","[奔雷螺旋击] +2级","[月辉念气破] +2级","[月华万象] +2级","[烈火强踢] +2级","[烈火强拳] +2级","[极武霸皇踢] +2级","[暗街夺命锁] +2级","[飞沙走石] +2级","[诡诈之道] +2级","[黑震旋风] +2级","[疾风闪电] +2级","[一字传承 : 极义震天破] +2级","[傲天之怒] +2级","[诡诈之道] +2级","[风雷引] +2级","[风雷啸] +2级","[念皇之证] +2级","[极武皇之证] +2级","[暗街之王之证] +2级","[宗师之证] +2级","[极武皇 · 奥义] +2级","[暗街之王 · 奥义] +2级","[铁山靠] +2级","[蹲伏] +2级","[擒月炎] +2级","[碎骨] +2级","[上勾拳] +2级","[下段踢] +2级","[钢筋铁骨] +2级","[分身] +2级","[背摔] +2级","[背摔强化] +2级","[雷霆背摔] +2级","[念气波] +2级","[抛沙] +2级","[伏虎霸王拳] +2级","[狮子吼] +2级","[螺旋念气场] +2级","[鹰踏] +2级","[螺旋彗星落] +2级","[寸拳] +2级","[霸体护甲] +2级","[强制 - 念气波] +2级","[摔技强化] +2级","[光之亲和] +2级","[光之兵刃] +2级","[风之气息] +2级","[烈日光辉] +2级","[强拳] +2级","[涂毒] +2级","[弱点感知] +2级","[念气环绕] +2级","[念气分解] +2级","[念气罩] +2级","[双重投掷] +2级","[挑衅] +2级","[爪精通] +2级","[前踢] +2级","[抛投] +2级","[暴力抓取] +2级","[滑行抓取] +2级","[投网] +2级","[野蛮冲撞] +2级","[抓轰炮] +2级","[武斗轻甲专精] +2级","[柔道家家轻甲专精] +2级","[旋风腿] +2级","[砖袭] +2级","[空绞锤] +2级","[末日风暴] +2级","[死亡毒雾] +2级","[猛毒之血] +2级","[抓取奥义] +2级","[千莲怒放] +2级","[闪电之舞] +2级","[幻影爆碎] +2级","[武神步] +2级","[武神强踢] +2级","[乱舞 · 千叶花] +2级","[街霸重甲专精] +2级","[狂 · 霸王拳] +2级","[毒影针] +2级","[毒雷引爆] +2级","[街头风暴] +2级","[蓄念炮] +2级","[念兽 : 龙虎啸] +2级","[崩拳] +2级","[折颈] +2级","[纷影连环踢] +2级","[升龙拳] +2级","[疾风追击] +2级","[ 疾风连击] +2级","[金刚碎] +2级","[霹雳肘击] +2级","[裂石破天] +2级","[地狱摇篮] +2级","[念兽 : 雷龙出海] +2级","[柔化肌肉] +2级","[斗气师布甲专精] +2级","[究极念气罩] +2级","[猛毒擒月炎] +2级","[狂狮怒吼] +2级","[空绞连锤] +2级","[破碎拳] +2级","[升龙霸拳] +2级","[爆碎砖裂] +2级","[死亡摇篮] +2级","[裂地飞沙] +2级","[极手奥义] +2级","[猛毒之伤] +2级","[后跳] +2级","[轻甲精通] +2级","[重甲精通] +2级","[基础精通] +2级","[跃翔] +2级","[远古记忆] +2级","[投掷精通] +2级","[物理背击] +2级","[物品分解] +2级","[不屈意志] +2级","[精工] +2级","[纺织] +2级","[机械] +2级","[炼金] +2级","[皮甲精通] +2级","[物理暴击] +2级","[布甲精通] +2级","[魔法暴击] +2级","[魔法背击] +2级","[受身蹲伏] +2级","[魔法赋予] +2级","[制作召唤人偶] +2级","[炼金术] +2级","[开启分解商店] +2级","[板甲精通] +2级","[攻击类型转换] +2级","[公会 : 增加角色属性] +2级","[极速成长] +2级","[奔雷掌] +2级","[奇袭幻影] +2级","[聚能念气炮] +2级","[念帝旋天破] +2级","[回天连环击] +2级","[虎啸神拳] +2级","[无影脚] +2级","[极尽 : 霸皇断空拳] +2级","[连环毒爆弹] +2级","[毒龙轰天雷] +2级","[万毒噬心诀] +2级","[禁技 : 万毒蛇窟] +2级","[末日摇篮] +2级","[风暴之舞] +2级","[苍宇彗星落] +2级","[随机应变] +2级","[心之念意] +2级","[神武之力] +2级","[随机应变] +2级","[格斗专精] +2级","[无情抓取] +2级","[唤醒] +2级","[念帝之证] +2级","[极武圣之证] +2级","[毒神绝之证] +2级","[风暴女皇之证] +2级"],"explain":["攻击时附加25%的伤害。"],"set":""},{"id":102010193,"name":"生死轮盘 - 玩命","level":85,"slot":"weapon","armor":"","wg":"gauntlet","type":"臂铠","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_gauntlet_gauntlet_105.png","atk":"1322~1222","matk":"950~850","ind":701,"pdef":"","mdef":"","str":107,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -8%　硬直 +1%","skills":[],"explain":["攻击时， 有66%的几率增加66%的伤害。(该伤害加成效果按部位覆盖顺序原理取值，单件内取最高，且无法叠加)","自身HP高于20%时，输入↑↓+[宠物技能键]时，可随机发动以下特殊效果中的任意一种，效果持续20秒(冷却20秒)","- 胜利：自身防御力变为2倍，攻击时附加35%的伤害。","- 失败：自身防御力变为0，同时减少20%的HP，攻击时附加20%的伤害。","(解除装备后效果消失)"],"set":""},{"id":102010392,"name":"荒古遗尘臂铠","level":85,"slot":"weapon","armor":"","wg":"gauntlet","type":"臂铠","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_gauntlet_gauntlet_135.png","atk":"1152~989","matk":"864~742","ind":589,"pdef":"","mdef":"","str":97,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -8%　硬直 +1%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":102020126,"name":"双子物语","level":85,"slot":"weapon","armor":"","wg":"claw","type":"爪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_claw_claw_109.png","atk":"1056~956","matk":"1056~956","ind":648,"pdef":"","mdef":"","str":72,"intel":35,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +3%","skills":["[挑衅] +2级，范围+20%","[千手奥义] +2级","[挑衅] +2级，范围+20%","[猛毒之血] +2级"],"explain":["[挑衅]效果范围 +20%","攻击异常状态下的敌人时， 附加30%的伤害。","攻击时， 使敌人减少5点所有异常状态抗性， 效果持续20秒。 (可叠加5次；冷却时间1秒)","攻击异常状态的敌人时，有20%的几率使敌人进入石化、混乱、冰冻、失明、减速和诅咒状态中的一种。","- 使敌人进入石化状态7秒，解除石化时造成24000点伤害。","- 使敌人进入混乱和冰冻状态7秒。","- 使敌人进入失明状态7秒，减少90%的视野和10%的命中率。","- 使敌人进入减速状态7秒，减少20%的移动速度和10%的攻击速度。","- 使敌人进入诅咒状态7秒，减少75点力量、智力、体力和精神。"],"set":""},{"id":102020127,"name":"天魔之爪 - 怒风","level":85,"slot":"weapon","armor":"","wg":"claw","type":"爪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_claw_claw_110.png","atk":"960~824","matk":"960~824","ind":589,"pdef":"","mdef":"","str":215,"intel":185,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +3%","skills":["[爪精通] +1级","[爪精通] +1级"],"explain":["攻击时， 使敌人减少10%的攻击速度， 并使自身增加相应的攻击速度， 效果持续30秒。","攻击时， 使敌人减少5%的移动速度， 并使自身增加相应的移动速度， 效果持续30秒。","攻击时， 使敌人减少20点力量和智力， 并使自身增加相应的力量和智力， 效果持续60秒。","对500px范围内的所有敌人发动光环， 可以减少敌人50点异常状态抗性。","攻击恶魔族敌人时， 附加30%的伤害。","地下城中：出血伤害 +35%，中毒伤害 +35%，灼伤伤害 +35%"],"set":""},{"id":102020300,"name":"荒古遗尘利爪","level":85,"slot":"weapon","armor":"","wg":"claw","type":"爪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_claw_claw_137.png","atk":"960~824","matk":"960~824","ind":589,"pdef":"","mdef":"","str":65,"intel":32,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +3%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":102030152,"name":"无轩之黄金东方棍","level":85,"slot":"weapon","armor":"","wg":"tonfa","type":"东方棍","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_tonfa_tonfa_102.png","atk":"1003~903","matk":"1056~956","ind":648,"pdef":"1001~901","mdef":"","str":72,"intel":107,"vit":0,"spr":0,"elem":"","addDmg":20,"incDmg":0,"affix":"攻击速度 +5%　硬直 +2%　stuck resistance +3%　所有属性强化 +25%","skills":[],"explain":["攻击时， 附加20%的伤害。","↑↓+[宠物技能键]可使队员进入无敌状态2秒， 但需消耗10个无色小晶体。(冷却时间50秒)","施放技能时， 有40%的几率使包括自身在的队员增加12%的物理攻击力、魔法攻击力和独立攻击力， 效果持续40秒。(冷却10秒，解除装备后效果消失)"],"set":""},{"id":102030153,"name":"聚金雕翎","level":85,"slot":"weapon","armor":"","wg":"tonfa","type":"东方棍","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_tonfa_tonfa_103.png","atk":"912~783","matk":"960~824","ind":589,"pdef":"910~910","mdef":"","str":65,"intel":97,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +5%　移动速度 +10%　硬直 +2%　stuck resistance +3%　jump power +50%","skills":["[裂石破天] 冷却-30%","[跃翔] 冷却-10%","[裂石破天] 冷却-30%，范围+40%","[跃翔] 冷却-10%"],"explain":["在高于150px的位置施放[裂石破天]时， 冲击波范围增加40%。","[裂石破天]落下速度 +50%","[裂石破天]攻击力 +30%","[跃翔]冷却时间 -10%","在空中普通攻击时， 附加45%的伤害， 效果持续60秒。"],"set":""},{"id":102030331,"name":"荒古遗尘拳套","level":85,"slot":"weapon","armor":"","wg":"bglove","type":"手套","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_bglove_bglove_122.png","atk":"1008~865","matk":"912~783","ind":589,"pdef":"","mdef":"","str":65,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":102040097,"name":"卑劣肾击者","level":85,"slot":"weapon","armor":"","wg":"bglove","type":"手套","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_bglove_bglove_93.png","atk":"1109~1009","matk":"1003~903","ind":648,"pdef":"","mdef":"","str":72,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　物理暴击 +15%","skills":["[弱点感知] +1级","[弱点感知] +1级"],"explain":["物理背击暴击率 +30%","暴击伤害 +30%","背击攻击时， 暴击伤害增加50%。","(暴击伤害加成效果取最高值，且无法叠加)","攻击时， 有2%的几率使敌人进入眩晕状态2秒。(若敌人高于Lv92，则减少进入异常的几率和效果，反之则增加几率和效果)"],"set":""},{"id":102040099,"name":"神隐者","level":85,"slot":"weapon","armor":"","wg":"bglove","type":"手套","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_bglove_bglove_95.png","atk":"1109~1009","matk":"1003~903","ind":648,"pdef":"","mdef":"","str":182,"intel":0,"vit":0,"spr":0,"elem":"暗属性","addDmg":0,"incDmg":0,"affix":"移动速度 +3%　暗属性攻击 +30%","skills":[],"explain":["攻击速度 +3%","装备后， 每30秒会使自身进入伪装状态。(装备后立即生效)","- 伪装效果 -","攻击时， 会增加30%的伤害， 12%的攻击速度和移动速度，持续3秒(冷却3秒)","攻击时， 有2%的几率使敌人进入眩晕状态2秒。(若敌人高于Lv92，则减少进入异常的几率和效果，反之则增加几率和效果)","(解除装备后效果消失)"],"set":""},{"id":102040100,"name":"小霸王 - 其乐无穷","level":85,"slot":"weapon","armor":"","wg":"bglove","type":"手套","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_bglove_bglove_94.png","atk":"1109~1009","matk":"1003~903","ind":648,"pdef":"","mdef":"","str":227,"intel":0,"vit":0,"spr":0,"elem":"光属性","addDmg":15,"incDmg":0,"affix":"攻击速度 +15%　光属性攻击 +35%　物理暴击 +10%","skills":["[烈焰焚步] +3级","[武神强踢] +3级"],"explain":["攻击速度 +5%","攻击时， 附加15%的光属性伤害。","施放特定技能时， 会发动强力的闪电爆炸。","- 女散打 - [寸拳]、[闪电之舞]、[破碎拳]、[铁山靠]、[碎骨]","- 男散打 - [闪电之舞]、[瞬影连环踢]、[霹雳三重踢]、[铁山靠]、[碎骨]","攻击时， 有2%的几率使敌人进入眩晕状态2秒。(若敌人高于Lv92，则减少进入异常的几率和效果，反之则增加几率和效果)"],"set":""},{"id":102040364,"name":"荒古遗尘东方棍","level":85,"slot":"weapon","armor":"","wg":"tonfa","type":"东方棍","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_tonfa_tonfa_133.png","atk":"912~783","matk":"960~824","ind":589,"pdef":"910~910","mdef":"","str":65,"intel":97,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +5%　硬直 +2%　stuck resistance +3%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":104000153,"name":"弹幕之雨","level":85,"slot":"weapon","armor":"","wg":"revolver","type":"左轮枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_revolver_revolver_99.png","atk":"988~888","matk":"831~731","ind":648,"pdef":"","mdef":"","str":72,"intel":0,"vit":0,"spr":0,"elem":"光属性","addDmg":10,"incDmg":0,"affix":"物理暴击 +7%　魔法暴击 +5%　光属性攻击 +39%","skills":["[银弹] +5级","[强化 - 银弹] +1级","[银弹] +5级","[强化 - 银弹] +1级"],"explain":["[银弹]子弹数变为无限。","攻击时，附加10%的光属性伤害。"],"set":""},{"id":104000154,"name":"漫游之王","level":85,"slot":"weapon","armor":"","wg":"revolver","type":"左轮枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_revolver_revolver_100.png","atk":"988~888","matk":"831~731","ind":648,"pdef":"","mdef":"","str":60,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":45,"affix":"最大HP +500%　物理暴击 +12%　魔法暴击 +10%","skills":[],"explain":["攻击时增加45%的伤害。(该伤害加成效果按部位覆盖顺序原理取值，单件内取最高，且无法叠加)"],"set":""},{"id":104000341,"name":"荒古遗尘左轮枪","level":85,"slot":"weapon","armor":"","wg":"revolver","type":"左轮枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_revolver_revolver_128.png","atk":"957~749","matk":"805~630","ind":589,"pdef":"","mdef":"","str":65,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +2%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":104010135,"name":"战神之怒","level":85,"slot":"weapon","armor":"","wg":"automatic","type":"自动手枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_automatic_automatic_106.png","atk":"692~592","matk":"1015~915","ind":648,"pdef":"","mdef":"","str":0,"intel":72,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 -1%","skills":["[机械改良] +4级","[空投支援] 攻击力+30%","[G-1科罗纳] 攻击力+25%","[改装 : G-2旋雷者] 攻击力+25%","[改装 : G-3捕食者] 攻击力+25%","[机械改良] +4级","[空投支援] 攻击力+30%"],"explain":["[空投支援]攻击力 +30%","物理攻击力 +25%","魔法攻击力 +25%","独立攻击力 +25%","神枪手(女)","[改装 : G-1科罗纳]攻击力 +25%","[改装 : G-2旋雷者]攻击力 +25%","[改装 : G-3捕食者]攻击力 +25%"],"set":""},{"id":104010138,"name":"全面开战 - 总攻","level":85,"slot":"weapon","armor":"","wg":"automatic","type":"自动手枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_automatic_automatic_107.png","atk":"692~592","matk":"1015~915","ind":648,"pdef":"","mdef":"","str":0,"intel":72,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 -1%　火属性攻击 +35%　光属性攻击 +35%","skills":["[RX-78追击者] +3级","[Ez-8自爆者] +3级","[Ex-S毒蛇炮] +3级","[机械引爆] +3级","[空投支援] 追击者个数 +10","[空战机械 : 狂风] +3级","[拦截机工厂] 持续+10秒","[RX-78追击者] +3级","[Ez-8自爆者] +3级","[Ex-S毒蛇炮] +3级","[机械引爆] +3级","[空投支援] 追击者个数 +10","[空战机械 : 风暴] +3级","[拦截机工厂] 持续+10秒"],"explain":["[空投支援]追击者个数 +10","[拦截机工厂]持续时间 +10秒","施放[机械引爆]时霸体。","施放[G-1科罗纳]时霸体。","施放技能时，有10%的几率增加24点光属性和火属性强化，以及16%的攻击力，效果持续60秒。(解除装备后效果消失)"],"set":""},{"id":104010322,"name":"荒古遗尘自动手枪","level":85,"slot":"weapon","armor":"","wg":"automatic","type":"自动手枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_automatic_automatic_137.png","atk":"671~525","matk":"984~770","ind":589,"pdef":"","mdef":"","str":0,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 -1%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":104020145,"name":"最高指挥官战弩","level":85,"slot":"weapon","armor":"","wg":"bowgun","type":"手弩","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_bowgun_bowgun_98.png","atk":"831~731","matk":"923~823","ind":648,"pdef":"","mdef":"","str":237,"intel":200,"vit":0,"spr":0,"elem":"","addDmg":22,"incDmg":0,"affix":"攻击速度 +2%　硬直 +1%　物理暴击 +3%","skills":["[冰冻弹] +5级","[银弹] +5级","[弹药改良] +2级","[步枪精通] +5级","[冰冻弹] +5级","[银弹] +5级","[弹药改良] +2级","[步枪精通] +5级"],"explain":["攻击时， 附加22%的伤害。","装备时， 增加6%的物理、 魔法和独立攻击力。"],"set":""},{"id":104020146,"name":"冰火之莲","level":85,"slot":"weapon","armor":"","wg":"bowgun","type":"手弩","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_bowgun_bowgun_121.png","atk":"831~731","matk":"923~823","ind":648,"pdef":"","mdef":"","str":73,"intel":35,"vit":0,"spr":0,"elem":"水属性","addDmg":30,"incDmg":0,"affix":"攻击速度 +12%　硬直 +1%　物理暴击 +3%　水属性攻击 +40%　火属性攻击 +40%","skills":[],"explain":["攻击速度 +10%","装备时，赋予武器火属性","↑↓+[宠物技能键]时，发动灼伤、冰冻buff，效果持续60秒(冷却60秒，解除装备后效果消失)","- 攻击时，有5%的几率使敌人进入冰冻状态2秒。","- 攻击时， 有5%的几率使敌人进入灼伤状态3秒，灼伤状态下敌人每0.5秒受到1000点伤害","(若敌人高于Lv92，则减少进入异常的几率和效果，反之则增加几率和效果)","冰属性攻击时， 附加15%的伤害。","火属性攻击时， 附加15%的伤害。"],"set":""},{"id":104020323,"name":"荒古遗尘步枪","level":85,"slot":"weapon","armor":"","wg":"musket","type":"步枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_musket_musket_132.png","atk":"1028~805","matk":"894~700","ind":589,"pdef":"","mdef":"","str":65,"intel":97,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":104030143,"name":"神秘代号 608","level":85,"slot":"weapon","armor":"","wg":"musket","type":"步枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_musket_musket_103.png","atk":"1028~805","matk":"894~700","ind":589,"pdef":"","mdef":"","str":65,"intel":97,"vit":0,"spr":0,"elem":"","addDmg":20,"incDmg":15,"affix":"","skills":["[闪击地雷] +5级，攻击力+30%，范围+30%","[M-61地雷] +2级，攻击力+30%，范围+30%","[闪击地雷] +5级，攻击力+30%，范围+30%","[M-61地雷] +2级，攻击力+30%，范围+30%"],"explain":["[闪击地雷]攻击力 +30%","[闪击地雷]范围 +30%","[M-61地雷]攻击力 +30%","[M-61地雷]范围 +30%","攻击伤害 +15%","攻击时， 附加20%的伤害。"],"set":""},{"id":104030145,"name":"拇指规则 MBA","level":85,"slot":"weapon","armor":"","wg":"musket","type":"步枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_musket_musket_104.png","atk":"1062~962","matk":"923~823","ind":648,"pdef":"","mdef":"","str":209,"intel":244,"vit":0,"spr":0,"elem":"","addDmg":28,"incDmg":0,"affix":"攻击速度 +5%　物理暴击 +10%　魔法暴击 +10%","skills":["[光子爆弹] +4级","[尼尔狙击] +4级","[M-61地雷] +4级","[聚合弹] +4级","[地狱烈炎] +4级","[尼尔狙击] +4级","[M-61地雷] +4级","[聚合弹] +4级"],"explain":["攻击速度 +5%","攻击时，附加28%的伤害。"],"set":""},{"id":104030327,"name":"荒古遗尘手炮","level":85,"slot":"weapon","armor":"","wg":"hcannon","type":"手炮","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_hcannon_hcannon_132.png","atk":"1118~875","matk":"671~525","ind":589,"pdef":"","mdef":"","str":97,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":104040154,"name":"无轩之黄金手炮","level":85,"slot":"weapon","armor":"","wg":"hcannon","type":"手炮","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_hcannon_hcannon_102.png","atk":"1154~1054","matk":"692~592","ind":648,"pdef":"","mdef":"","str":107,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":20,"incDmg":0,"affix":"所有属性强化 +30%","skills":[],"explain":["↑↓+[宠物技能键]时，可使队员进入无敌状态2秒， 但需消耗10个无色小晶体。(冷却50秒)","施放技能时， 有40%的几率使包括自身在的队员增加12%的物理攻击力、魔法攻击力和独立攻击力， 效果持续40秒。(冷却40秒)","(解除装备后效果消失)","攻击时，附加20%的伤害。"],"set":""},{"id":104040156,"name":"激光狂热者","level":85,"slot":"weapon","armor":"","wg":"hcannon","type":"手炮","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_hcannon_hcannon_103.png","atk":"1154~1054","matk":"692~592","ind":648,"pdef":"","mdef":"","str":107,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":12,"incDmg":0,"affix":"光属性攻击 +35%","skills":["[激光炮] +5级，范围+22%","[蓄电激光炮] +2级，充电时间上限 -40%，充电时间上限 +30%","[远古粒子炮] +2级，冷却-20%","[激光炮] +5级，范围+22%","[蓄电激光炮] +2级，充电时间上限 -40%，充电时间上限 +30%","[卫星射线] +2级，冷却-20%"],"explain":["[卫星射线]冷却时间 -20%","[远古粒子炮]冷却时间 -20%","[激光炮]厚度 +60%","[激光炮]射程 +22%","[蓄电激光炮]充电时间上限 -0.4秒","[蓄电激光炮]攻击力增加率 +30%","攻击时， 附加12%的光属性伤害。"],"set":""},{"id":104040343,"name":"荒古遗尘手弩","level":85,"slot":"weapon","armor":"","wg":"bowgun","type":"手弩","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_bowgun_bowgun_129.png","atk":"805~630","matk":"894~700","ind":589,"pdef":"","mdef":"","str":65,"intel":32,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +2%　硬直 +1%　物理暴击 +3%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":106000090,"name":"未完成的研发者之矛","level":85,"slot":"weapon","armor":"","wg":"spear","type":"矛","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_spear_spear_117.png","atk":"1267~1167","matk":"898~798","ind":648,"pdef":"","mdef":"","str":107,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":25,"incDmg":0,"affix":"攻击速度 -5%　硬直 +1%　物理暴击 +2%","skills":["[魔法旋风] +2级","[雷光链] +2级","[冰晶坠] +2级","[暗域扩张] +2级","[属性变换] +2级","[地炎] +2级","[冰霜之径] +2级","[冰魄剑] +2级","[幽冥火] +2级","[破冰飞刃] +2级","[旋炎破] +2级","[冰魄锤击] +2级","[冰雪风暴] +2级","[冰晶之浴] +2级","[旋冰穿刺] +2级","[冰魄之弓] +2级","[擒拿掌] +2级","[魔法炮] +2级","[元素环绕] +2级","[瞬移] +2级","[寒冰连枪] +2级","[发现] +2级","[冰魄旋枪] +2级","[黑暗禁域] +2级","[魔球连射] +2级","[魔法冰球] +2级","[旋火盾] +2级","[魔力燃烧] +2级","[雷光屏障] +2级","[元素轰炸] +2级","[寒冰之境] +2级","[极冰绽放] +2级","[不死之身] +2级","[属性保护] +2级","[冰之印] +2级","[元素爆破师布甲专精] +2级","[冰结师皮甲专精] +2级","[千旋冰轮破] +2级","[幻魔四重奏] +2级","[冰封奥义] +2级","[元素唤醒] +2级","[冰凌破] +2级","[元素浓缩球] +2级","[元素幻灭] +2级","[千里冰封] +2级","[扫把掌握] +2级","[后跳] +2级","[轻甲精通] +2级","[重甲精通] +2级","[基础精通] +2级","[跃翔] +2级","[远古记忆] +2级","[投掷精通] +2级","[物理背击] +2级","[物品分解] +2级","[不屈意志] +2级","[精工] +2级","[纺织] +2级","[机械] +2级","[炼金] +2级","[皮甲精通] +2级","[物理暴击] +2级","[布甲精通] +2级","[魔法暴击] +2级","[魔法背击] +2级","[受身蹲伏] +2级","[制作召唤人偶] +2级","[开启分解商店] +2级","[板甲精通] +2级","[攻击类型转换] +2级","[公会 : 增加角色属性] +2级","[极速成长] +2级","[元素禁域] +2级","[聚能魔炮] +2级","[末日湮灭] +2级","[碎冰破] +2级","[极冰领域] +2级","[冰之技艺] +2级","[湮灭之瞳之证] +2级","[刹那永恒之证] +2级","[刹那永恒 · 奥义] +2级","[龙花霸] +2级","[魔法秀] +2级","[替身草人] +2级","[龙牙] +2级","[炫纹 : 无属性] +2级","[炫纹 : 火属性] +2级","[炫纹 : 冰属性] +2级","[炫纹 : 暗属性] +2级","[炫纹 : 光属性] +2级","[炫纹强压] +2级","[魔法星弹] +2级","[天击] +2级","[碎霸] +2级","[落花掌] +2级","[杰克爆弹] +2级","[冰霜雪人] +2级","[光电鳗] +2级","[暗影夜猫] +2级","[魔法记忆] +2级","[鞭挞] +2级","[精灵召唤 : 亚德炎] +2级","[精灵召唤 : 冰奈斯] +2级","[精灵召唤 : 瑟冥特克] +2级","[精灵召唤 : 雷沃斯] +2级","[契约召唤 : 赫德尔] +2级","[虚无之球] +2级","[杰克降临] +2级","[驱散魔法] +2级","[元素点燃] +2级","[召唤兽跟随] +2级","[雷旋] +2级","[元素奥义] +2级","[魔道学助手] +2级","[矛精通] +2级","[棍棒精通] +2级","[魔法护盾] +2级","[移动施法] +2级","[炫纹发射] +2级","[自动炫纹] +2级","[远古魔法书] +2级","[空中施放  : 杰克爆弹] +2级","[挑衅人偶 : 舒露露] +2级","[契约召唤 :黑骑士 桑德尔] +2级","[契约召唤：魔界花袄索] +2级","[契约召唤 :露易丝姐姐 ] +2级","[精灵召唤：精灵王伊伽贝拉] +2级","[召唤兽强化] +2级","[精灵献祭] +2级","[魔力印记] +2级","[献祭攻击 : 亚德炎] +2级","[献祭攻击 : 冰奈斯] +2级","[献祭攻击 : 瑟冥特克] +2级","[献祭攻击 : 雷沃斯] +2级","[天雷] +2级","[冰墙] +2级","[烈焰冲击] +2级","[黑洞] +2级","[极冰盛宴] +2级","[魔法护盾强化] +2级","[火系精通] +2级","[冰系精通] +2级","[暗系精通] +2级","[光系精通] +2级","[圆舞棍] +2级","[流星闪影击] +2级","[魔斗士皮甲专精] +2级","[强袭流星打] +2级","[煌龙偃月刀] +2级","[元素集中] +2级","[属性轰炸] +2级","[灵魂支配] +2级","[精灵召唤 : 亡魂默克尔] +2级","[精灵召唤 : 极光格雷林] +2级","[精灵召唤 : 冰影阿奎利斯] +2级","[精灵召唤 : 火焰赫瑞克] +2级","[契约召唤 : 弗利特] +2级","[召唤兽狂化] +2级","[契约召唤 : 征服者卡西利亚斯] +2级","[变身贝亚娜] +2级","[斗神意志] +2级","[亲和 - 暗影夜猫] +2级","[亲和 - 光电鳗] +2级","[亲和 - 冰霜雪人] +2级","[亲和 - 杰克爆弹] +2级","[冰冻粉] +2级","[剧毒粉] +2级","[扫把掌握] +2级","[暗影斗篷] +2级","[改造舒露露] +2级","[变异苍蝇拍] +2级","[幸运棒棒糖] +2级","[旋转扫把] +2级","[魔道酸雨云] +2级","[改良魔法星弹] +2级","[熔岩药瓶] +2级","[魔道学者皮甲专精] +2级","[反重力装置] +2级","[冰霜钻孔车] +2级","[电鳗碰撞机] +2级","[暴炎加热炉] +2级","[元素师布甲专精] +2级","[召唤师布甲专精] +2级","[技艺融合] +2级","[成功预感] +2级","[光电冰墙] +2级","[流星雷连击] +2级","[虚无火山] +2级","[弹跳旋转扫把] +2级","[超级苍蝇拍] +2级","[召唤兽净化] +2级","[炫纹碎霸] +2级","[契约召唤 : 愤怒的桑德尔] +2级","[精灵召唤 : 拉特利亚] +2级","[精灵召唤 : 瑟利斯特] +2级","[精灵召唤 : 希德] +2级","[精灵召唤 : 艾丽西娅] +2级","[炫纹融合] +2级","[强制 - 炫纹融合] +2级","[双重锤击] +2级","[咒令 : 逆月之蚀] +2级","[定时炸弹] +2级","[召唤解除] +2级","[连击精通] +2级","[光电兔] +2级","[雪人刨冰] +2级","[超级棒棒糖] +2级","[乌洛波洛斯之环] +2级","[传说召唤 : 月蚀之影] +2级","[契约召唤 : 牛头王库鲁塔] +2级","[咒令 : 愤怒咆哮] +2级","[精灵召唤 : 融合精灵海伊伦] +2级","[传说召唤 : 逆月者拉莫斯] +2级","[强化 - 下级精灵] +2级","[后跳] +2级","[取消 - 后跳] +2级","[取消 - 投掷] +2级","[轻甲精通] +2级","[重甲精通] +2级","[基础精通] +2级","[跃翔] +2级","[远古记忆] +2级","[投掷精通] +2级","[物理背击] +2级","[物品分解] +2级","[不屈意志] +2级","[精工] +2级","[纺织] +2级","[机械] +2级","[炼金] +2级","[皮甲精通] +2级","[物理暴击] +2级","[布甲精通] +2级","[魔法暴击] +2级","[魔法背击] +2级","[受身蹲伏] +2级","[魔法赋予] +2级","[制作召唤人偶] +2级","[链金术] +2级","[开启分解商店] +2级","[板甲精通] +2级","[攻击类型转换] +2级","[公会 : 增加角色属性] +2级","[极速成长] +2级","[炫纹簇] +2级","[使徒之舞] +2级","[闪击碎霸] +2级","[使徒化身] +2级","[解除变身] +2级","[星纹陨爆] +2级","[煌龙乱舞] +2级","[元素之幕] +2级","[元素震荡] +2级","[圣灵水晶] +2级","[元素之门] +2级","[第六元素] +2级","[唤醒] +2级","[元素圣灵之证] +2级","[月蚀之证] +2级","[伊斯塔战灵之证] +2级","[古灵精怪之证] +2级","[月蚀 · 奥义] +2级"],"explain":["攻击时附加25%的伤害。"],"set":""},{"id":106000093,"name":"胜利女神之矛","level":85,"slot":"weapon","armor":"","wg":"spear","type":"矛","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_spear_spear_118.png","atk":"1267~1067","matk":"898~698","ind":648,"pdef":"","mdef":"","str":97,"intel":0,"vit":15,"spr":0,"elem":"","addDmg":0,"incDmg":35,"affix":"硬直 +1%　物理暴击 +2%","skills":["[冰雪风暴] 攻击力+15%","[发现] +1级","[极冰绽放] 攻击力+15%","[冰封奥义] +2级","[矛精通] +1级","[变身贝亚娜] 攻击力+30%，冷却+30%，移动速度增加量 +30%，多段攻击次数 +30%","[斗神意志] +2级"],"explain":["攻击速度 +5%","[旋冰穿刺]攻击力 +15%","[冰雪风暴]攻击力 +15%","[变身贝亚娜]攻击力 +30%","攻击时，对敌人的伤害 +35%(该伤害加成效果按部位覆盖顺序原理取值，单件内取最高，且无法叠加)"],"set":""},{"id":106000279,"name":"荒古遗尘战矛","level":85,"slot":"weapon","armor":"","wg":"spear","type":"矛","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_spear_spear_148.png","atk":"1152~989","matk":"816~700","ind":589,"pdef":"","mdef":"","str":97,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -5%　硬直 +1%　物理暴击 +2%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":106010125,"name":"精灵王之庇护","level":85,"slot":"weapon","armor":"","wg":"rod","type":"魔杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_rod_rod_106.png","atk":"950~750","matk":"1162~962","ind":648,"pdef":"","mdef":"","str":0,"intel":97,"vit":0,"spr":0,"elem":"水属性","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　施放速度 +5%　硬直 -1%　所有属性强化 +31%","skills":["[冰雪风暴] 攻击力+30%，冷却-10%，风暴数量+2","[精灵召唤：精灵王伊伽贝拉] 冷却-180%，持续-60%，召唤数量上限 +1"],"explain":["召唤高级精灵时，无需牺牲低级精灵。","[精灵召唤:伊伽贝拉]存在时间-60%","[精灵召唤:伊伽贝拉]召唤数量+1","[精灵召唤:伊伽贝拉]攻击冷却时间-30%。","[冰雪风暴]风暴数量+2","[冰雪风暴]攻击力+30%","[冰雪风暴]冷却时间-10%"],"set":""},{"id":106010128,"name":"牧童之谎 - 狼来了","level":85,"slot":"weapon","armor":"","wg":"rod","type":"魔杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_rod_rod_107.png","atk":"950~850","matk":"1162~1062","ind":648,"pdef":"","mdef":"","str":0,"intel":107,"vit":0,"spr":0,"elem":"","addDmg":25,"incDmg":0,"affix":"攻击速度 +10%　施放速度 +5%　硬直 -1%　所有属性强化 +28%","skills":[],"explain":["装备时， 每40秒随机发动以下效果中的一种，效果持续40秒。(消耗2个无色小晶块，装备10秒后生效)","- 真实： 增加20%的魔法暴击率，恢复10%的HP。(对话气泡： 狼真的来了！！！)","- 谎言： 增加10%的魔法暴击率。(对话气泡： 狼来了！)","攻击时，附加25%的伤害。"],"set":""},{"id":106010307,"name":"荒古遗尘长棍","level":85,"slot":"weapon","armor":"","wg":"pole","type":"棍","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_pole_pole_135.png","atk":"1036~890","matk":"864~742","ind":589,"pdef":"","mdef":"","str":65,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +5%　硬直 +1%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":106020090,"name":"炫纹大师","level":85,"slot":"weapon","armor":"","wg":"pole","type":"棍","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_pole_pole_106.png","atk":"1140~1040","matk":"950~850","ind":648,"pdef":"","mdef":"","str":72,"intel":72,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +5%　硬直 +1%　所有属性强化 +22%","skills":["[属性变换] +3级","[棍棒精通] +3级"],"explain":["物理攻击力 +30%","魔法攻击力 +30%","独立攻击力 +30%","生成炫纹时， 有100%的几率生成大炫纹。"],"set":""},{"id":106020091,"name":"爱之闪耀魔法少女棒","level":85,"slot":"weapon","armor":"","wg":"pole","type":"棍","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_pole_pole_105.png","atk":"1140~1040","matk":"950~850","ind":648,"pdef":"","mdef":"","str":72,"intel":72,"vit":0,"spr":0,"elem":"","addDmg":18,"incDmg":0,"affix":"攻击速度 +5%　硬直 +1%","skills":["[属性变换] +2级","[幻魔四重奏] +1级","[元素唤醒] +2级","[棍棒精通] +2级","[变身贝亚娜] +1级","[斗神意志] +2级"],"explain":["攻击时， 附加18%的伤害。","攻击时， 使敌人减少25%的防御力，效果持续40秒。(冷却5秒)","装备时，增加5%的攻击速度、移动速度和8%的施放速度。"],"set":""},{"id":106020368,"name":"荒古遗尘魔杖","level":85,"slot":"weapon","armor":"","wg":"rod","type":"魔杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_rod_rod_136.png","atk":"864~742","matk":"1056~906","ind":589,"pdef":"","mdef":"","str":0,"intel":97,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　施放速度 +5%　硬直 -1%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":106030126,"name":"智者千虑","level":85,"slot":"weapon","armor":"","wg":"staff","type":"法杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_staff_staff_116.png","atk":"1003~903","matk":"1267~1167","ind":648,"pdef":"","mdef":"","str":0,"intel":72,"vit":0,"spr":0,"elem":"","addDmg":16,"incDmg":0,"affix":"攻击速度 -10%　施放速度 +10%　魔法暴击 +10%　所有属性强化 +29%","skills":["[属性变换] +5级","[魔力燃烧] +3级","[魔法秀] +3级","[远古魔法书] +5级"],"explain":["施放[远古记忆]时，使自身增加20点所有属性强化，效果持续30秒。(解除装备后效果消失)","攻击时， 附加16%的伤害。"],"set":""},{"id":106030128,"name":"贤者之杖","level":85,"slot":"weapon","armor":"","wg":"staff","type":"法杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_staff_staff_117.png","atk":"1003~903","matk":"1267~1167","ind":648,"pdef":"","mdef":"","str":0,"intel":292,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -10%　最大HP +550%　最大MP +550%　所有属性强化 +26%","skills":["[远古记忆] +5级","[远古记忆] +5级","[远古记忆] +5级","[远古记忆] +5级","[远古记忆] +5级","[远古记忆] +5级","[远古记忆] +5级","[远古记忆] +5级","[远古记忆] +5级","[远古记忆] +5级","[远古记忆] +5级"],"explain":["魔法攻击力 +12%","独立攻击力 +12%","智力 +15%","触发[不死之身]技能时，复活时额外恢复20%的HP。"],"set":""},{"id":106030403,"name":"荒古遗尘法杖","level":85,"slot":"weapon","armor":"","wg":"staff","type":"法杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_staff_staff_147.png","atk":"912~783","matk":"1152~989","ind":589,"pdef":"","mdef":"","str":0,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -10%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":106040094,"name":"小美人鱼的苍蝇拍","level":85,"slot":"weapon","armor":"","wg":"broom","type":"扫帚","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_broom_broom_93.png","atk":"1056~856","matk":"1162~962","ind":648,"pdef":"","mdef":"","str":0,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":28,"affix":"攻击速度 +6%　移动速度 +3%","skills":["[魔法旋风] +2级","[雷光链] +2级","[冰晶坠] +2级","[暗域扩张] +2级","[属性变换] +2级","[地炎] +2级","[冰霜之径] +2级","[冰魄剑] +2级","[幽冥火] +2级","[破冰飞刃] +2级","[旋炎破] +2级","[冰魄锤击] +2级","[冰雪风暴] +2级","[冰晶之浴] +2级","[旋冰穿刺] +2级","[冰魄之弓] +2级","[擒拿掌] +2级","[魔法炮] +2级","[元素环绕] +2级","[瞬移] +2级","[寒冰连枪] +2级","[发现] +2级","[冰魄旋枪] +2级","[黑暗禁域] +2级","[魔球连射] +2级","[魔法冰球] +2级","[旋火盾] +2级","[魔力燃烧] +2级","[雷光屏障] +2级","[元素轰炸] +2级","[寒冰之境] +2级","[极冰绽放] +2级","[不死之身] +2级","[属性保护] +2级","[冰之印] +2级","[元素爆破师布甲专精] +2级","[冰结师皮甲专精] +2级","[千旋冰轮破] +2级","[幻魔四重奏] +2级","[冰封奥义] +2级","[元素唤醒] +2级","[冰凌破] +2级","[元素浓缩球] +2级","[元素幻灭] +2级","[千里冰封] +2级","[扫把掌握] +2级","[后跳] +2级","[轻甲精通] +2级","[重甲精通] +2级","[基础精通] +2级","[跃翔] +2级","[远古记忆] +2级","[投掷精通] +2级","[物理背击] +2级","[物品分解] +2级","[不屈意志] +2级","[精工] +2级","[纺织] +2级","[机械] +2级","[炼金] +2级","[皮甲精通] +2级","[物理暴击] +2级","[布甲精通] +2级","[魔法暴击] +2级","[魔法背击] +2级","[受身蹲伏] +2级","[制作召唤人偶] +2级","[开启分解商店] +2级","[板甲精通] +2级","[攻击类型转换] +2级","[公会 : 增加角色属性] +2级","[极速成长] +2级","[湮灭之瞳之证] +2级","[刹那永恒之证] +2级","[龙花霸] +2级","[魔法秀] +2级","[替身草人] +2级","[龙牙] +2级","[炫纹 : 无属性] +2级","[炫纹 : 火属性] +2级","[炫纹 : 冰属性] +2级","[炫纹 : 暗属性] +2级","[炫纹 : 光属性] +2级","[炫纹强压] +2级","[魔法星弹] +2级","[天击] +2级","[碎霸] +2级","[落花掌] +2级","[杰克爆弹] +2级","[冰霜雪人] +2级","[光电鳗] +2级","[暗影夜猫] +2级","[魔法记忆] +2级","[鞭挞] +2级","[精灵召唤 : 亚德炎] +2级","[精灵召唤 : 冰奈斯] +2级","[精灵召唤 : 瑟冥特克] +2级","[精灵召唤 : 雷沃斯] +2级","[契约召唤 : 赫德尔] +2级","[虚无之球] +2级","[杰克降临] +2级","[驱散魔法] +2级","[元素点燃] +2级","[召唤兽跟随] +2级","[雷旋] +2级","[元素奥义] +2级","[魔道学助手] +2级","[矛精通] +2级","[棍棒精通] +2级","[魔法护盾] +2级","[移动施法] +3级","[炫纹发射] +2级","[自动炫纹] +2级","[远古魔法书] +2级","[空中施放  : 杰克爆弹] +2级","[挑衅人偶 : 舒露露] +2级","[契约召唤 :黑骑士 桑德尔] +2级","[契约召唤：魔界花袄索] +2级","[契约召唤 :露易丝姐姐 ] +2级","[精灵召唤：精灵王伊伽贝拉] +2级","[召唤兽强化] +2级","[精灵献祭] +2级","[魔力印记] +2级","[献祭攻击 : 亚德炎] +2级","[献祭攻击 : 冰奈斯] +2级","[献祭攻击 : 瑟冥特克] +2级","[献祭攻击 : 雷沃斯] +2级","[天雷] +2级","[冰墙] +2级","[烈焰冲击] +2级","[黑洞] +2级","[极冰盛宴] +2级","[魔法护盾强化] +2级","[火系精通] +2级","[冰系精通] +2级","[暗系精通] +2级","[光系精通] +2级","[圆舞棍] +2级","[流星闪影击] +2级","[魔斗士皮甲专精] +2级","[强袭流星打] +2级","[煌龙偃月刀] +2级","[元素集中] +2级","[属性轰炸] +2级","[灵魂支配] +2级","[精灵召唤 : 亡魂默克尔] +2级","[精灵召唤 : 极光格雷林] +2级","[精灵召唤 : 冰影阿奎利斯] +2级","[精灵召唤 : 火焰赫瑞克] +2级","[契约召唤 : 弗利特] +2级","[召唤兽狂化] +2级","[契约召唤 : 征服者卡西利亚斯] +2级","[变身贝亚娜] +2级","[斗神意志] +2级","[亲和 - 暗影夜猫] +2级","[亲和 - 光电鳗] +2级","[亲和 - 冰霜雪人] +2级","[亲和 - 杰克爆弹] +2级","[冰冻粉] +2级","[剧毒粉] +2级","[扫把掌握] +2级","[暗影斗篷] +2级","[改造舒露露] +2级","[变异苍蝇拍] +2级","[幸运棒棒糖] +3级","[旋转扫把] +2级","[魔道酸雨云] +2级","[改良魔法星弹] +2级","[熔岩药瓶] +2级","[魔道学者皮甲专精] +2级","[反重力装置] +2级","[冰霜钻孔车] +2级","[电鳗碰撞机] +2级","[暴炎加热炉] +2级","[元素师布甲专精] +2级","[召唤师布甲专精] +2级","[技艺融合] +2级","[成功预感] +2级","[光电冰墙] +2级","[流星雷连击] +2级","[虚无火山] +2级","[弹跳旋转扫把] +2级","[超级苍蝇拍] +2级","[召唤兽净化] +2级","[炫纹碎霸] +2级","[契约召唤 : 愤怒的桑德尔] +2级","[精灵召唤 : 拉特利亚] +2级","[精灵召唤 : 瑟利斯特] +2级","[精灵召唤 : 希德] +2级","[精灵召唤 : 艾丽西娅] +2级","[炫纹融合] +2级","[强制 - 炫纹融合] +2级","[双重锤击] +2级","[咒令 : 逆月之蚀] +2级","[定时炸弹] +2级","[召唤解除] +2级","[连击精通] +2级","[光电兔] +2级","[雪人刨冰] +2级","[超级棒棒糖] +2级","[乌洛波洛斯之环] +2级","[传说召唤 : 月蚀之影] +2级","[契约召唤 : 牛头王库鲁塔] +2级","[咒令 : 愤怒咆哮] +2级","[精灵召唤 : 融合精灵海伊伦] +2级","[传说召唤 : 逆月者拉莫斯] +2级","[强化 - 下级精灵] +2级","[后跳] +2级","[取消 - 后跳] +2级","[取消 - 投掷] +2级","[轻甲精通] +2级","[重甲精通] +2级","[基础精通] +2级","[跃翔] +2级","[远古记忆] +2级","[投掷精通] +2级","[物理背击] +2级","[物品分解] +2级","[不屈意志] +2级","[精工] +2级","[纺织] +2级","[机械] +2级","[炼金] +2级","[皮甲精通] +2级","[物理暴击] +2级","[布甲精通] +2级","[魔法暴击] +2级","[魔法背击] +2级","[受身蹲伏] +2级","[魔法赋予] +2级","[制作召唤人偶] +2级","[链金术] +2级","[开启分解商店] +2级","[板甲精通] +2级","[攻击类型转换] +2级","[公会 : 增加角色属性] +2级","[极速成长] +2级","[炫纹簇] +2级","[使徒之舞] +2级","[闪击碎霸] +2级","[使徒化身] +2级","[解除变身] +2级","[星纹陨爆] +2级","[煌龙乱舞] +2级","[元素之幕] +2级","[元素震荡] +2级","[圣灵水晶] +2级","[元素之门] +2级","[第六元素] +2级","[唤醒] +2级","[元素圣灵之证] +2级","[月蚀之证] +2级","[伊斯塔战灵之证] +2级","[古灵精怪之证] +2级","[月蚀 · 奥义] +2级"],"explain":["施放[变异苍蝇拍]、[超级苍蝇拍]时，每次均大成功","对敌人的伤害 +28%(该伤害加成效果按部位覆盖顺序原理取值，单件内取最高，且无法叠加)"],"set":""},{"id":106040095,"name":"浣熊吸尘器","level":85,"slot":"weapon","armor":"","wg":"broom","type":"扫帚","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_broom_broom_92.png","atk":"960~824","matk":"1056~906","ind":589,"pdef":"","mdef":"","str":0,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":28,"incDmg":0,"affix":"攻击速度 +6%　移动速度 +3%　所有属性强化 +22%","skills":["[技艺融合] 攻击力+20%，范围+30%"],"explain":["[反重力装置]扩大率 +30%","[技艺融合]吸附敌人范围 +30%","[技艺融合]攻击力 +20%","攻击时， 附加28%的伤害。"],"set":""},{"id":106040096,"name":"雪落千寒","level":85,"slot":"weapon","armor":"","wg":"broom","type":"扫帚","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_broom_broom_95.png","atk":"1056~956","matk":"1162~1062","ind":648,"pdef":"","mdef":"","str":0,"intel":72,"vit":0,"spr":0,"elem":"水属性","addDmg":20,"incDmg":0,"affix":"攻击速度 +6%　移动速度 +3%　魔法暴击 +12%　水属性攻击 +40%　水属性抗性 +18%","skills":["[亲和 - 冰霜雪人] +5级","[冰霜钻孔车] 攻击力+100%，冷却-25秒，持续+8秒"],"explain":["[冰霜钻孔车]100%大成功","[冰霜钻孔车]吸附力 +40%","[冰霜钻孔车]持续时间 +8秒","[冰霜钻孔车]冷却时间 -25秒","[冰霜钻孔车]攻击力 +100%","装备时， 可使500px范围内的敌人冰属性抗性降低10点。","攻击时， 附加20%伤害。"],"set":""},{"id":106040097,"name":"异魔封神扫把","level":85,"slot":"weapon","armor":"","wg":"broom","type":"扫帚","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_broom_broom_94.png","atk":"960~824","matk":"1056~906","ind":589,"pdef":"","mdef":"","str":0,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":20,"incDmg":0,"affix":"攻击速度 +6%　移动速度 +3%　最大MP +1500%","skills":[],"explain":["每300点MP增加3点智力。 (最多增加210点)","每400点MP增加4点魔法攻击力。 (最多增加280点)","每500点MP增加5点独立攻击力。 (最多增加350点)","攻击时， 附加20%的伤害。"],"set":""},{"id":106040284,"name":"荒古遗尘扫把","level":85,"slot":"weapon","armor":"","wg":"broom","type":"扫帚","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_broom_broom_123.png","atk":"960~824","matk":"1056~906","ind":589,"pdef":"","mdef":"","str":0,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +6%　移动速度 +3%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":108000102,"name":"神之天佑","level":85,"slot":"weapon","armor":"","wg":"cross","type":"十字架","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_cross_cross_96.png","atk":"1000~900","matk":"1000~900","ind":600,"pdef":"1000~900","mdef":"1000~900","str":0,"intel":80,"vit":80,"spr":80,"elem":"","addDmg":0,"incDmg":0,"affix":"施放速度 +2%　移动速度 +2%","skills":["[武器祝福] +5级","[荣誉祝福] +5级","[天使祝福] +5级"],"explain":["HP为50%以下时， 增加313点体力。","MP为50%以下时， 增加313点精神。","施放技能时， 有10%的几率对自身施放Lv8的[圣光守护]。","施放技能时， 有10%的几率对500px范围内，包括自身在以及队员施放Lv13的[圣光守护]。"],"set":""},{"id":108000104,"name":"被诅咒的十字架 - 图卢瓦","level":85,"slot":"weapon","armor":"","wg":"cross","type":"十字架","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_cross_cross_97.png","atk":"1056~956","matk":"1003~903","ind":648,"pdef":"1001~901","mdef":"1001~901","str":0,"intel":72,"vit":85,"spr":85,"elem":"暗属性","addDmg":40,"incDmg":0,"affix":"施放速度 +2%","skills":["[荣誉祝福] +4级","[天启之珠] +1级"],"explain":["攻击时， 附加40%伤害。","攻击时，有5%的几率使敌人进入诅咒状态10秒。","↑↓+[宠物技能键]时，消耗自身10%的HP，生成光环。(冷却5秒)","- 使500px范围内的敌人减少30点诅咒抗性。","- 使500px范围内的敌人进入诅咒状态10秒。","诅咒状态下的敌人将减少100点力量、智力、体力、精神。(若敌人高于Lv92，则减少进入异常的几率和效果，反之则增加几率和效果)"],"set":""},{"id":108000315,"name":"荒古遗尘十字架","level":85,"slot":"weapon","armor":"","wg":"cross","type":"十字架","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_cross_cross_126.png","atk":"960~824","matk":"912~783","ind":589,"pdef":"910~910","mdef":"910~910","str":0,"intel":65,"vit":77,"spr":77,"elem":"","addDmg":0,"incDmg":0,"affix":"施放速度 +2%","skills":["[圣光十字] 范围+30%"],"explain":["[武器祝福]物理攻击力 +20","[天使祝福]魔法攻击力 +10","[天使祝福]智力增加量 +20","[荣誉祝福]力量和智力增加量 +20","[天堂谐音]HP上限增加量 +10%","[圣光十字]Buff范围 +30%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":108010089,"name":"无轩之黄金念珠","level":85,"slot":"weapon","armor":"","wg":"rosary","type":"念珠","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_rosary_rosary_90.png","atk":"950~850","matk":"1214~1114","ind":648,"pdef":"","mdef":"","str":0,"intel":107,"vit":0,"spr":0,"elem":"","addDmg":20,"incDmg":0,"affix":"攻击速度 -5%　施放速度 +8%　魔法暴击 +2%　所有属性强化 +30%","skills":[],"explain":["攻击时， 附加20%的伤害。","↑↓+[宠物技能键]可使队员进入无敌状态2秒， 但需消耗10个无色小晶体。(冷却时间50秒)","施放技能时， 有40%的几率使包括自身在的队员增加12%的物理攻击力、魔法攻击力和独立攻击力， 效果持续40秒。(冷却10秒，解除装备后效果消失)"],"set":""},{"id":108010091,"name":"大智度论","level":85,"slot":"weapon","armor":"","wg":"rosary","type":"念珠","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_rosary_rosary_91.png","atk":"950~850","matk":"1214~1114","ind":648,"pdef":"","mdef":"","str":0,"intel":107,"vit":0,"spr":0,"elem":"","addDmg":28,"incDmg":0,"affix":"攻击速度 -5%　施放速度 +5%　魔法暴击 +2%","skills":["[脉轮 : 烈焰] +3级","[脉轮 : 曜日] +3级","[巨兵精通] +3级"],"explain":["攻击时，附加28%的伤害。","施放技能时，有20%几率使自身进入霸体状态2秒， 冷却5秒。","施放技能时， 有10%的几率使自身增加10%的智力， 效果持续20秒，冷却10秒。"],"set":""},{"id":108010285,"name":"荒古遗尘念珠","level":85,"slot":"weapon","armor":"","wg":"rosary","type":"念珠","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_rosary_rosary_119.png","atk":"864~742","matk":"1104~948","ind":589,"pdef":"","mdef":"","str":0,"intel":97,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -5%　施放速度 +5%　魔法暴击 +2%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":108020084,"name":"星云幻","level":85,"slot":"weapon","armor":"","wg":"totem","type":"图腾","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_totem_totem_103.png","atk":"1100~1000","matk":"900~800","ind":600,"pdef":"","mdef":"","str":110,"intel":0,"vit":0,"spr":0,"elem":"暗属性","addDmg":0,"incDmg":0,"affix":"硬直 +1%　暗属性攻击 +30%","skills":["[俯冲腹拳] 攻击力+25%","[神圣组合拳] 攻击力+30%"],"explain":["施放普通技能时， 会出现台词。","[圣拳锤击]冲击波范围 +25%","[破碎之锤]冲击波范围 +25%","[俯冲腹拳]攻击力 +25%","[神圣组合拳]攻击力 +30%","装备时， 增加30%的攻击力。"],"set":""},{"id":108020086,"name":"风涌雷煞图腾","level":85,"slot":"weapon","armor":"","wg":"totem","type":"图腾","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_totem_totem_104.png","atk":"1008~865","matk":"864~742","ind":589,"pdef":"","mdef":"","str":97,"intel":0,"vit":0,"spr":0,"elem":"光属性","addDmg":12,"incDmg":0,"affix":"攻击速度 +5%　移动速度 +10%　硬直 +1%　光属性攻击 +35%","skills":["[极速飓风拳] 范围+40%，移动速度 +35%","[仲裁怒击] 攻击力+20%"],"explain":["攻击速度 +5%","[泯灭神击]攻击时， 对500px范围内的随机敌人发动落雷攻击。 (最多发动5个)","[极速飓风拳]吸附范围 +20%","[极速飓风拳]吸附力 +20%","[极速飓风拳]每秒攻击次数达到上限时， 攻击速度比率 +20%","[极速飓风拳]每秒攻击次数达到上限时， 移动速度 +35%","[仲裁怒击]攻击力 +20%","攻击时， 附加12%的光属性伤害。"],"set":""},{"id":108020261,"name":"荒古遗尘图腾","level":85,"slot":"weapon","armor":"","wg":"totem","type":"图腾","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_totem_totem_134.png","atk":"1008~865","matk":"864~742","ind":589,"pdef":"","mdef":"","str":97,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 +1%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":108030082,"name":"禁灭之槌","level":85,"slot":"weapon","armor":"","wg":"axe","type":"斧","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_axe_axe_99.png","atk":"1152~989","matk":"816~700","ind":589,"pdef":"","mdef":"","str":65,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -8%　硬直 +2%","skills":[],"explain":["攻击时， 可以增加5点力量， 并使敌人减少2%的物理和魔法防御力， 效果持续50秒。"],"set":""},{"id":108030084,"name":"巨神之父","level":85,"slot":"weapon","armor":"","wg":"axe","type":"斧","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_axe_axe_100.png","atk":"1267~1167","matk":"898~798","ind":648,"pdef":"","mdef":"","str":237,"intel":0,"vit":0,"spr":0,"elem":"火属性","addDmg":10,"incDmg":0,"affix":"攻击速度 -3%　硬直 +2%　物理暴击 +10%","skills":["[脉轮 : 烈焰] +3级","[巨兵精通] +2级"],"explain":["攻击速度 +5%","暴击伤害 +25%(暴击伤害加成效果取最高值，且无法叠加)","攻击时， 附加10%的伤害。"],"set":""},{"id":108030320,"name":"荒古遗尘战镰","level":85,"slot":"weapon","armor":"","wg":"scythe","type":"镰刀","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_scythe_scythe_127.png","atk":"912~783","matk":"960~824","ind":589,"pdef":"","mdef":"","str":65,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +8%　硬直 -1%　物理暴击 +2%　魔法暴击 +2%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":108040107,"name":"死亡宣告 - 契约之镰","level":85,"slot":"weapon","armor":"","wg":"scythe","type":"镰刀","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_scythe_scythe_98.png","atk":"912~783","matk":"960~824","ind":589,"pdef":"","mdef":"","str":65,"intel":65,"vit":0,"spr":0,"elem":"暗属性","addDmg":0,"incDmg":0,"affix":"攻击速度 +8%　硬直 -1%　物理暴击 +2%　魔法暴击 +10%　暗属性攻击 +35%","skills":[],"explain":["攻击时， 有2%的几率使敌人减少20%的HP，冷却时间20秒。","装备时， 角色会生成死亡光环对敌人进行死亡宣告。","攻击被附加骷髅标记的敌人时， 附加30%的伤害。"],"set":""},{"id":108040108,"name":"黑暗禁咒","level":85,"slot":"weapon","armor":"","wg":"scythe","type":"镰刀","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_scythe_scythe_97.png","atk":"1003~903","matk":"1056~956","ind":648,"pdef":"","mdef":"","str":72,"intel":72,"vit":0,"spr":0,"elem":"","addDmg":10,"incDmg":0,"affix":"攻击速度 +8%　硬直 -1%　物理暴击 +2%　魔法暴击 +9%","skills":["[黑暗之触] 攻击力+30%，范围+25%","[魔化 : 末日审判者] +2级","[恶魔诅咒] +2级","[堕落之魂] +3级"],"explain":["[黑暗之触]攻击力 +30%","[黑暗之触]撕裂攻击范围 +25%","装备后， 可以使500px范围内所有敌人的暗属性抗性减少22点。","攻击时， 附加10%暗属性伤害。"],"set":""},{"id":108040275,"name":"荒古遗尘战斧","level":85,"slot":"weapon","armor":"","wg":"axe","type":"斧","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_axe_axe_129.png","atk":"1152~989","matk":"816~700","ind":589,"pdef":"","mdef":"","str":65,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -8%　硬直 +2%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":109000104,"name":"银魂","level":85,"slot":"weapon","armor":"","wg":"dagger","type":"匕首","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_dagger_dagger_122.png","atk":"952~852","matk":"950~850","ind":648,"pdef":"","mdef":"","str":72,"intel":0,"vit":0,"spr":0,"elem":"光属性","addDmg":20,"incDmg":0,"affix":"攻击速度 +10%　硬直 -1%　物理暴击 +10%　光属性攻击 +35%","skills":["[终结追击] +2级","[月弧] +3级","[月轮舞] +2级，终结追击时剩余的连击点数 +1"],"explain":["[月轮舞]终结追击时剩余的连击点数 +1","释放[月轮舞]时， 使自身增加15%的攻击速度、 15%的移动速度，效果持续40秒。(解除装备后消失)","攻击时，附加20%的伤害。"],"set":""},{"id":109000106,"name":"耀光女王的银妆刀","level":85,"slot":"weapon","armor":"","wg":"dagger","type":"匕首","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_dagger_dagger_123.png","atk":"952~852","matk":"950~850","ind":648,"pdef":"","mdef":"","str":72,"intel":0,"vit":0,"spr":0,"elem":"光属性","addDmg":0,"incDmg":45,"affix":"攻击速度 +10%　硬直 -1%　最大HP +500%　物理暴击 +10%","skills":["[终结追击] +2级","[匕首精通] +2级"],"explain":["攻击时增加45%的伤害。(该伤害加成效果按部位覆盖顺序原理取值，单件内取最高，且无法叠加)"],"set":""},{"id":109000262,"name":"荒古遗尘匕首","level":85,"slot":"weapon","armor":"","wg":"dagger","type":"匕首","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_dagger_dagger_151.png","atk":"903~721","matk":"864~742","ind":589,"pdef":"","mdef":"","str":65,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　硬直 -1%　物理暴击 +10%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":109010095,"name":"螺旋丸","level":85,"slot":"weapon","armor":"","wg":"twinswd","type":"双剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_twinswd_twinswd_117.png","atk":"1043~836","matk":"768~659","ind":589,"pdef":"","mdef":"","str":65,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -8%　物理暴击 +5%","skills":["[双剑精通] +3级","[陨落螺旋刺] 冷却-30%，范围+80%"],"explain":["[陨落螺旋刺]冷却时间 -30%","[陨落螺旋刺]范围 +40%","装备时， 增加30%的技能攻击力。"],"set":""},{"id":109010096,"name":"末世双剑","level":85,"slot":"weapon","armor":"","wg":"twinswd","type":"双剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_twinswd_twinswd_116.png","atk":"1077~977","matk":"845~745","ind":648,"pdef":"","mdef":"","str":72,"intel":0,"vit":0,"spr":0,"elem":"水属性","addDmg":0,"incDmg":0,"affix":"攻击速度 -8%　物理暴击 +5%　水属性攻击 +24%","skills":[],"explain":["[终结追击]每个连击点数攻击力增加比率 +50%"],"set":""},{"id":109010097,"name":"逆天命 - 无归","level":85,"slot":"weapon","armor":"","wg":"twinswd","type":"双剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_twinswd_twinswd_118.png","atk":"1077~977","matk":"845~745","ind":648,"pdef":"","mdef":"","str":72,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -8%　物理暴击 +5%","skills":["[双剑精通] +2级"],"explain":["自身HP为60%以上， 攻击时附加20%的伤害。","自身HP为20%以上60%以下时， 攻击时附加30%的伤害。","自身HP为20%以下时， 攻击时附加40%的伤害。","暴击伤害 +15%(暴击伤害加成效果取最高值，且无法叠加)"],"set":""},{"id":109010251,"name":"荒古遗尘双剑","level":85,"slot":"weapon","armor":"","wg":"twinswd","type":"双剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_twinswd_twinswd_146.png","atk":"1043~836","matk":"768~659","ind":589,"pdef":"","mdef":"","str":65,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -8%　物理暴击 +5%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":109020086,"name":"黑暗绝魂之杖","level":85,"slot":"weapon","armor":"","wg":"wand","type":"权杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_wand_wand_122.png","atk":"838~665","matk":"1104~948","ind":589,"pdef":"","mdef":"","str":0,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -10%　魔法暴击 +5%","skills":["[降临 : 暴君巴拉克] +2级，攻击力+30%","[巴拉克的愤怒] 攻击力+30%，冷却-10%","[降临 : 僵尸莱迪娅] 冷却-10%"],"explain":["[降临 : 暴君巴拉克]攻击力 +30%","[巴拉克的野心]攻击力 +30%","[巴拉克的野心]冷却时间 -10%","[巴拉克的愤怒]攻击力 +30%","[巴拉克的愤怒]冷却时间 -10%","攻击时， 附加28%的伤害。"],"set":""},{"id":109020087,"name":"蛛王权杖","level":85,"slot":"weapon","armor":"","wg":"wand","type":"权杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_wand_wand_121.png","atk":"838~665","matk":"1104~948","ind":589,"pdef":"","mdef":"","str":0,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -10%　魔法暴击 +5%　暗属性攻击 +30%","skills":["[暗影蛛丝阵] 持续+3秒，范围+30%","[吸魂暗劲波] 攻击力+40%，冷却-20%","[释魂暗劲波] 攻击力+40%，冷却-20%"],"explain":["[暗影蛛丝阵]持续时间 +3秒","[暗影蛛丝阵]范围 +30%","[吸魂暗劲波]攻击力 +40%","[吸魂暗劲波]冷却时间 -20%","[释魂暗劲波]攻击力 +40%","[释魂暗劲波]冷却时间 -20%","攻击时， 附加20%的伤害。"],"set":""},{"id":109030148,"name":"荒古遗尘权杖","level":85,"slot":"weapon","armor":"","wg":"wand","type":"权杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_wand_wand_151.png","atk":"838~665","matk":"1104~948","ind":589,"pdef":"","mdef":"","str":0,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -10%　魔法暴击 +5%","skills":[],"explain":["技能攻击力 +35%","每次攻击可吸收3点魔能， 最多可达100点。","自身魔能达到100点后，↑↓+[宠物技能键]时， 可释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。","释放结束时， 最后还能对敌人造成魔能爆炸伤害。"],"set":""},{"id":31170,"name":"孤影流觞","level":80,"slot":"weapon","armor":"","wg":"revolver","type":"左轮枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_revolver_revolver_88.png","atk":"1013~817","matk":"758~593","ind":628,"pdef":"","mdef":"","str":62,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +15%","skills":["[上旋踢] +2级","[刺踢] +4级","[快速拔枪] +4级","[音速劫击] +2级","[回旋踢] +2级","[瞬踢] +4级","[快速拔枪] +4级","[浮空劫击] +2级","[花式枪术] +1级"],"explain":["施放[瞬踢]、 [刺踢]时， 使自身增加10%的移动速度， 效果持续2秒。","施放[回旋踢]、 [上旋踢]时， 使自身增加10%的攻击速度， 效果持续2秒。","[瞬踢]、 [刺踢]击退时间增加比率 +20%","施放[瞬踢]、 [刺踢]时， 会产生冲击波。","施放[瞬踢]、 [刺踢]时， 可以使自身进入霸体状态。"],"set":""},{"id":36018,"name":"极刑绝之镰","level":80,"slot":"weapon","armor":"","wg":"scythe","type":"镰刀","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_scythe_scythe_88.png","atk":"862~735","matk":"907~774","ind":555,"pdef":"","mdef":"","str":62,"intel":62,"vit":0,"spr":0,"elem":"暗属性","addDmg":0,"incDmg":0,"affix":"攻击速度 +8%　硬直 -2%　物理暴击 +20%　魔法暴击 +20%","skills":[],"explain":["暴击伤害 +22%","攻击时， 有5%的几率使敌人进入出血状态。"],"set":""},{"id":100050050,"name":"幽魂魅影长袍","level":80,"slot":"coat","armor":"cloth","wg":"","type":"布甲上衣","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_coat_cloth_coat_10.png","atk":"","matk":"","ind":0,"pdef":"1164~1056","mdef":"","str":0,"intel":44,"vit":0,"spr":44,"elem":"","addDmg":0,"incDmg":0,"affix":"最大HP +100%　最大MP +200%　暗属性抗性 +12%","skills":[],"explain":["每10点暗属性抗性增加2点暗属性强化。","每10点暗属性抗性增加5点魔法攻击力和独立攻击力。"],"set":""},{"id":100060016,"name":"游龙之魂战袍","level":80,"slot":"coat","armor":"leather","wg":"","type":"皮甲上衣","icon":"/assets/icons/sprite_item_new_equipment_03_leather_coat_leather_coat_10.png","atk":"","matk":"","ind":0,"pdef":"2328~2112","mdef":"","str":37,"intel":37,"vit":0,"spr":40,"elem":"","addDmg":0,"incDmg":10,"affix":"物理暴击 +3%　魔法暴击 +3%","skills":[],"explain":["背击物理攻击时， 使敌人减少2000点物理防御力， 效果持续10秒。 (最多重叠4次)","背击魔法攻击时， 使敌人减少2000点魔法防御力，效果持续10秒。 (最多重叠4次)","攻击时， 增加10%的伤害。"],"set":""},{"id":100070009,"name":"深海熔岩胸甲","level":80,"slot":"coat","armor":"light","wg":"","type":"轻甲上衣","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_coat_larmor_coat_10.png","atk":"","matk":"","ind":0,"pdef":"3492~3168","mdef":"","str":44,"intel":29,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"最大HP +350%　水属性抗性 +12%","skills":[],"explain":["火属性强化100以上时， 增加8%的物理、 魔法和独立攻击力。","攻击时， 有3%的几率对300px范围内的敌人随机发动最多3个沸腾之泉。"],"set":""},{"id":100080009,"name":"星云迷踪上衣","level":80,"slot":"coat","armor":"heavy","wg":"","type":"重甲上衣","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_coat_harmor_coat_10.png","atk":"","matk":"","ind":0,"pdef":"4656~4224","mdef":"","str":40,"intel":29,"vit":37,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +4%　魔法暴击 +4%","skills":[],"explain":["攻击时， 有5%的几率使自身进入失明状态。"],"set":""},{"id":100090009,"name":"镇魂曲 : 幽游板甲上衣","level":80,"slot":"coat","armor":"plate","wg":"","type":"板甲上衣","icon":"/assets/icons/sprite_item_new_equipment_06_plate_coat_plate_coat_10.png","atk":"","matk":"","ind":0,"pdef":"5820~528","mdef":"","str":37,"intel":37,"vit":40,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"最大MP +250%　所有属性强化 +10%","skills":["[正义审判] +2级","[无双击] +2级","[不动明王阵] +2级"],"explain":["所有技能冷却时间 -5%。"],"set":""},{"id":100100012,"name":"幽魂魅影长裤","level":80,"slot":"pants","armor":"cloth","wg":"","type":"布甲下装","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_pants_cloth_pants_10.png","atk":"","matk":"","ind":0,"pdef":"970~880","mdef":"","str":0,"intel":44,"vit":0,"spr":44,"elem":"","addDmg":0,"incDmg":0,"affix":"最大HP +100%　最大MP +200%　暗属性抗性 +12%","skills":[],"explain":["每10点暗属性抗性增加2点暗属性强化。","每10点暗属性抗性增加10点智力。"],"set":""},{"id":100110011,"name":"游龙之魂护腿","level":80,"slot":"pants","armor":"leather","wg":"","type":"皮甲下装","icon":"/assets/icons/sprite_item_new_equipment_03_leather_pants_leather_pants_10.png","atk":"","matk":"","ind":0,"pdef":"1940~1760","mdef":"","str":37,"intel":37,"vit":0,"spr":40,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 0%　施放速度 0%　移动速度 0%　硬直 0%　stuck resistance 0%　物理暴击 0%　魔法暴击 0%","skills":[],"explain":["装备后， 使自身增加15%的攻击速度，施放速度，移动速度， 10%的物理暴击率、 魔法暴击率、"],"set":""},{"id":100120009,"name":"深海熔岩护腿","level":80,"slot":"pants","armor":"light","wg":"","type":"轻甲下装","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_pants_larmor_pants_10.png","atk":"","matk":"","ind":0,"pdef":"2910~2640","mdef":"","str":44,"intel":29,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"最大HP +350%　水属性抗性 +12%","skills":[],"explain":["火属性强化100以上时， 增加8%的物理、 魔法和独立攻击力。","攻击时， 有3%的几率对300px范围内的敌人随机发动最多3个沸腾之泉。"],"set":""},{"id":100130009,"name":"星云迷踪护腿","level":80,"slot":"pants","armor":"heavy","wg":"","type":"重甲下装","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_pants_harmor_pants_10.png","atk":"","matk":"","ind":0,"pdef":"3880~3520","mdef":"","str":40,"intel":29,"vit":37,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +4%　魔法暴击 +4%","skills":[],"explain":["攻击时， 有5%的几率进入失明状态15秒。"],"set":""},{"id":100140009,"name":"镇魂曲 : 幽游板甲护腿","level":80,"slot":"pants","armor":"plate","wg":"","type":"板甲下装","icon":"/assets/icons/sprite_item_new_equipment_06_plate_pants_plate_pants_10.png","atk":"","matk":"","ind":0,"pdef":"4850~4400","mdef":"","str":37,"intel":37,"vit":40,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"最大MP +250%　所有属性强化 +10%","skills":["[疾空旋风破] +2级","[忏悔之锤] +2级","[邪光波动阵] +2级"],"explain":["所有技能冷却时间 -5%。"],"set":""},{"id":100150012,"name":"幽魂魅影肩甲","level":80,"slot":"shoulder","armor":"cloth","wg":"","type":"布甲头肩","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_neck_cloth_neck_10.png","atk":"","matk":"","ind":0,"pdef":"776~704","mdef":"","str":0,"intel":35,"vit":0,"spr":35,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +5%　施放速度 +7%　暗属性抗性 +10%","skills":[],"explain":["每12点暗属性抗性增加2点暗属性强化。","每12点暗属性抗性增加1%的攻击速度。","每12点暗属性抗性增加1.5%的施放速度。"],"set":""},{"id":100160011,"name":"游龙之魂肩甲","level":80,"slot":"shoulder","armor":"leather","wg":"","type":"皮甲头肩","icon":"/assets/icons/sprite_item_new_equipment_03_leather_neck_leather_neck_10.png","atk":"","matk":"","ind":0,"pdef":"1552~1408","mdef":"","str":29,"intel":29,"vit":0,"spr":32,"elem":"","addDmg":0,"incDmg":0,"affix":"stuck resistance +5%","skills":[],"explain":["攻击时， 有3%的几率增加10%的物理暴击和魔法暴击， 效果持续30秒。","攻击时， 有3%的几率使自身进入伪装状态， 效果持续20秒。"],"set":""},{"id":100170009,"name":"深海熔岩肩甲","level":80,"slot":"shoulder","armor":"light","wg":"","type":"轻甲头肩","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_neck_larmor_neck_10.png","atk":"","matk":"","ind":0,"pdef":"2328~2112","mdef":"","str":35,"intel":23,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +5%　施放速度 +7%　最大HP +200%　最大MP +200%　物理暴击 +15%　魔法暴击 +15%　水属性抗性 +12%","skills":[],"explain":["攻击时， 有3%的几率对300px范围内的敌人随机生成最多2个沸腾之泉。"],"set":""},{"id":100180009,"name":"星云迷踪护肩","level":80,"slot":"shoulder","armor":"heavy","wg":"","type":"重甲头肩","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_neck_harmor_neck_10.png","atk":"","matk":"","ind":0,"pdef":"3104~2816","mdef":"","str":32,"intel":23,"vit":29,"spr":0,"elem":"","addDmg":0,"incDmg":12,"affix":"攻击速度 +7%　施放速度 +10%　硬直 +5%　最大HP +300%","skills":[],"explain":["攻击时， 增加12%的伤害。"],"set":""},{"id":100190009,"name":"镇魂曲 : 幽游板甲护肩","level":80,"slot":"shoulder","armor":"plate","wg":"","type":"板甲头肩","icon":"/assets/icons/sprite_item_new_equipment_06_plate_neck_plate_neck_10.png","atk":"","matk":"","ind":0,"pdef":"3880~3520","mdef":"","str":29,"intel":29,"vit":32,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"最大MP +200%　所有属性强化 +8%","skills":["[圣光球] +3级","[狂乱锤击] +3级","[爆炎 · 波动剑] +3级"],"explain":["所有技能冷却时间 -5%。"],"set":""},{"id":100200013,"name":"幽魂魅影腰带","level":80,"slot":"belt","armor":"cloth","wg":"","type":"布甲腰带","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_belt_cloth_belt_10.png","atk":"","matk":"","ind":0,"pdef":"388~352","mdef":"","str":0,"intel":26,"vit":0,"spr":26,"elem":"","addDmg":0,"incDmg":0,"affix":"inventory limit +3000%　暗属性抗性 +10%","skills":[],"explain":["每12点暗属性抗性增加2点暗属性强化。","每15点暗属性抗性增加1%的魔法暴击率。"],"set":""},{"id":100210012,"name":"游龙之魂腰带","level":80,"slot":"belt","armor":"leather","wg":"","type":"皮甲腰带","icon":"/assets/icons/sprite_item_new_equipment_03_leather_belt_leather_belt_10.png","atk":"","matk":"","ind":0,"pdef":"776~704","mdef":"","str":22,"intel":22,"vit":0,"spr":24,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 +5%　inventory limit +3000%","skills":[],"explain":["装备时， 每20秒使自身进入伪装状态， 效果持续20秒。"],"set":""},{"id":100220009,"name":"深海熔岩腰带","level":80,"slot":"belt","armor":"light","wg":"","type":"轻甲腰带","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_belt_larmor_belt_10.png","atk":"","matk":"","ind":0,"pdef":"1164~1056","mdef":"","str":26,"intel":18,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"最大HP +200%　最大MP +200%　inventory limit +3000%　火属性攻击 +35%　水属性抗性 +12%","skills":[],"explain":["装备时， 使自身的武器附加火属性。","攻击时， 对300px范围内的敌人随机发动沸腾之泉。 (最多发动2个)"],"set":""},{"id":100230009,"name":"星云迷踪腰带","level":80,"slot":"belt","armor":"heavy","wg":"","type":"重甲腰带","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_belt_harmor_belt_10.png","atk":"","matk":"","ind":0,"pdef":"1552~1408","mdef":"","str":24,"intel":18,"vit":22,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"inventory limit +3000%","skills":[],"explain":["自身处于失明状态时， 增加20%的命中率、 15%的物理暴击率和魔法暴击率。 (解除装备后效果消失)"],"set":""},{"id":100240009,"name":"镇魂曲 : 幽游板甲腰带","level":80,"slot":"belt","armor":"plate","wg":"","type":"板甲腰带","icon":"/assets/icons/sprite_item_new_equipment_06_plate_belt_plate_belt_10.png","atk":"","matk":"","ind":0,"pdef":"1940~1760","mdef":"","str":22,"intel":22,"vit":24,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"最大MP +200%　inventory limit +3000%　所有属性强化 +8%","skills":["[圣光沁盾] +3级","[巨旋风] +3级","[冰刃 · 波动剑] +3级"],"explain":["所有技能冷却时间 -5%。"],"set":""},{"id":100250013,"name":"幽魂魅影短靴","level":80,"slot":"shoes","armor":"cloth","wg":"","type":"布甲鞋","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_shoes_cloth_shoes_10.png","atk":"","matk":"","ind":0,"pdef":"582~528","mdef":"","str":0,"intel":26,"vit":0,"spr":26,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +7%　暗属性抗性 +10%","skills":[],"explain":["每12点暗属性抗性增加2点暗属性强化。","每15点暗属性抗性增加1%的移动速度。"],"set":""},{"id":100260013,"name":"游龙之魂战靴","level":80,"slot":"shoes","armor":"leather","wg":"","type":"皮甲鞋","icon":"/assets/icons/sprite_item_new_equipment_03_leather_shoes_leather_shoes_10.png","atk":"","matk":"","ind":0,"pdef":"1164~1056","mdef":"","str":22,"intel":22,"vit":0,"spr":24,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +7%","skills":[],"explain":["攻击时， 有3%的几率使包括自身在内的所有队员增加20%的攻击速度、 20%移动速度和32.5%的施放速度， 效果持续20秒。 (冷却时间20秒)"],"set":""},{"id":100270009,"name":"深海熔岩战靴","level":80,"slot":"shoes","armor":"light","wg":"","type":"轻甲鞋","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_shoes_larmor_shoes_10.png","atk":"","matk":"","ind":0,"pdef":"1746~1584","mdef":"","str":26,"intel":18,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +6%　stuck resistance +3%　最大HP +200%　最大MP +200%　火属性攻击 +20%　水属性抗性 +12%","skills":[],"explain":["攻击时， 有3%的几率对300px范围内的敌人随机生成最多2个沸腾之泉。"],"set":""},{"id":100280009,"name":"星云迷踪战靴","level":80,"slot":"shoes","armor":"heavy","wg":"","type":"重甲鞋","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_shoes_harmor_shoes_10.png","atk":"","matk":"","ind":0,"pdef":"2328~2112","mdef":"","str":74,"intel":68,"vit":22,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　施放速度 +15%　移动速度 +14%","skills":[],"explain":["攻击时， 有5%的几率使自身进入失明状态15秒。"],"set":""},{"id":100290009,"name":"镇魂曲 : 幽游板甲战靴","level":80,"slot":"shoes","armor":"plate","wg":"","type":"板甲鞋","icon":"/assets/icons/sprite_item_new_equipment_06_plate_shoes_plate_shoes_10.png","atk":"","matk":"","ind":0,"pdef":"2910~2640","mdef":"","str":22,"intel":22,"vit":24,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +6%　所有属性强化 +8%","skills":["[疾风打] +3级","[圣光十字] +3级","[波动爆发] +3级"],"explain":["所有技能冷却时间 -5%。"],"set":""},{"id":100310007,"name":"风华绝世手镯","level":80,"slot":"wrist","armor":"","wg":"","type":"手镯","icon":"/assets/icons/sprite_item_new_equipment_09_bracelet_bracelet_72.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"4656~4224","str":36,"intel":0,"vit":88,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +10%","skills":[],"explain":["施放技能时， 有10%的几率使自身进入霸体状态12秒。"],"set":""},{"id":100320009,"name":"风华绝世之戒","level":80,"slot":"ring","armor":"","wg":"","type":"戒指","icon":"/assets/icons/sprite_item_new_equipment_07_ring_ring_91.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"3104~2816","str":53,"intel":53,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +10%","skills":[],"explain":["攻击时， 有3%的几率使自身进入霸体状态12秒。"],"set":""},{"id":100340219,"name":"诸神之智 - 剑魂","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 猛龙断空斩] +3级","[强化 - 拔刀斩] +3级","[强化 - 幻影剑舞] +3级"],"explain":[],"set":""},{"id":100340220,"name":"诸神之智 - 狂战士","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 嗜魂封魔斩] +3级","[强化 - 崩山裂地斩] +3级","[强化 - 血气之刃] +3级"],"explain":[],"set":""},{"id":100340221,"name":"诸神之智 - 鬼泣","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 残影之凯贾] +3级","[强化 - 冰霜之萨亚] +3级","[强化 - 冥炎之卡洛] +3级"],"explain":[],"set":""},{"id":100340222,"name":"诸神之智 - 阿修罗","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 爆炎 · 波动剑] +3级","[强化 - 无双波] +3级","[强化 - 不动明王阵] +3级"],"explain":[],"set":""},{"id":100340223,"name":"诸神之智 - 气功师 (女)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 螺旋念气场] +3级","[强化 - 狮子吼] +3级","[强化 - 念兽 : 雷龙出海] +3级"],"explain":[],"set":""},{"id":100340224,"name":"诸神之智 - 散打 (女)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 寸拳] +3级","[强化 - 闪电之舞] +3级","[强化 - 纷影连环踢] +3级"],"explain":[],"set":""},{"id":100340225,"name":"诸神之智 - 街霸 (女)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 天罗地网] +3级","[强化 - 街头风暴] +3级","[强化 - 裂地飞沙] +3级"],"explain":[],"set":""},{"id":100340226,"name":"诸神之智 - 柔道家 (女)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 螺旋彗星落] +3级","[强化 - 地狱摇篮] +3级","[强化 - 裂石破天] +3级"],"explain":[],"set":""},{"id":100340227,"name":"诸神之智 - 气功师 (男)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 螺旋念气场] +3级","[强化 - 狮子吼] +3级","[强化 - 念兽 : 猛虎震地] +3级"],"explain":[],"set":""},{"id":100340228,"name":"诸神之智 - 散打 (男)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 瞬影连环踢] +3级","[强化 - 闪电之舞] +3级","[强化 - 冲膝] +3级"],"explain":[],"set":""},{"id":100340229,"name":"诸神之智 - 街霸 (男)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 罗网投掷] +3级","[强化 - 毒雷引爆] +3级","[强化 - 血色风暴] +3级"],"explain":[],"set":""},{"id":100340230,"name":"诸神之智 - 柔道家 (男)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 地狱风火轮] +3级","[强化 - 浮空凌云踢] +3级","[强化 - 裂石破天] +3级"],"explain":[],"set":""},{"id":100340231,"name":"诸神之智 - 漫游枪手 (男)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 致命射击] +3级","[强化 - 乱射] +3级","[强化 - 多重射击] +3级"],"explain":[],"set":""},{"id":100340232,"name":"诸神之智 - 枪炮师 (男)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - FM-92刺弹炮] +3级","[强化 - X-1压缩量子炮] +3级","[强化 - 量子爆弹] +3级"],"explain":[],"set":""},{"id":100340233,"name":"诸神之智 - 机械师 (男)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 拦截机工厂] +3级","[强化 - 空战机械 : 风暴] +3级","[强化 - 空投支援] +3级"],"explain":[],"set":""},{"id":100340234,"name":"诸神之智 - 弹药专家 (男)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 地狱烈炎] +3级","[强化 - C4远程炸弹] +3级","[强化 - 尼尔狙击] +3级"],"explain":[],"set":""},{"id":100340235,"name":"诸神之智 - 漫游枪手 (女)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 致命射击] +3级","[强化 - 枪舞] +3级","[强化 - 多重射击] +3级"],"explain":[],"set":""},{"id":100340236,"name":"诸神之智 - 枪炮师 (女)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - FM-92 mk2榴弹] +3级","[强化 - X-1压缩量子炮] +3级","[强化 - 量子爆弹] +3级"],"explain":[],"set":""},{"id":100340237,"name":"诸神之智 - 机械师 (女)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 拦截机工厂] +3级","[强化 - 空战机械 : 狂风] +3级","[强化 - 空投支援] +3级"],"explain":[],"set":""},{"id":100340238,"name":"诸神之智 - 弹药专家 (女)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 光子爆弹] +3级","[强化 - C4远程炸弹] +3级","[强化 - 尼尔狙击] +3级"],"explain":[],"set":""},{"id":100340239,"name":"诸神之智 - 元素师","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 杰克降临] +3级","[强化 - 极冰盛宴] +3级","[强化 - 雷旋] +3级","[强化 - 湮灭黑洞] +3级"],"explain":[],"set":""},{"id":100340240,"name":"诸神之智 - 召唤师","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 契约召唤 : 路易丝] +3级","[强化 - 精灵召唤 : 伊伽贝拉] +3级","[强化 - 契约召唤 : 袄索] +3级"],"explain":[],"set":""},{"id":100340241,"name":"诸神之智 - 战斗法师","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 强袭流星打] +3级","[强化 - 炫纹强压] +3级","[强化 - 煌龙偃月] +3级"],"explain":[],"set":""},{"id":100340242,"name":"诸神之智 - 魔道学者","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 反重力装置] +3级","[强化 - 冰霜钻孔车] +3级","[强化 - 电鳗碰撞机] +3级","[强化 - 暴炎加热炉] +3级"],"explain":[],"set":""},{"id":100340243,"name":"诸神之智 - 圣骑士 (男)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 忏悔之锤] +3级","[强化 - 圣光球] +3级","[强化 - 正义审判] +3级"],"explain":[],"set":""},{"id":100340244,"name":"诸神之智 - 蓝拳圣使","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 天谴飓风] +3级","[强化 - 神圣组合拳] +3级","[强化 - 极速飓风拳] +3级"],"explain":[],"set":""},{"id":100340245,"name":"诸神之智 - 驱魔师 (物理)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 疾空旋风破] +3级","[强化 - 狂乱锤击] +3级","[强化 - 无双击] +3级"],"explain":[],"set":""},{"id":100340246,"name":"诸神之智 - 驱魔师 (魔法)","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 式神·殇] +3级","[强化 - 式神 : 玄武] +3级","[强化 - 落雷符] +3级"],"explain":[],"set":""},{"id":100340247,"name":"诸神之智 - 复仇者","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 恶魔之力] +3级","[强化 - 黑暗之触] +3级","[强化 - 黑暗权能] +3级"],"explain":[],"set":""},{"id":100340248,"name":"诸神之智 - 刺客","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 绝命瞬狱杀] +3级","[强化 - 螺旋穿刺] +3级","[强化 - 雷光刃影] +3级"],"explain":[],"set":""},{"id":100340249,"name":"诸神之智 - 死灵术士","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 巴拉克的野心] +3级","[强化 - 吸魂暗劲波] +3级","[强化 - 巴拉克的愤怒] +3级"],"explain":[],"set":""},{"id":100340250,"name":"诸神之智 - 元素爆破师","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 旋炎破] +3级","[强化 - 黑暗禁域] +3级","[强化 - 元素轰炸] +3级"],"explain":[],"set":""},{"id":100340251,"name":"诸神之智 - 冰结师","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_79.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[强化 - 冰魄锤击] +3级","[强化 - 冰雪风暴] +3级","[强化 - 极冰绽放] +3级"],"explain":[],"set":""},{"id":100340252,"name":"真神的庇护 - 剑圣","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[极 · 鬼剑术 (暴风式)] +3级","[极 · 鬼剑术 (斩铁式)] +4级","[破空拔刀斩] +3级","[破军斩龙击] +3级"],"explain":[],"set":""},{"id":100340253,"name":"真神的庇护 - 狱血魔神","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[魔狱血刹] +3级","[鲜血之忆] +4级","[血气爆发] +3级","[灭魂之手] +3级"],"explain":[],"set":""},{"id":100340254,"name":"真神的庇护 - 弑魂","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[第7鬼神 : 邪神之怖拉修] +3级","[恐惧光环] +4级","[墓碑三绝阵] +3级","[冰晶之萨亚] +3级"],"explain":[],"set":""},{"id":100340255,"name":"真神的庇护 - 大暗黑天","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[暗天波动眼] +3级","[心眼] +4级","[极炎 · 裂波剑] +3级","[极冰 · 裂波剑] +3级"],"explain":[],"set":""},{"id":100340256,"name":"真神的庇护 - 百花缭乱","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[千莲怒放] +3级","[乱舞 · 千叶花] +4级","[究极念气罩] +3级","[狂狮怒吼] +3级"],"explain":[],"set":""},{"id":100340257,"name":"真神的庇护 - 武神","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[武神步] +4级","[武神强踢] +3级","[破碎拳] +3级","[升龙霸拳] +3级"],"explain":[],"set":""},{"id":100340258,"name":"真神的庇护 - 毒王","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[死亡毒雾] +3级","[猛毒之血] +4级","[猛毒擒月炎] +3级","[爆碎砖裂] +3级"],"explain":[],"set":""},{"id":100340259,"name":"真神的庇护 - 暴风眼","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[末日风暴] +3级","[抓取奥义] +4级","[空绞连锤] +3级","[死亡摇篮] +3级"],"explain":[],"set":""},{"id":100340260,"name":"真神的庇护 - 狂虎帝","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[念兽 : 审判之金雷虎] +3级","[念之奥义] +4级","[念之战矛] +3级","[冲云念气场] +3级"],"explain":[],"set":""},{"id":100340261,"name":"真神的庇护 - 武极","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[烈焰焚步] +3级","[烈焰燃烧] +4级","[旋风碎心踢] +3级","[霹雳三重踢] +3级"],"explain":[],"set":""},{"id":100340262,"name":"真神的庇护 - 千手罗汉","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[天崩地裂] +3级","[千手奥义] +4级","[千丝乱舞] +3级"],"explain":[],"set":""},{"id":100340263,"name":"真神的庇护 - 风林火山","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[死亡旋律] +3级","[力之奥义] +4级","[彗星冲击] +3级","[武莲华] +3级"],"explain":[],"set":""},{"id":100340264,"name":"真神的庇护 - 枪神","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[疯狂屠戮] +3级","[死亡印记] +4级","[回旋劫击] +3级","[极限多重爆头] +3级"],"explain":[],"set":""},{"id":100340265,"name":"真神的庇护 - 狂暴者","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[卫星射线] +3级","[卫星定位] +4级","[寒冰喷射器] +3级","[FM-92 SW刺弹炮] +3级"],"explain":[],"set":""},{"id":100340266,"name":"真神的庇护 - 机械战神","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[盖波加之拳] +3级","[斗志之歌] +4级","[Ez-10反击者] +3级","[Ex-S Zero毒蛇炮] +3级"],"explain":[],"set":""},{"id":100340267,"name":"真神的庇护 - 大将军","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[弹药主宰] +4级","[黑玫瑰特种战队] +3级","[C4飞速炸弹] +3级","[M-61地雷] +3级"],"explain":[],"set":""},{"id":100340268,"name":"真神的庇护 - 沾血蔷薇","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[隐匿切割] +4级","[血腥狂欢] +3级","[炽焰劫击] +3级","[极限多重爆头] +3级"],"explain":[],"set":""},{"id":100340269,"name":"真神的庇护 - 重炮掌控者","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[超温重火器] +4级","[远古粒子炮] +3级","[寒冰喷射器] +3级","[FM-92 mk2 SW榴弹] +3级"],"explain":[],"set":""},{"id":100340270,"name":"真神的庇护 - 机械之心","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[G系扩张] +4级","[改装 : G-0战争领主] +3级","[Ez-10反击者] +3级","[Ex-S Zero毒蛇炮] +3级"],"explain":[],"set":""},{"id":100340271,"name":"真神的庇护 - 战争女神","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[EMP磁暴] +3级","[弹药强化] +4级","[C4飞速炸弹] +3级","[M-61地雷] +3级"],"explain":[],"set":""},{"id":100340272,"name":"真神的庇护 - 大魔导师","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[元素集中] +4级","[属性轰炸] +3级","[光电冰墙] +3级","[虚无火山] +3级"],"explain":[],"set":""},{"id":100340273,"name":"真神的庇护 - 月之女皇","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[契约召唤 : 征服者卡西利亚斯] +3级","[精灵召唤 : 拉特利亚] +3级","[精灵召唤 : 瑟利斯特] +3级","[精灵召唤 : 希德] +3级","[精灵召唤 : 艾丽西娅] +3级"],"explain":[],"set":""},{"id":100340274,"name":"真神的庇护 - 贝亚娜斗神","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[变身贝亚娜] +3级","[斗神意志] +4级","[流星雷连击] +3级","[炫纹碎霸] +3级"],"explain":[],"set":""},{"id":100340275,"name":"真神的庇护 - 魔术师","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[技艺融合] +3级","[成功预感] +4级","[弹跳旋转扫把] +3级","[超级苍蝇拍] +3级"],"explain":[],"set":""},{"id":100340276,"name":"真神的庇护 - 天启者","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[天启之珠] +3级","[信念光环] +4级","[圣光琉璃碎] +3级","[双子沁盾] +3级"],"explain":[],"set":""},{"id":100340277,"name":"真神的庇护 - 神之手","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[极限燃烧] +4级","[泯灭神击] +3级","[刺拳狂击] +3级","[破坏之拳] +3级"],"explain":[],"set":""},{"id":100340278,"name":"真神的庇护 - 龙斗士","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[斗志散发] +4级","[苍龙击] +3级","[狂暴锤击] +3级","[式神 : 真玄武] +3级"],"explain":[],"set":""},{"id":100340279,"name":"真神的庇护 - 末日审判者","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[魔化 : 末日审判者] +3级","[恶魔唤醒] +4级","[地狱之门] +3级","[末日浩劫] +3级"],"explain":[],"set":""},{"id":100340280,"name":"真神的庇护 - 银月","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[月弧] +4级","[月轮舞] +3级","[陨落螺旋刺] +3级","[旋刃冲击] +3级"],"explain":[],"set":""},{"id":100340281,"name":"真神的庇护 - 灵魂收割者","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[屠戮之惧] +4级","[千魂祭] +3级","[死灵之缚] +3级","[释魂暗劲波] +3级"],"explain":[],"set":""},{"id":100340282,"name":"真神的庇护 - 魔皇","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[幻魔四重奏] +3级","[元素唤醒] +4级","[元素浓缩球] +3级","[元素幻灭] +3级"],"explain":[],"set":""},{"id":100340283,"name":"真神的庇护 - 冰冻之心","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_80.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":51,"intel":51,"vit":51,"spr":51,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[千旋冰轮破] +3级","[冰封奥义] +4级","[冰凌破] +3级","[千里冰封] +3级"],"explain":[],"set":""},{"id":100340285,"name":"圣灵之咒","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_83.png","atk":"","matk":"","ind":0,"pdef":"1116~1116","mdef":"2303~2303","str":33,"intel":33,"vit":33,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["被击时所受伤害 -35%","决斗场内修正物理防御力数值","决斗场内修正魔法防御力数值"],"set":""},{"id":100340295,"name":"赫仑皇帝的杀戮手套","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_86.png","atk":"155~155","matk":"155~155","ind":0,"pdef":"","mdef":"","str":33,"intel":33,"vit":33,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["决斗场内修正物理攻击力 数值","决斗场内修正魔法攻击力数值"],"set":""},{"id":100340296,"name":"极武之魂","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_86.png","atk":"155~155","matk":"155~155","ind":0,"pdef":"","mdef":"","str":33,"intel":33,"vit":33,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["决斗场内修正物理攻击力 数值","决斗场内修正魔法攻击力数值"],"set":""},{"id":100340297,"name":"天才的不败拳套","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_86.png","atk":"155~155","matk":"155~155","ind":0,"pdef":"","mdef":"","str":33,"intel":33,"vit":33,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["决斗场内修正物理攻击力 数值","决斗场内修正魔法攻击力数值"],"set":""},{"id":100340298,"name":"无间者伊奇的魔法手套","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_86.png","atk":"155~155","matk":"155~155","ind":0,"pdef":"","mdef":"","str":33,"intel":33,"vit":33,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["决斗场内修正物理攻击力 数值","决斗场内修正魔法攻击力数值"],"set":""},{"id":100340299,"name":"玛尔的贤者手套","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_86.png","atk":"155~155","matk":"155~155","ind":0,"pdef":"","mdef":"","str":33,"intel":33,"vit":33,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["决斗场内修正物理攻击力 数值","决斗场内修正魔法攻击力数值"],"set":""},{"id":100340300,"name":"风神之怒","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_86.png","atk":"155~155","matk":"155~155","ind":0,"pdef":"","mdef":"","str":33,"intel":33,"vit":33,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["决斗场内修正物理攻击力 数值","决斗场内修正魔法攻击力数值"],"set":""},{"id":100340301,"name":"兰蒂卢斯的指挥手套","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_86.png","atk":"130~130","matk":"130~130","ind":0,"pdef":"","mdef":"","str":33,"intel":33,"vit":33,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["决斗场内修正物理攻击力 数值","决斗场内修正魔法攻击力数值"],"set":""},{"id":100340302,"name":"天族米乌的战斗手套","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_86.png","atk":"130~130","matk":"130~130","ind":0,"pdef":"","mdef":"","str":33,"intel":33,"vit":33,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["决斗场内修正物理攻击力 数值","决斗场内修正魔法攻击力数值"],"set":""},{"id":100340303,"name":"女战士的狂暴手套","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_86.png","atk":"135~135","matk":"155~155","ind":0,"pdef":"","mdef":"","str":33,"intel":33,"vit":33,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["决斗场内修正物理攻击力 数值","决斗场内修正魔法攻击力数值"],"set":""},{"id":100340305,"name":"第七帝国的肩章","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_89.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":105,"intel":105,"vit":105,"spr":105,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["力量、智力 +10%"],"set":""},{"id":100340307,"name":"晨之凝露","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_92.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":33,"intel":33,"vit":33,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +35%　魔法暴击 +35%　所有属性强化 +18%","skills":[],"explain":[],"set":""},{"id":100340309,"name":"路易斯的毒王手套","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_95.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":33,"intel":33,"vit":33,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["技能攻击力 +8%","决斗场内出血、中毒、闪电伤害增加23%","地下城中：出血伤害 +50%，中毒伤害 +50%，感电伤害 +50%"],"set":""},{"id":100340334,"name":"赫仑的杀戮手套","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_86.png","atk":"155~155","matk":"155~155","ind":0,"pdef":"","mdef":"","str":33,"intel":33,"vit":33,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["决斗场内修正物理攻击力 数值","决斗场内修正魔法攻击力数值"],"set":""},{"id":100340345,"name":"祈求者的召唤手套","level":80,"slot":"support","armor":"","wg":"","type":"辅助装备","icon":"/assets/icons/sprite_item_new_equipment_10_support_support_86.png","atk":"123~61","matk":"123~61","ind":0,"pdef":"","mdef":"","str":33,"intel":33,"vit":33,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["决斗场内修正物理攻击力 数值","决斗场内修正魔法攻击力数值"],"set":""},{"id":101000017,"name":"龙神决","level":80,"slot":"weapon","armor":"","wg":"ssword","type":"短剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_sswd_sswd_93.png","atk":"862~735","matk":"1043~890","ind":555,"pdef":"","mdef":"","str":0,"intel":62,"vit":0,"spr":0,"elem":"火属性","addDmg":0,"incDmg":0,"affix":"施放速度 +2%　魔法暴击 +2%　火属性攻击 +25%　火属性抗性 +12%","skills":[],"explain":["攻击时， 有5%的几率使敌人减少20%的HP。","火属性攻击时， 有5%的几率使自身增加10%的物理攻击力、 魔法攻击力和独立攻击力， 效果持续30秒。"],"set":""},{"id":101010035,"name":"天魔斩","level":80,"slot":"weapon","armor":"","wg":"lswd","type":"光剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_lswd_lswd_100.png","atk":"1089~929","matk":"816~697","ind":555,"pdef":"","mdef":"","str":62,"intel":0,"vit":0,"spr":0,"elem":"火属性","addDmg":15,"incDmg":0,"affix":"攻击速度 -9%　施放速度 -2%　火属性攻击 +18%","skills":[],"explain":["攻击时， 附加15%的火属性伤害。","攻击恶魔族敌人时， 会出现火焰爆炸。","装备时， 使自身增加15点火属性强化。"],"set":""},{"id":101020037,"name":"冥炎刀 - 魂殇","level":80,"slot":"weapon","armor":"","wg":"katana","type":"太刀","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_katana_katana_96.png","atk":"862~735","matk":"953~813","ind":555,"pdef":"","mdef":"","str":62,"intel":92,"vit":0,"spr":0,"elem":"火属性","addDmg":0,"incDmg":0,"affix":"攻击速度 +13%　施放速度 +4%　硬直 -1%　物理暴击 +2%　火属性攻击 +20%　火属性抗性 +20%","skills":[],"explain":["攻击速度 +5%","攻击时， 有20%的几率附加20%的火属性伤害。","攻击时， 有10%的几率发动魂殇的觉醒， 效果持续15秒。"],"set":""},{"id":101030031,"name":"惊风之厄","level":80,"slot":"weapon","armor":"","wg":"club","type":"钝器","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_club_club_86.png","atk":"998~851","matk":"862~735","ind":555,"pdef":"","mdef":"","str":92,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -3%　硬直 +1%","skills":[],"explain":["装备时， 增加30%的力量、智力。","HP减少时， 会根据剩余HP量增加自身的力量。","攻击时， 有2%的几率使敌人进入眩晕状态。"],"set":""},{"id":101040033,"name":"王之悲鸣","level":80,"slot":"weapon","armor":"","wg":"beamswd","type":"巨剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_beamswd_beamswd_83.png","atk":"844~720","matk":"816~697","ind":555,"pdef":"","mdef":"","str":62,"intel":0,"vit":0,"spr":0,"elem":"暗属性","addDmg":0,"incDmg":0,"affix":"攻击速度 +20%　硬直 -1%　暗属性攻击 +25%","skills":["[里 · 鬼剑术] +2级"],"explain":["攻击速度 +10%","施放[破极兵刃]、 [不屈意志]时， 在Buff持续时间内使自身被痛苦的女王附身。"],"set":""},{"id":102000043,"name":"异魔之主","level":80,"slot":"weapon","armor":"","wg":"knuckle","type":"拳套","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_knuckle_knuckle_98.png","atk":"862~735","matk":"1043~890","ind":555,"pdef":"","mdef":"","str":0,"intel":62,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　施放速度 +2%　最大MP +1000%","skills":[],"explain":["每500点MP最大值， 可增加4点魔法攻击力和智力。 (最多增加500点)","MP高于50%时， 可增加20%的魔法暴击率。"],"set":""},{"id":102010102,"name":"堕落的恶魔之手","level":80,"slot":"weapon","armor":"","wg":"gauntlet","type":"臂铠","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_gauntlet_gauntlet_90.png","atk":"1089~929","matk":"816~697","ind":555,"pdef":"","mdef":"","str":92,"intel":0,"vit":0,"spr":0,"elem":"暗属性","addDmg":0,"incDmg":20,"affix":"攻击速度 -8%　硬直 +1%　HP regen speed -300%　暗属性攻击 +18%","skills":[],"explain":["对敌人的伤害 +20%","攻击恶魔族敌人时， 附加25%的伤害。","击杀恶魔族敌人时， 可以恢复自身2%的HP。","装备时， 使自身增加15点暗属性强化。"],"set":""},{"id":102020036,"name":"百鬼冤灵之咒","level":80,"slot":"weapon","armor":"","wg":"claw","type":"爪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_claw_claw_93.png","atk":"907~774","matk":"907~774","ind":555,"pdef":"","mdef":"","str":62,"intel":31,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +3%","skills":["[爪精通] +5级","[狂 · 霸王拳] 无色小晶块消耗量 +1","[爪精通] +5级","[狂 · 霸王拳] 无色小晶块消耗量 +1"],"explain":["施放[狂 · 霸王拳]时， 附加25%的伤害， 效果持续7秒。","[狂 · 霸王拳]无色小晶块消耗量 +1","攻击不死族敌人时， 附加15%的伤害。","攻击类人型敌人时， 附加15%的伤害。"],"set":""},{"id":102030034,"name":"异魔封神棍","level":80,"slot":"weapon","armor":"","wg":"tonfa","type":"东方棍","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_tonfa_tonfa_87.png","atk":"862~735","matk":"907~774","ind":555,"pdef":"860~860","mdef":"","str":62,"intel":92,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +5%　硬直 +2%　stuck resistance +3%　MP regen speed +78%","skills":[],"explain":["MP高于75%时， 攻击时可对敌人附加30%的伤害。","MP在50%~75%之间时， 攻击时可对敌人附加15%的伤害。","MP在25%~50%之间时， 攻击时可对敌人附加5%的伤害。"],"set":""},{"id":102040036,"name":"异魔之源","level":80,"slot":"weapon","armor":"","wg":"bglove","type":"手套","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_bglove_bglove_78.png","atk":"953~813","matk":"862~735","ind":555,"pdef":"","mdef":"","str":62,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　最大MP +1000%","skills":[],"explain":["每500点MP最大值， 可增加4点物理攻击力和力量。 (最多增加500点)","MP高于50%时， 可增加20%的物理暴击率。","攻击时， 有2%的几率使敌人进入眩晕状态。"],"set":""},{"id":104000036,"name":"寐语者 - 残云","level":80,"slot":"weapon","armor":"","wg":"revolver","type":"左轮枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_revolver_revolver_84.png","atk":"901~705","matk":"758~593","ind":555,"pdef":"","mdef":"","str":62,"intel":0,"vit":0,"spr":0,"elem":"火属性","addDmg":0,"incDmg":0,"affix":"物理暴击 +2%","skills":["[枪舞] 攻击力-25%，发射数上限 +80%","[死亡左轮] +2级","[多重爆头] 攻击力-25%","[乱射] 攻击力-25%，发射数上限 +80%","[死亡左轮] +2级","[多重爆头] 攻击力-25%"],"explain":["[乱射]发射数上限 +80%","[乱射]攻击力 -25%","[乱射]发射速度 +30%","[枪舞]发射数上限 +80%","[枪舞]攻击力 -25%","[枪舞]发射速度 +30%","[多重射击]发射数上限 + 80%","[多重射击]攻击力 -25%","施放[乱射]、 [枪舞]、 [多重射击]时， 可对武器进行加热， 并使被击的敌人附加10%的火属性伤害， 效果持续20秒。","穿刺力 +15%"],"set":""},{"id":104010031,"name":"赤练蛇 - 火影","level":80,"slot":"weapon","armor":"","wg":"automatic","type":"自动手枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_automatic_automatic_90.png","atk":"631~494","matk":"926~725","ind":555,"pdef":"","mdef":"","str":0,"intel":62,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 -1%","skills":["[RX-78追击者] +3级","[Ez-8自爆者] +3级","[G系扩张] +3级","[改装 : G-0战争领主] +2级","[RX-78追击者] +3级","[Ez-8自爆者] +3级","[盖波加之拳] +2级","[斗志之歌] +3级"],"explain":["施放[RX-78追击者]时， 多召唤1个追击者。","施放[RX-78追击者]和[Ez-8自爆者]时， 可以使自身进入霸体状态。"],"set":""},{"id":104020032,"name":"七煞星 - 狂袭","level":80,"slot":"weapon","armor":"","wg":"bowgun","type":"手弩","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_bowgun_bowgun_83.png","atk":"758~593","matk":"842~659","ind":555,"pdef":"","mdef":"","str":62,"intel":31,"vit":0,"spr":0,"elem":"光属性","addDmg":0,"incDmg":0,"affix":"攻击速度 +2%　硬直 +1%　物理暴击 +3%　光属性攻击 +20%","skills":["[银弹] +3级","[G-35L感电手雷] +3级","[银弹] +3级","[G-35L感电手雷] +3级"],"explain":["攻击时， 可以使敌人减少15点光属性抗性， 效果持续10秒。","攻击时， 有5%的几率对敌人召唤天谴闪电。","被攻击时， 在自身周围召唤8个天谴闪电。"],"set":""},{"id":104030037,"name":"炎龙之天罚","level":80,"slot":"weapon","armor":"","wg":"musket","type":"步枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_musket_musket_88.png","atk":"968~758","matk":"842~659","ind":555,"pdef":"","mdef":"","str":62,"intel":92,"vit":0,"spr":0,"elem":"火属性","addDmg":0,"incDmg":0,"affix":"火属性攻击 +20%","skills":["[尼尔狙击] +2级","[尼尔狙击] +2级"],"explain":["[尼尔狙击]攻击时， 可附加30%火属性伤害， 并有50%的几率使被击敌人进入灼伤状态"],"set":""},{"id":104040035,"name":"惊雷之吼","level":80,"slot":"weapon","armor":"","wg":"hcannon","type":"手炮","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_hcannon_hcannon_87.png","atk":"1052~824","matk":"631~494","ind":555,"pdef":"","mdef":"","str":92,"intel":0,"vit":0,"spr":0,"elem":"火属性","addDmg":0,"incDmg":0,"affix":"火属性攻击 +18%","skills":["[反坦克炮] 攻击力+350%，冷却-1.5秒，范围+100%，爆炸次数 -2次","[反坦克炮] 攻击力-50%，冷却-1.5秒，爆炸次数 +2次"],"explain":["神枪手(男)","[反坦克炮]爆炸次数 +2次","[反坦克炮]爆炸时间 -50%","[反坦克炮]爆炸物理攻击力 -50%","[反坦克炮]冷却时间 -1.5秒","神枪手(女)","[反坦克炮]爆炸次数 -2次","[反坦克炮]爆炸时间 +0.5秒","[反坦克炮]爆炸大小比率 +50%","[反坦克炮]爆炸物理攻击力 +350%","[反坦克炮]冷却时间 -1.5秒","施放[反坦克炮]时， 附加35%的伤害。"],"set":""},{"id":106000033,"name":"天命之矛","level":80,"slot":"weapon","armor":"","wg":"spear","type":"矛","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_spear_spear_104.png","atk":"1089~929","matk":"771~658","ind":555,"pdef":"","mdef":"","str":92,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -5%　硬直 +1%　物理暴击 +10%","skills":["[碎霸] +3级，范围+35%","[煌龙偃月刀] +4级","[炫纹碎霸] +2级"],"explain":["暴击伤害 +25%","[碎霸]攻击范围 +35%","[闪击碎霸]攻击范围 +35%"],"set":""},{"id":106010034,"name":"空之无境","level":80,"slot":"weapon","armor":"","wg":"rod","type":"魔杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_rod_rod_95.png","atk":"816~697","matk":"998~851","ind":555,"pdef":"","mdef":"","str":0,"intel":92,"vit":0,"spr":0,"elem":"","addDmg":15,"incDmg":0,"affix":"攻击速度 +10%　施放速度 +5%　硬直 -1%　光属性攻击 +18%　水属性攻击 +18%","skills":["[破冰飞刃] +3级，冰碎片数量 +2","[召唤兽强化] +2级","[精灵召唤 : 极光格雷林] 攻击力+40%","[精灵召唤 : 冰影阿奎利斯] 攻击力+40%"],"explain":["攻击时， 附加15%的伤害。","[破冰飞刃]冰碎片数量 +2","[破冰飞刃]施放前僵直 -50%","施放[破冰飞刃]时， 增加25%的攻击速度， 效果持续2秒。","[精灵召唤 : 极光格雷林]攻击力 +40%","[精灵召唤 : 冰影阿奎利斯]攻击力 +40%"],"set":""},{"id":106020031,"name":"西洋棋之迷踪骑士","level":80,"slot":"weapon","armor":"","wg":"pole","type":"棍","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_pole_pole_92.png","atk":"980~836","matk":"816~697","ind":555,"pdef":"","mdef":"","str":62,"intel":62,"vit":0,"spr":0,"elem":"暗属性","addDmg":0,"incDmg":0,"affix":"攻击速度 +5%　移动速度 +3%　硬直 +1%　暗属性攻击 +18%","skills":["[元素禁域] +3级","[棍棒精通] +3级","[强袭流星打] 攻击力+50%"],"explain":["[强袭流星打]攻击力 +50%","施放[强袭流星打]时， 附加20%的伤害， 效果持续120秒。 (最多重叠1次； 解除装备后效果消失)"],"set":""},{"id":106030036,"name":"童话之森","level":80,"slot":"weapon","armor":"","wg":"staff","type":"法杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_staff_staff_102.png","atk":"862~735","matk":"1184~1024","ind":603,"pdef":"","mdef":"","str":0,"intel":162,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -10%　施放速度 +5%","skills":[],"explain":["装备时， 每30秒会召唤出3只牙签鸟， 自身和队友可以获得以下效果， 效果持续30秒。","- 所有属性强化 +25","- 物理、 魔法暴击率 +12%","↑↓+[宠物技能键]输入时， 可以召唤出愤怒的牙签鸟攻击敌人， 但需要消耗2个无色小晶块。"],"set":""},{"id":106040032,"name":"惊月流云扫把","level":80,"slot":"weapon","armor":"","wg":"broom","type":"扫帚","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_broom_broom_78.png","atk":"907~774","matk":"998~851","ind":555,"pdef":"","mdef":"","str":0,"intel":62,"vit":0,"spr":0,"elem":"","addDmg":20,"incDmg":0,"affix":"攻击速度 +6%　移动速度 +3%　所有属性强化 +30%","skills":["[变异苍蝇拍] +3级","[超级苍蝇拍] +2级"],"explain":["[变异苍蝇拍]、 [超级苍蝇拍]、 [暴炎加热炉]、 [冰霜钻孔车]、 [电鳗碰撞机]、 [反重力装置]失败率 -10%","[变异苍蝇拍]、 [超级苍蝇拍]、 [暴炎加热炉]、 [冰霜钻孔车]、 [电鳗碰撞机]、 [反重力装置]大成功率 +10%","攻击时， 附加20%的伤害。"],"set":""},{"id":108000033,"name":"苍木之冥","level":80,"slot":"weapon","armor":"","wg":"cross","type":"十字架","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_cross_cross_84.png","atk":"907~774","matk":"862~735","ind":555,"pdef":"860~860","mdef":"860~860","str":0,"intel":62,"vit":73,"spr":73,"elem":"","addDmg":0,"incDmg":0,"affix":"施放速度 +2%","skills":["[守护徽章] +3级","[生命泉源] +4级","[圣光守护] +3级","[圣愈之风] +4级","[荣誉祝福] +4级"],"explain":[],"set":""},{"id":108010032,"name":"云梦沉香珠","level":80,"slot":"weapon","armor":"","wg":"rosary","type":"念珠","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_rosary_rosary_81.png","atk":"816~697","matk":"1043~890","ind":555,"pdef":"","mdef":"","str":0,"intel":92,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -5%　施放速度 +5%　魔法暴击 +2%　光属性攻击 +5%","skills":["[落雷符] 攻击力+25%"],"explain":["[落雷符]闪电攻击力 +25%","施放[落雷符]时， 可以使队员增加12点光属性强化值， 效果持续20秒。"],"set":""},{"id":108010034,"name":"云梦浮生珠","level":80,"slot":"weapon","armor":"","wg":"rosary","type":"念珠","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_rosary_rosary_81.png","atk":"816~697","matk":"1043~890","ind":555,"pdef":"","mdef":"","str":0,"intel":92,"vit":0,"spr":0,"elem":"光属性","addDmg":0,"incDmg":0,"affix":"攻击速度 -5%　施放速度 +5%　魔法暴击 +2%　光属性攻击 +25%","skills":["[落雷符] +3级，攻击力+30%，持续+30%，同时落下的闪电数量上限 +2"],"explain":["[落雷符]闪电攻击力 +30%","[落雷符]持续时间 +30%","[落雷符]闪电间隔减少30%","[落雷符]每次闪电数增加2","施放[落雷符]时， 可以对自身和队友赋予光属性并增加30点光属性强化， 效果持续40秒。 (最多叠加1次； 解除装备后效果消失)"],"set":""},{"id":108020031,"name":"九龙阙","level":80,"slot":"weapon","armor":"","wg":"totem","type":"图腾","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_totem_totem_87.png","atk":"953~813","matk":"816~697","ind":555,"pdef":"","mdef":"","str":92,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 +1%　光属性攻击 +25%","skills":["[极速飓风拳] +3级","[意念驱动] +2级"],"explain":["施放[意念驱动]时， 可以使队员的武器属性变成光属性， 且增加20点光属性强化值， 效果持续60秒。 (最多重叠1次)","[极速飓风拳]攻击时， 会附加20%的光属性伤害。"],"set":""},{"id":108030032,"name":"断残蚀骨","level":80,"slot":"weapon","armor":"","wg":"axe","type":"斧","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_axe_axe_88.png","atk":"1272~1112","matk":"930~817","ind":596,"pdef":"","mdef":"","str":80,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -8%　硬直 +2%　物理暴击 +15%","skills":["[狂乱锤击] 攻击力+40%，冷却-20%，范围+40%，攻击次数 +2","[狂暴锤击] 攻击力+40%，冷却-20%，攻击次数 +2"],"explain":["[狂乱锤击]攻击力 +40%","[狂乱锤击]攻击次数 +2","[狂乱锤击]冷却时间 -20%","[狂暴锤击]攻击次数 +2","[狂暴锤击]攻击力 +40%","[狂暴锤击]冷却时间 -20%"],"set":""},{"id":108040032,"name":"傲龙凌雪","level":80,"slot":"weapon","armor":"","wg":"scythe","type":"镰刀","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_scythe_scythe_85.png","atk":"862~735","matk":"907~774","ind":555,"pdef":"","mdef":"","str":62,"intel":62,"vit":0,"spr":0,"elem":"水属性","addDmg":12,"incDmg":0,"affix":"攻击速度 +8%　硬直 -1%　物理暴击 +2%　魔法暴击 +2%　暗属性攻击 +14%　水属性攻击 +14%","skills":["[恶魔诅咒] +3级","[黑暗权能] +3级"],"explain":["[半魔化]Z、 X、 C残影攻击力比率 +15%","攻击时， 附加12%的伤害。","[恶魔之刺]、]技能攻击时， 可以使敌人进入冰冻状态3秒。"],"set":""},{"id":109000033,"name":"潜龙渊","level":80,"slot":"weapon","armor":"","wg":"dagger","type":"匕首","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_dagger_dagger_108.png","atk":"851~678","matk":"816~697","ind":555,"pdef":"","mdef":"","str":62,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　硬直 -1%　物理暴击 +10%","skills":["[死亡风暴] +3级","[剑刃风暴] +3级，冷却-30%","[螺旋穿刺] +3级，冷却-20%","[陨落螺旋刺] +2级，冷却-30%"],"explain":["[剑刃风暴]冷却时间 -30%","[螺旋穿刺]冷却时间 -20%","[陨落螺旋刺]冷却时间 -30%","施放特定技能时， 攻击时附加25%的伤害， 效果持续60秒。"],"set":""},{"id":109010031,"name":"千月之魅","level":80,"slot":"weapon","armor":"","wg":"twinswd","type":"双剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_twinswd_twinswd_105.png","atk":"984~788","matk":"726~619","ind":555,"pdef":"","mdef":"","str":62,"intel":0,"vit":0,"spr":0,"elem":"暗属性","addDmg":25,"incDmg":0,"affix":"攻击速度 -8%　物理暴击 +5%　暗属性攻击 +18%","skills":["[双剑精通] +2级","[陨落螺旋刺] +2级"],"explain":["攻击时， 有5%的几率使500px范围内的所有敌人进入失明状态5秒。","攻击时， 附加25%的伤害。"],"set":""},{"id":109020031,"name":"魂天宿 - 绝殇","level":80,"slot":"weapon","armor":"","wg":"wand","type":"权杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_wand_wand_106.png","atk":"788~625","matk":"1043~890","ind":555,"pdef":"","mdef":"","str":0,"intel":62,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -10%　魔法暴击 +5%","skills":["[降临 : 暴君巴拉克] 攻击力+35%","[巴拉克的野心] +2级，攻击力+35%","[巴拉克的愤怒] +2级，攻击力+35%","[千魂祭] 攻击力+45%","[释魂暗劲波] 攻击力+55%"],"explain":["[降临 : 暴君巴拉克]攻击力 +35%","[巴拉克的野心]第2击魔法攻击力 +35%","[巴拉克的愤怒]第2击冲击波魔法攻击力 +35%","[千魂祭]最后爆炸魔法攻击力 +45%","[释魂暗劲波]爆炸魔法攻击力 +55%"],"set":""},{"id":2024100201,"name":"极皇拳套","level":80,"slot":"weapon","armor":"","wg":"bglove","type":"手套","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_bglove_bglove_135.png","atk":"953~813","matk":"862~735","ind":555,"pdef":"","mdef":"","str":68,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%","skills":[],"explain":["装备时， 发动金色光谱。"],"set":""},{"id":2024100202,"name":"魔女残影爪","level":80,"slot":"weapon","armor":"","wg":"claw","type":"爪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_claw_claw_153.png","atk":"907~774","matk":"907~774","ind":555,"pdef":"","mdef":"","str":68,"intel":34,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":30,"affix":"物理暴击 +3%　所有属性强化 +30%　暗属性抗性 +20%","skills":[],"explain":["[↑↓+宠物技能]输入时， 使所有队员进入伪装状态， 效果持续4秒。","装备时， 发动悲伤残影光谱。"],"set":""},{"id":2024100203,"name":"青龙腾海臂铠","level":80,"slot":"weapon","armor":"","wg":"gauntlet","type":"臂铠","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_gauntlet_gauntlet_149.png","atk":"1089~929","matk":"816~697","ind":555,"pdef":"","mdef":"","str":102,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":30,"incDmg":0,"affix":"攻击速度 -8%　硬直 +1%","skills":[],"explain":["装备时， 发动大地女神光谱。"],"set":""},{"id":2024100204,"name":"千莲护元","level":80,"slot":"weapon","armor":"","wg":"knuckle","type":"拳套","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_knuckle_knuckle_164.png","atk":"862~735","matk":"1128~975","ind":640,"pdef":"","mdef":"","str":0,"intel":68,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　施放速度 +2%","skills":[],"explain":["暴击时， 增加30%的伤害增加量","进入地下城时， 落下念气花瓣。"],"set":""},{"id":2024100205,"name":"飞龙幻影棍","level":80,"slot":"weapon","armor":"","wg":"tonfa","type":"东方棍","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_tonfa_tonfa_148.png","atk":"862~735","matk":"907~774","ind":555,"pdef":"860~860","mdef":"","str":68,"intel":102,"vit":0,"spr":0,"elem":"","addDmg":30,"incDmg":0,"affix":"攻击速度 +20%　施放速度 +15%　移动速度 +10%　硬直 +2%　stuck resistance +3%","skills":[],"explain":["附加伤害 +30%","[↑↓+宠物技能]输入时， 生成吸附前方敌人的旋风。","施放技能时， 有25%的几率使自身增加速度。"],"set":""},{"id":2024100206,"name":"枪械之神 - 闪","level":80,"slot":"weapon","armor":"","wg":"automatic","type":"自动手枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_automatic_automatic_152.png","atk":"631~494","matk":"926~725","ind":555,"pdef":"","mdef":"","str":0,"intel":68,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"施放速度 +10%　硬直 -1%","skills":["[空投支援] 范围-50%，爆炸数量 +30%","[空投支援] 范围-50%，爆炸数量 +30%"],"explain":["[空投支援]爆炸范围 -50%","[空投支援]爆炸数量 +30%","力量、 智力 +30%"],"set":""},{"id":2024100207,"name":"旋风斗星弩","level":80,"slot":"weapon","armor":"","wg":"bowgun","type":"手弩","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_bowgun_bowgun_144.png","atk":"758~593","matk":"842~659","ind":555,"pdef":"","mdef":"","str":68,"intel":34,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":30,"affix":"攻击速度 +2%　硬直 +1%　物理暴击 +3%","skills":["[上旋踢] +8级，攻击次数 +2","[G-14手雷] [G-18C冰冻手雷]填充数上限 +2","[回旋踢] +8级，攻击力-50%，攻击次数 +2","[G-14手雷] [G-18C冰冻手雷]填充数上限 +2"],"explain":["[回旋踢]攻击次数 +2","[回旋踢]攻击力 -50%","[上旋踢]攻击次数 +2","[上旋踢]攻击力 -50%","[G-14手雷]、 [G-35L感电手雷]、 [G-18C冰冻手雷]填充数上限 +2","攻击时， 增加30%的伤害增加量 (伤害加成效果取最高值， 且无法叠加)","攻击时， 有5%的几率引导飓风。"],"set":""},{"id":2024100208,"name":"吞日者","level":80,"slot":"weapon","armor":"","wg":"hcannon","type":"手炮","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_hcannon_hcannon_148.png","atk":"1052~824","matk":"631~494","ind":555,"pdef":"","mdef":"","str":102,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":30,"affix":"","skills":["[量子爆弹] 范围+30%","[量子爆弹] 范围+30%"],"explain":["[量子爆弹]大小 +30%","[X-1 压缩量子炮]爆炸范围 +30%","攻击时， 增加30%的伤害增加量 (伤害加成效果取最高值， 且无法叠加)","击杀敌人时， 生成小太阳。","吃掉太阳后， 部分攻击可产生更多小太阳。"],"set":""},{"id":2024100209,"name":"死亡步枪","level":80,"slot":"weapon","armor":"","wg":"musket","type":"步枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_musket_musket_148.png","atk":"968~758","matk":"842~659","ind":555,"pdef":"","mdef":"","str":68,"intel":102,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["装备时， 发动[死亡步枪]"],"set":""},{"id":2024100210,"name":"夕阳骑士","level":80,"slot":"weapon","armor":"","wg":"revolver","type":"左轮枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_revolver_revolver_143.png","atk":"901~705","matk":"758~593","ind":555,"pdef":"","mdef":"","str":68,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +12%　物理暴击 +2%","skills":[],"explain":["装备时， 发动夕阳光谱。"],"set":""},{"id":2024100211,"name":"领悟者的涂鸦笔 ","level":80,"slot":"weapon","armor":"","wg":"broom","type":"扫帚","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_broom_broom_139.png","atk":"907~774","matk":"998~851","ind":555,"pdef":"","mdef":"","str":0,"intel":68,"vit":0,"spr":0,"elem":"","addDmg":30,"incDmg":0,"affix":"攻击速度 +6%　移动速度 +3%","skills":[],"explain":["攻击时， 附加30%的伤害。","[↑↓+宠物技能]输入时， 在地面随机生成涂鸦。"],"set":""},{"id":2024100212,"name":"贤者屠魔棍","level":80,"slot":"weapon","armor":"","wg":"pole","type":"棍","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_pole_pole_154.png","atk":"980~836","matk":"816~697","ind":555,"pdef":"","mdef":"","str":68,"intel":68,"vit":0,"spr":0,"elem":"","addDmg":28,"incDmg":0,"affix":"攻击速度 +5%　硬直 +1%","skills":["[棍棒精通] +2级"],"explain":["借助贤者达克夏的力量生成元素。"],"set":""},{"id":2024100213,"name":"安格雷赫的召鼠笛","level":80,"slot":"weapon","armor":"","wg":"rod","type":"魔杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_rod_rod_161.png","atk":"816~697","matk":"998~851","ind":555,"pdef":"","mdef":"","str":0,"intel":102,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　施放速度 +5%　硬直 -1%","skills":[],"explain":["[↑↓+宠物技能]输入时， 从天上掉下仓鼠。","攻击时， 从某处冒出被笛声吸引而来的仓鼠。"],"set":""},{"id":2024100214,"name":"赤龙守护矛","level":80,"slot":"weapon","armor":"","wg":"spear","type":"矛","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_spear_spear_164.png","atk":"1089~929","matk":"771~658","ind":555,"pdef":"","mdef":"","str":102,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -5%　硬直 +1%　物理暴击 +2%","skills":["[矛精通] +2级"],"explain":["装备时， 发动赤龙守护。"],"set":""},{"id":2024100215,"name":"威利的戒言法杖","level":80,"slot":"weapon","armor":"","wg":"staff","type":"法杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_staff_staff_165.png","atk":"862~735","matk":"1184~1024","ind":603,"pdef":"","mdef":"","str":0,"intel":68,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -10%","skills":[],"explain":["威利施加魔力激活咒语。","威利偶尔会絮叨。"],"set":""},{"id":2024100216,"name":"泰坦的疾风战斧","level":80,"slot":"weapon","armor":"","wg":"axe","type":"斧","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_axe_axe_148.png","atk":"1089~929","matk":"816~697","ind":555,"pdef":"","mdef":"","str":68,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":30,"affix":"攻击速度 -8%　硬直 +2%","skills":["[巨兵精通] +2级"],"explain":["装备时， 发动粉色光谱。"],"set":""},{"id":2024100217,"name":"席蒿待罪","level":80,"slot":"weapon","armor":"","wg":"cross","type":"十字架","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_cross_cross_142.png","atk":"1012~874","matk":"962~830","ind":624,"pdef":"960~960","mdef":"960~960","str":0,"intel":168,"vit":181,"spr":181,"elem":"","addDmg":0,"incDmg":20,"affix":"施放速度 +2%　所有属性强化 +30%","skills":[],"explain":["[灵魂牺牲]力量、 智力增加量 +100%","[灵魂牺牲]体力、 精神减少量 +100%","对敌人的伤害 +20%(伤害加成效果取最高值， 且无法叠加)","攻击时， 有5%几率发出古怪的声音。"],"set":""},{"id":2024100218,"name":"卡拉斯 - 逐龙","level":80,"slot":"weapon","armor":"","wg":"rosary","type":"念珠","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_rosary_rosary_136.png","atk":"816~697","matk":"1043~890","ind":555,"pdef":"","mdef":"","str":0,"intel":102,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　施放速度 +20%　魔法暴击 +2%　所有属性强化 +22%","skills":[],"explain":["打破禁忌的念珠封印， 解放蕴含的领主之力， 增幅自身， 同时攻击额外附加领主的闪电。"],"set":""},{"id":2024100219,"name":"即死领悟 - 死神之镰","level":80,"slot":"weapon","armor":"","wg":"scythe","type":"镰刀","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_scythe_scythe_147.png","atk":"862~735","matk":"907~774","ind":555,"pdef":"","mdef":"","str":68,"intel":68,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +8%　硬直 -1%　物理暴击 +2%　魔法暴击 +2%","skills":[],"explain":["HP高于80%时， 会迅速降低。","HP低于80%时， 攻击会闪现死神。","角色死亡时出现死神。"],"set":""},{"id":2024100220,"name":"班图族的五行图腾","level":80,"slot":"weapon","armor":"","wg":"totem","type":"图腾","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_totem_totem_155.png","atk":"953~813","matk":"816~697","ind":555,"pdef":"","mdef":"","str":102,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":30,"affix":"硬直 +1%　所有属性强化 +25%　all elemental resistance +15%","skills":["[幻影化身] +3级"],"explain":["攻击时， 增加30%的伤害(无法叠加)","角色会发冷。"],"set":""},{"id":2024100221,"name":"天脊乾坤剑","level":80,"slot":"weapon","armor":"","wg":"beamswd","type":"巨剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_beamswd_beamswd_139.png","atk":"844~720","matk":"816~697","ind":555,"pdef":"","mdef":"","str":68,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　硬直 -1%","skills":[],"explain":["装备时， 发动灼热光谱。"],"set":""},{"id":2024100222,"name":"地狱邪目","level":80,"slot":"weapon","armor":"","wg":"club","type":"钝器","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_club_club_148.png","atk":"998~851","matk":"862~735","ind":555,"pdef":"","mdef":"","str":127,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":30,"incDmg":0,"affix":"攻击速度 -3%　硬直 +1%","skills":[],"explain":["[↑↓+宠物技能]输入时， 生成地狱之眼搜寻敌人并赋予自身特殊效果。"],"set":""},{"id":2024100223,"name":"逸龙剑 - 抉择","level":80,"slot":"weapon","armor":"","wg":"lswd","type":"光剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_lswd_lswd_170.png","atk":"1089~929","matk":"816~697","ind":555,"pdef":"","mdef":"","str":68,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -9%　施放速度 -2%","skills":[],"explain":["暴击伤害增加 +30%(不可叠加)","被攻击时， 爆发战意将大范围内的所有敌人击晕。"],"set":""},{"id":2024100224,"name":"血舞旋月刀","level":80,"slot":"weapon","armor":"","wg":"katana","type":"太刀","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_katana_katana_166.png","atk":"862~735","matk":"953~813","ind":555,"pdef":"","mdef":"","str":68,"intel":102,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":30,"affix":"攻击速度 +8%　施放速度 +4%　硬直 -1%　物理暴击 +2%","skills":[],"explain":["[↑↓+宠物技能]输入时， 20秒内召唤血光月。","装备时， 每5秒使400px范围内的所有敌人进入出血状态10秒。"],"set":""},{"id":2024100225,"name":"双剑 - 百鬼乱舞","level":80,"slot":"weapon","armor":"","wg":"ssword","type":"短剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_sswd_sswd_157.png","atk":"862~735","matk":"1043~890","ind":555,"pdef":"","mdef":"","str":0,"intel":68,"vit":0,"spr":0,"elem":"","addDmg":30,"incDmg":0,"affix":"施放速度 +2%　魔法暴击 +2%","skills":[],"explain":["攻击时， 有33%的几率收割灵魂。"],"set":""},{"id":2024100227,"name":"哈雷斯的疾光刃","level":80,"slot":"weapon","armor":"","wg":"dagger","type":"匕首","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_dagger_dagger_170.png","atk":"851~678","matk":"816~697","ind":555,"pdef":"","mdef":"","str":68,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　硬直 -1%　物理暴击 +10%","skills":["[匕首精通] +3级"],"explain":["装备时， 发动白银光谱。"],"set":""},{"id":2024100228,"name":"音速疾风刃","level":80,"slot":"weapon","armor":"","wg":"twinswd","type":"双剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_twinswd_twinswd_165.png","atk":"984~788","matk":"726~619","ind":555,"pdef":"","mdef":"","str":104,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":30,"affix":"攻击速度 -8%　物理暴击 +5%","skills":[],"explain":["攻击时， 对面前的敌人生成刀刃风暴， 并发动音速爆炸增益。"],"set":""},{"id":2024100229,"name":"千年蟾蜍","level":80,"slot":"weapon","armor":"","wg":"wand","type":"权杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_wand_wand_174.png","atk":"788~625","matk":"1043~890","ind":555,"pdef":"","mdef":"","str":0,"intel":104,"vit":0,"spr":0,"elem":"","addDmg":30,"incDmg":0,"affix":"攻击速度 -10%　魔法暴击 +5%　所有属性强化 +20%","skills":[],"explain":["攻击时， 借助灵物的力量生成增幅诅咒阵并强化能力值。"],"set":""},{"id":100050202,"name":"锦绣丹华长袍","level":75,"slot":"coat","armor":"cloth","wg":"","type":"布甲上衣","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_coat_cloth_coat_20.png","atk":"","matk":"","ind":0,"pdef":"4104~3996","mdef":"","str":0,"intel":42,"vit":0,"spr":42,"elem":"","addDmg":0,"incDmg":0,"affix":"最大HP +450%","skills":[],"explain":["每3000点物理防御力增加12点魔法攻击力。 (最多增加120点)"],"set":""},{"id":100060130,"name":"怒海狂鲨胸甲","level":75,"slot":"coat","armor":"leather","wg":"","type":"皮甲上衣","icon":"/assets/icons/sprite_item_new_equipment_03_leather_coat_leather_coat_21.png","atk":"","matk":"","ind":0,"pdef":"2208~1992","mdef":"","str":35,"intel":35,"vit":0,"spr":38,"elem":"","addDmg":0,"incDmg":10,"affix":"水属性攻击 +24%","skills":[],"explain":["冰属性攻击时， 有3%的几率使敌人进入出血状态。","冰属性暴击攻击时， 增加10%的伤害。"],"set":""},{"id":100070157,"name":"混元武士的厄运胸甲","level":75,"slot":"coat","armor":"light","wg":"","type":"轻甲上衣","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_coat_larmor_coat_20.png","atk":"","matk":"","ind":0,"pdef":"3312~2988","mdef":"","str":92,"intel":78,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"最大HP +500%","skills":[],"explain":["装备后， 会增加自身300点的力量和智力。","装备后， 每30秒会使自身进入中毒状态。"],"set":""},{"id":100080137,"name":"逆龙之战破敌铠甲","level":75,"slot":"coat","armor":"heavy","wg":"","type":"重甲上衣","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_coat_harmor_coat_19.png","atk":"","matk":"","ind":0,"pdef":"4416~3984","mdef":"","str":88,"intel":78,"vit":85,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["力量、智力 +3%","攻击时， 有20%的几率使自身进入霸体状态10秒。"],"set":""},{"id":100090073,"name":"圣堂骑士的赦令胸甲","level":75,"slot":"coat","armor":"plate","wg":"","type":"板甲上衣","icon":"/assets/icons/sprite_item_new_equipment_06_plate_coat_plate_coat_20.png","atk":"","matk":"","ind":0,"pdef":"5520~4980","mdef":"","str":35,"intel":35,"vit":38,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["攻击时， 有1%的几率使自身进入霸体状态7秒。 (冷却时间20秒)","被攻击时， 有20%的几率使自身进入霸体状态3秒。 (冷却时间20秒)","该装备的霸体效果发动后， 被攻击时有50%的几率免疫所受伤害。","(解除装备后效果消失)"],"set":""},{"id":100100132,"name":"锦绣丹华长裤","level":75,"slot":"pants","armor":"cloth","wg":"","type":"布甲下装","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_pants_cloth_pants_18.png","atk":"","matk":"","ind":0,"pdef":"3420~3330","mdef":"","str":0,"intel":42,"vit":0,"spr":42,"elem":"","addDmg":0,"incDmg":0,"affix":"最大HP +375%","skills":[],"explain":["每2000点物理防御力增加15点智力。 (最多增加225点)"],"set":""},{"id":100110118,"name":"怒海狂鲨腿甲","level":75,"slot":"pants","armor":"leather","wg":"","type":"皮甲下装","icon":"/assets/icons/sprite_item_new_equipment_03_leather_pants_leather_pants_17.png","atk":"","matk":"","ind":0,"pdef":"1840~1660","mdef":"","str":35,"intel":35,"vit":0,"spr":38,"elem":"","addDmg":0,"incDmg":0,"affix":"水属性攻击 +20%","skills":[],"explain":["冰属性攻击时， 有2%的几率使敌人进入中毒状态。","冰属性攻击时， 有3%的几率使画面内的所有敌人减少30点冰属性抗性， 效果持续7秒。 (冷却时间7秒)"],"set":""},{"id":100120150,"name":"混元武士的邪魔护腿","level":75,"slot":"pants","armor":"light","wg":"","type":"轻甲下装","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_pants_larmor_pants_18.png","atk":"","matk":"","ind":0,"pdef":"2760~2490","mdef":"","str":92,"intel":78,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"最大MP +500%","skills":[],"explain":["体力 +150","精神 +150","攻击速度 +20%","施放速度 +25%","移动速度 +10%","装备后， 每30秒会使自身进入感电状态。"],"set":""},{"id":100130131,"name":"逆龙之战影袭护腿","level":75,"slot":"pants","armor":"heavy","wg":"","type":"重甲下装","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_pants_harmor_pants_17.png","atk":"","matk":"","ind":0,"pdef":"3680~3320","mdef":"","str":158,"intel":148,"vit":35,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[物理背击] +5级","[魔法背击] +5级","[物理背击] +5级","[魔法背击] +5级","[物理背击] +5级","[魔法背击] +5级","[物理背击] +5级","[魔法背击] +5级","[物理背击] +5级","[魔法背击] +5级","[物理背击] +5级","[魔法背击] +5级","[物理背击] +5级","[魔法背击] +5级","[物理背击] +5级","[魔法背击] +5级","[物理背击] +5级","[魔法背击] +5级","[物理背击] +5级","[魔法背击] +5级","[物理背击] +5级","[魔法背击] +5级"],"explain":["力量、智力 +3%。"],"set":""},{"id":100140068,"name":"圣堂骑士的神罚胫甲","level":75,"slot":"pants","armor":"plate","wg":"","type":"板甲下装","icon":"/assets/icons/sprite_item_new_equipment_06_plate_pants_plate_pants_17.png","atk":"","matk":"","ind":0,"pdef":"4600~4150","mdef":"","str":35,"intel":35,"vit":38,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +15%　魔法暴击 +15%","skills":[],"explain":[],"set":""},{"id":100150123,"name":"锦绣丹华护肩","level":75,"slot":"shoulder","armor":"cloth","wg":"","type":"布甲头肩","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_neck_cloth_neck_16.png","atk":"","matk":"","ind":0,"pdef":"2736~2664","mdef":"","str":0,"intel":33,"vit":0,"spr":33,"elem":"","addDmg":0,"incDmg":0,"affix":"施放速度 +20%　最大HP +300%","skills":[],"explain":["施放技能时， 使自身进入霸体状态1秒。 (冷却时间3秒)"],"set":""},{"id":100160085,"name":"怒海狂鲨护肩","level":75,"slot":"shoulder","armor":"leather","wg":"","type":"皮甲头肩","icon":"/assets/icons/sprite_item_new_equipment_03_leather_neck_leather_neck_16.png","atk":"","matk":"","ind":0,"pdef":"1472~1328","mdef":"","str":28,"intel":28,"vit":0,"spr":31,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +5%　施放速度 +5%　水属性攻击 +20%　水属性抗性 +30%","skills":[],"explain":["冰属性攻击时， 使自身增加12%的攻击速度、 15%的施放速度和10%的移动速度， 效果持续10秒。 (冷却时间10秒)"],"set":""},{"id":100170141,"name":"混元武士的煞血护肩","level":75,"slot":"shoulder","armor":"light","wg":"","type":"轻甲头肩","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_neck_larmor_neck_16.png","atk":"","matk":"","ind":0,"pdef":"2208~1992","mdef":"","str":63,"intel":52,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"最大HP +350%","skills":[],"explain":["装备后， 每30秒会使自身进入出血状态。","装备时， 会增加自身25%的物理暴击率和魔法暴击率。"],"set":""},{"id":100180123,"name":"逆龙之战强袭肩甲","level":75,"slot":"shoulder","armor":"heavy","wg":"","type":"重甲头肩","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_neck_harmor_neck_17.png","atk":"","matk":"","ind":0,"pdef":"2944~2656","mdef":"","str":81,"intel":72,"vit":128,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"施放速度 +15%　物理暴击 +10%　魔法暴击 +10%","skills":[],"explain":["力量、智力 +3%。"],"set":""},{"id":100190057,"name":"圣堂骑士的审判肩甲","level":75,"slot":"shoulder","armor":"plate","wg":"","type":"板甲头肩","icon":"/assets/icons/sprite_item_new_equipment_06_plate_neck_plate_neck_16.png","atk":"","matk":"","ind":0,"pdef":"3680~3320","mdef":"","str":28,"intel":28,"vit":31,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["暴击伤害 +18%"],"set":""},{"id":100200103,"name":"锦绣丹华腰带","level":75,"slot":"belt","armor":"cloth","wg":"","type":"布甲腰带","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_belt_cloth_belt_16.png","atk":"","matk":"","ind":0,"pdef":"1368~1332","mdef":"","str":0,"intel":25,"vit":0,"spr":25,"elem":"","addDmg":0,"incDmg":0,"affix":"最大HP +150%　inventory limit +3000%","skills":[],"explain":["施放技能时， 有20%的几率使自身所有属性强化增加30点， 效果持续40秒。 (消耗1个金色小晶块； 冷却时间40秒)"],"set":""},{"id":100210107,"name":"怒海狂鲨腰带","level":75,"slot":"belt","armor":"leather","wg":"","type":"皮甲腰带","icon":"/assets/icons/sprite_item_new_equipment_03_leather_belt_leather_belt_17.png","atk":"","matk":"","ind":0,"pdef":"736~664","mdef":"","str":21,"intel":21,"vit":0,"spr":23,"elem":"","addDmg":0,"incDmg":0,"affix":"inventory limit +3000%　物理暴击 +10%　魔法暴击 +10%　水属性攻击 +20%","skills":[],"explain":["装备时， 可以赋予武器冰属性。"],"set":""},{"id":100220136,"name":"混元武士的暗隐腰带","level":75,"slot":"belt","armor":"light","wg":"","type":"轻甲腰带","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_belt_larmor_belt_16.png","atk":"","matk":"","ind":0,"pdef":"1104~996","mdef":"","str":55,"intel":47,"vit":0,"spr":0,"elem":"","addDmg":10,"incDmg":0,"affix":"最大MP +350%　inventory limit +3000%","skills":[],"explain":["装备后， 每30秒会使自身进入失明状态。","当自身处于失明状态时， 会增加10%的攻击伤害。","装备时， 会增加30%的命中率和15%的回避率。"],"set":""},{"id":100230123,"name":"逆龙之战暗袭腰带","level":75,"slot":"belt","armor":"heavy","wg":"","type":"重甲腰带","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_belt_harmor_belt_17.png","atk":"","matk":"","ind":0,"pdef":"1472~1328","mdef":"","str":73,"intel":67,"vit":71,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　施放速度 +15%　inventory limit +3000%　物理暴击 +10%　魔法暴击 +10%","skills":[],"explain":["力量、智力 +3%。"],"set":""},{"id":100240060,"name":"圣堂骑士的援护腰带","level":75,"slot":"belt","armor":"plate","wg":"","type":"板甲腰带","icon":"/assets/icons/sprite_item_new_equipment_06_plate_belt_plate_belt_16.png","atk":"","matk":"","ind":0,"pdef":"1840~1660","mdef":"","str":21,"intel":21,"vit":53,"spr":30,"elem":"","addDmg":0,"incDmg":0,"affix":"inventory limit +3000%","skills":[],"explain":["当HP低于50%时， 会立即恢复10%的HP， 并增加10%的自身防御力， 效果持续30秒。","(冷却时间30秒； 解除装备后效果消失)","当HP低于25%时， 会对自身施放Lv10的[圣光守护]。 (冷却时间60秒)"],"set":""},{"id":100250108,"name":"锦绣丹华长靴","level":75,"slot":"shoes","armor":"cloth","wg":"","type":"布甲鞋","icon":"/assets/icons/sprite_item_new_equipment_02_cloth_shoes_cloth_shoes_16.png","atk":"","matk":"","ind":0,"pdef":"2052~1998","mdef":"","str":0,"intel":25,"vit":0,"spr":25,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +4%　最大HP +225%","skills":[],"explain":["每1500点HP上限， 使自身增加100点物理防御力。 (最多增加3000点)","每1500点MP最大值， 使自身增加100点魔法防御力。 (最多增加3000点)"],"set":""},{"id":100260109,"name":"怒海狂鲨短靴","level":75,"slot":"shoes","armor":"leather","wg":"","type":"皮甲鞋","icon":"/assets/icons/sprite_item_new_equipment_03_leather_shoes_leather_shoes_16.png","atk":"","matk":"","ind":0,"pdef":"1104~996","mdef":"","str":21,"intel":21,"vit":0,"spr":23,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +6%　水属性攻击 +20%　水属性抗性 +30%","skills":[],"explain":["被攻击时， 有20%的几率对500px内的所有敌人赋予冰属性， 效果持续5秒。"],"set":""},{"id":100270133,"name":"混元武士的咒蕴短靴","level":75,"slot":"shoes","armor":"light","wg":"","type":"轻甲鞋","icon":"/assets/icons/sprite_item_new_equipment_04_larmor_shoes_larmor_shoes_16.png","atk":"","matk":"","ind":0,"pdef":"1656~1494","mdef":"","str":55,"intel":47,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +6%　最大HP +200%　最大MP +200%","skills":[],"explain":["装备后， 每30秒会使自身进入诅咒状态。","装备时， 会增加自身10%的移动速度、 90点物理攻击力和魔法攻击力， 以及90点独立攻击力。"],"set":""},{"id":100280109,"name":"逆龙之战急速短靴","level":75,"slot":"shoes","armor":"heavy","wg":"","type":"重甲鞋","icon":"/assets/icons/sprite_item_new_equipment_05_harmor_shoes_harmor_shoes_16.png","atk":"","matk":"","ind":0,"pdef":"2208~1992","mdef":"","str":73,"intel":67,"vit":71,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +7%","skills":[],"explain":["力量、智力 +3%。","前冲状态下， 使自身进入霸体状态。","前冲时， 增加自身15%的攻击速度和移动速度， 效果持续10秒。 (冷却时间10秒)","(解除装备后效果消失)"],"set":""},{"id":100290063,"name":"圣堂骑士的赐福战靴","level":75,"slot":"shoes","armor":"plate","wg":"","type":"板甲鞋","icon":"/assets/icons/sprite_item_new_equipment_06_plate_shoes_plate_shoes_16.png","atk":"","matk":"","ind":0,"pdef":"2760~2490","mdef":"","str":21,"intel":21,"vit":23,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"移动速度 +6%","skills":[],"explain":["攻击时， 可以使500px范围内的队员恢复2%的HP。 (冷却时间5秒)","攻击时， 使500px范围内包括自己在内的队员进入加速状态10秒； 加速状态下， 增加10%的移动速度和攻击速度。 (冷却时间20秒)","(解除装备后效果消失)"],"set":""},{"id":100310605,"name":"金镶玉翠手镯","level":75,"slot":"wrist","armor":"","wg":"","type":"手镯","icon":"/assets/icons/sprite_item_new_equipment_09_bracelet_bracelet_99.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"4416~3984","str":34,"intel":0,"vit":84,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +10%　魔法暴击 +10%","skills":[],"explain":[],"set":""},{"id":100310869,"name":"金镶玉翠项链","level":75,"slot":"amulet","armor":"","wg":"","type":"项链","icon":"/assets/icons/sprite_item_new_equipment_08_necklace_necklace_107.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"7360~6640","str":0,"intel":34,"vit":0,"spr":84,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":["所有技能冷却时间 -5%。"],"set":""},{"id":100320585,"name":"灼魂之戒","level":75,"slot":"ring","armor":"","wg":"","type":"戒指","icon":"/assets/icons/sprite_item_new_equipment_07_ring_ring_138.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"2944~2656","str":70,"intel":70,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"火属性抗性 +18%　火属性攻击 +31%","skills":[],"explain":["攻击时， 有3%的几率使敌人进入灼伤状态， 效果持续7秒。","被攻击时， 有20%的几率通过消耗一个红色小晶体召唤出1只Lv81的中级精灵瑟利斯特， 效果持续60秒。"],"set":""},{"id":100320586,"name":"冰雪精灵的凝霜指环","level":75,"slot":"ring","armor":"","wg":"","type":"戒指","icon":"/assets/icons/sprite_item_new_equipment_07_ring_ring_139.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"2944~2656","str":70,"intel":70,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"水属性抗性 +18%　水属性攻击 +31%","skills":[],"explain":["攻击时， 有3%的几率使敌人进入冰冻状态， 效果持续3秒。","被攻击时， 有20%的几率通过消耗一个蓝色小晶体召唤出1只Lv81的中级精灵拉特利亚， 效果持续60秒。"],"set":""},{"id":100320587,"name":"暗隐之王指环","level":75,"slot":"ring","armor":"","wg":"","type":"戒指","icon":"/assets/icons/sprite_item_new_equipment_07_ring_ring_140.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"2944~2656","str":70,"intel":70,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"暗属性抗性 +18%　暗属性攻击 +31%","skills":[],"explain":["攻击时， 有3%的几率使敌人进入失明状态， 效果持续3秒。","被攻击时有20%的几率通过消耗一个黑色小晶体召唤出一只Lv81的中级精灵希德， 效果持续60秒。"],"set":""},{"id":100320588,"name":"圣光之灵","level":75,"slot":"ring","armor":"","wg":"","type":"戒指","icon":"/assets/icons/sprite_item_new_equipment_07_ring_ring_141.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"2944~2656","str":70,"intel":70,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"光属性抗性 +18%　光属性攻击 +31%","skills":[],"explain":["攻击时， 有3%的几率使敌人进入感电状态， 效果持续7秒。","被攻击时， 有20%的几率通过消耗一个白色小晶体召唤出1只Lv81的中级精灵艾丽西娅， 效果持续60秒。"],"set":""},{"id":100320696,"name":"金镶玉翠指环","level":75,"slot":"ring","armor":"","wg":"","type":"戒指","icon":"/assets/icons/sprite_item_new_equipment_07_ring_ring_146.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"2944~2656","str":50,"intel":50,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +5%　施放速度 +7%　移动速度 +5%","skills":[],"explain":[],"set":""},{"id":100350007,"name":"泰拉神石","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_54.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":124,"intel":124,"vit":124,"spr":124,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":[],"set":""},{"id":100350013,"name":"杰克超级爆弹","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_60.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":49,"intel":49,"vit":49,"spr":49,"elem":"","addDmg":0,"incDmg":0,"affix":"火属性攻击 +45%　火属性抗性 +18%","skills":[],"explain":[],"set":""},{"id":100350014,"name":"寒霜之雪","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_61.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":49,"intel":49,"vit":49,"spr":49,"elem":"","addDmg":0,"incDmg":0,"affix":"水属性攻击 +45%　水属性抗性 +18%","skills":[],"explain":[],"set":""},{"id":100350015,"name":"光电驱影石","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_62.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":49,"intel":49,"vit":49,"spr":49,"elem":"","addDmg":0,"incDmg":0,"affix":"光属性攻击 +45%　光属性抗性 +18%","skills":[],"explain":[],"set":""},{"id":100350016,"name":"暗夜幽魂石","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_63.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":49,"intel":49,"vit":49,"spr":49,"elem":"","addDmg":0,"incDmg":0,"affix":"暗属性攻击 +45%　暗属性抗性 +18%","skills":[],"explain":[],"set":""},{"id":100350017,"name":"高级精灵的精炼宝石","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_64.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":49,"intel":49,"vit":49,"spr":49,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +36%　all elemental resistance +14%","skills":[],"explain":[],"set":""},{"id":100350050,"name":"灵石玉髓 - 剑圣","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[破空拔刀斩] +2级","[破军斩龙击] +2级"],"explain":["[破军斩龙击]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","[破空拔刀斩]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350051,"name":"灵石玉髓 - 狱血魔神","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[血气爆发] +2级","[灭魂之手] +2级"],"explain":["[灭魂之手]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[血气爆发]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350052,"name":"灵石玉髓 - 弑魂","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[墓碑三绝阵] +2级","[冰晶之萨亚] +2级"],"explain":["施放[冰晶之萨亚]时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[墓碑三绝阵]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350053,"name":"灵石玉髓 - 大暗黑天","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[极炎 · 裂波剑] +2级","[极冰 · 裂波剑] +2级"],"explain":["[极冰·裂波剑]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","[极炎·裂波剑]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350054,"name":"灵石玉髓 - 百花缭乱","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[究极念气罩] +2级","[狂狮怒吼] +2级"],"explain":["施放[究极念气罩]时， 有50%的几率发动提升Lv2或Lv4的该技能。","[狂狮怒吼]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350055,"name":"灵石玉髓 - 武神","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[破碎拳] +2级","[升龙霸拳] +2级"],"explain":["[破碎拳]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","[升龙霸]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350056,"name":"灵石玉髓 - 毒王","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[猛毒擒月炎] +2级","[爆碎砖裂] +2级"],"explain":["[猛毒擒月炎]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","[爆碎砖袭]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350057,"name":"灵石玉髓 - 暴风眼","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[空绞连锤] +2级","[死亡摇篮] +2级"],"explain":["[空绞连锤]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","[死亡摇篮]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350058,"name":"灵石玉髓 - 狂虎帝","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[念之战矛] +2级","[冲云念气场] +2级"],"explain":["施放[念之战矛]时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[冲云念气场]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350059,"name":"灵石玉髓 - 武极","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[旋风碎心踢] +2级","[霹雳三重踢] +2级"],"explain":["[旋风碎心踢]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","[霹雳三重踢]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350060,"name":"灵石玉髓 - 千手罗汉","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[千丝乱舞] +2级"],"explain":["施放[爆破黏球]时， 有50%的几率发动提升Lv2或Lv4的该技能。","[千丝乱舞]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350061,"name":"灵石玉髓 - 风林火山","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[彗星冲击] +2级","[武莲华] +2级"],"explain":["[彗星冲击]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","[武莲华]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350062,"name":"灵石玉髓 - 枪神","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[回旋劫击] +2级","[极限多重爆头] +2级"],"explain":["[回旋劫击]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[极限多重爆头]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350063,"name":"灵石玉髓 - 狂暴者","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[寒冰喷射器] +2级","[FM-92 SW刺弹炮] +2级"],"explain":["[寒冰喷射器]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","[FM-92 SW刺弹炮]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350064,"name":"灵石玉髓 - 机械战神","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[Ez-10反击者] +2级","[Ex-S Zero毒蛇炮] +2级"],"explain":["[Ez-10反击者]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","[Ex-S Zero毒蛇炮]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350065,"name":"灵石玉髓 - 大将军","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[C4飞速炸弹] +2级","[M-61地雷] +2级"],"explain":["施放[M-61地雷]时， 有50%的几率发动提升Lv2或Lv4的该技能。","[C4飞速炸弹]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350066,"name":"灵石玉髓 - 沾血蔷薇","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[炽焰劫击] +2级","[极限多重爆头] +2级"],"explain":["[炽焰劫击]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","[极限多重爆头]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350067,"name":"灵石玉髓 - 重炮掌控者","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[寒冰喷射器] +2级","[FM-92 mk2 SW榴弹] +2级"],"explain":["[寒冰喷射器]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[FM-92 mk2 SW榴弹]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350068,"name":"灵石玉髓 - 机械之心","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[Ez-10反击者] +2级","[Ex-S Zero毒蛇炮] +2级"],"explain":["[Ez-10反击者]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","[Ex-S Zero毒蛇炮]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350069,"name":"灵石玉髓 - 战争女神","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[C4飞速炸弹] +2级","[M-61地雷] +2级"],"explain":["施放[M-61地雷]时， 有50%的几率发动提升Lv2或Lv4的该技能。","[C4飞速炸弹]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350070,"name":"灵石玉髓 - 大魔导师","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[光电冰墙] +2级","[虚无火山] +2级"],"explain":["施放[光电冰墙]时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[虚无火山]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350071,"name":"灵石玉髓 - 月之女皇 (火)","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[契约召唤 : 愤怒的桑德尔] +2级","[精灵召唤 : 瑟利斯特] +2级"],"explain":["施放[精灵召唤 : 瑟利斯特]时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[契约召唤 : 愤怒的桑德尔]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350072,"name":"灵石玉髓 - 月之女皇 (冰)","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[契约召唤 : 愤怒的桑德尔] +2级","[精灵召唤 : 拉特利亚] +2级"],"explain":["施放[精灵召唤 : 拉特利亚]时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[契约召唤 : 愤怒的桑德尔]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350073,"name":"灵石玉髓 - 月之女皇 (光)","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[契约召唤 : 愤怒的桑德尔] +2级","[精灵召唤 : 艾丽西娅] +2级"],"explain":["施放[精灵召唤 : 艾丽西娅]时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[契约召唤 : 愤怒的桑德尔]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350074,"name":"灵石玉髓 - 月之女皇 (暗)","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[契约召唤 : 愤怒的桑德尔] +2级","[精灵召唤 : 希德] +2级"],"explain":["施放[精灵召唤 : 希德]时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[契约召唤 : 愤怒的桑德尔]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350075,"name":"灵石玉髓 - 贝亚娜斗神","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[流星雷连击] +2级","[炫纹碎霸] +2级"],"explain":["[炫纹碎霸]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","[流星雷连击]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350076,"name":"灵石玉髓 - 魔术师","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[弹跳旋转扫把] +2级","[超级苍蝇拍] +2级"],"explain":["施放[超级苍蝇拍]时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[弹跳旋转扫把]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350077,"name":"灵石玉髓 - 天启者","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[圣光琉璃碎] +2级","[双子沁盾] +2级"],"explain":["施放[双子沁盾]时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[圣光琉璃碎]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350078,"name":"灵石玉髓 - 神之手","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[刺拳狂击] +2级","[破魂组合拳] +2级"],"explain":["[刺拳狂击]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","[破魂组合拳]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350079,"name":"灵石玉髓 - 龙斗士","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[狂暴锤击] +2级","[式神 : 真玄武] +2级"],"explain":["施放[式神 : 真玄武]时， 有50%的几率发动提升Lv2或Lv4的该技能。","[狂暴锤击]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350080,"name":"灵石玉髓 - 末日审判者","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[地狱之门] +2级","[末日浩劫] +2级"],"explain":["施放[地狱之门]时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[末日浩劫]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350081,"name":"灵石玉髓 - 银月","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[陨落螺旋刺] +2级","[旋刃冲击] +1级"],"explain":["[旋刃冲击]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。","[陨落螺旋刺]攻击时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350082,"name":"灵石玉髓 - 灵魂收割者","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[死灵之缚] +1级","[释魂暗劲波] +2级"],"explain":["施放[死灵之缚]时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[释魂暗劲波]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350083,"name":"灵石玉髓 - 魔皇","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[元素浓缩球] +2级","[元素幻灭] +2级"],"explain":["施放[元素浓缩球]时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[元素幻灭]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350084,"name":"灵石玉髓 - 冰冻之心","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":109,"intel":109,"vit":109,"spr":109,"elem":"","addDmg":0,"incDmg":0,"affix":"所有属性强化 +30%　物理暴击 +15%　魔法暴击 +15%","skills":["[冰凌破] +2级","[千里冰封] +2级"],"explain":["施放[冰凌破]时， 有50%的几率发动提升Lv2或Lv4的该技能。","施放[千里冰封]时， 有50%的几率发动提升Lv2或Lv4的该技能。"],"set":""},{"id":100350085,"name":"心灵玉髓","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":47,"intel":47,"vit":47,"spr":47,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":[],"set":""},{"id":100350086,"name":"蓝灵玉髓","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":47,"intel":47,"vit":47,"spr":47,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":[],"set":""},{"id":100350087,"name":"圣灵玉髓","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":47,"intel":47,"vit":47,"spr":47,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":[],"set":""},{"id":100350088,"name":"赤灵玉髓","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":47,"intel":47,"vit":47,"spr":47,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":[],"set":""},{"id":100350089,"name":"青灵玉髓","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":47,"intel":47,"vit":47,"spr":47,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":[],"set":""},{"id":100350090,"name":"云灵玉髓","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_66.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":47,"intel":47,"vit":47,"spr":47,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":[],"explain":[],"set":""},{"id":100350577,"name":"真男人的证明","level":75,"slot":"magicstone","armor":"","wg":"","type":"魔法石","icon":"/assets/icons/sprite_item_new_equipment_11_magicstone_magicstone_112.png","atk":"","matk":"","ind":0,"pdef":"","mdef":"","str":106,"intel":106,"vit":106,"spr":106,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +5%　施放速度 +7%　移动速度 +5%　最大HP +300%　最大MP +300%","skills":["[强化 - 基础精通] +2级","[基础精通] +5级","[不屈意志] +5级","[强化 - 基础精通] +2级","[基础精通] +5级","[不屈意志] +5级","[强化 - 基础精通] +2级","[基础精通] +5级","[不屈意志] +5级","[基础精通] +5级","[不屈意志] +5级","[强化 - 基础精通] +2级","[基础精通] +5级","[不屈意志] +5级","[强化 - 基础精通] +2级","[基础精通] +5级","[不屈意志] +5级","[基础精通] +5级","[不屈意志] +5级","[强化 - 基础精通] +2级","[基础精通] +5级","[不屈意志] +5级","[强化 - 基础精通] +2级","[基础精通] +5级","[不屈意志] +5级","[强化 - 基础精通] +2级","[基础精通] +5级","[不屈意志] +5级","[强化 - 基础精通] +2级","[基础精通] +5级","[不屈意志] +5级"],"explain":[],"set":""},{"id":101000196,"name":"幸运7","level":75,"slot":"weapon","armor":"","wg":"ssword","type":"短剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_sswd_sswd_106.png","atk":"1065~915","matk":"983~833","ind":520,"pdef":"","mdef":"","str":77,"intel":58,"vit":0,"spr":0,"elem":"","addDmg":17,"incDmg":0,"affix":"施放速度 +2%　魔法暴击 +7%　物理暴击 +7%","skills":[],"explain":["攻击时附加17%的伤害。","攻击时， 有7%的几率对敌人附加77%的伤害。","HP为77%以下时，若受到攻击，会有7%的几率使自己恢复77%的HP和MP。","施放[受身蹲伏]时， 有77%的几率使自身进入霸体状态，效果持续7秒。"],"set":""},{"id":101000320,"name":"无影剑 - 艾格斯","level":75,"slot":"weapon","armor":"","wg":"ssword","type":"短剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_sswd_sswd_129.png","atk":"893~693","matk":"1081~881","ind":572,"pdef":"","mdef":"","str":0,"intel":64,"vit":0,"spr":0,"elem":"","addDmg":15,"incDmg":0,"affix":"施放速度 +2%　魔法暴击 +7%","skills":[],"explain":["攻击时， 附加15%的伤害。","光属性攻击时， 增加25%的暴击伤害。","受到光属性攻击时， 会赋予自身武器光属性， 效果持续120秒。"],"set":""},{"id":101010325,"name":"独孤玄铁剑 - 无锋","level":75,"slot":"weapon","armor":"","wg":"lswd","type":"光剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_lswd_lswd_118.png","atk":"1129~929","matk":"846~646","ind":572,"pdef":"","mdef":"","str":174,"intel":0,"vit":100,"spr":0,"elem":"","addDmg":0,"incDmg":50,"affix":"攻击速度 -29%　施放速度 -2%　移动速度 -10%","skills":[],"explain":["攻速 -20%","近距离攻击力 +50%"],"set":""},{"id":101020254,"name":"赫格尼之剑","level":75,"slot":"weapon","armor":"","wg":"katana","type":"太刀","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_katana_katana_115.png","atk":"893~693","matk":"987~787","ind":572,"pdef":"","mdef":"","str":58,"intel":88,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +8%　施放速度 +4%　硬直 -1%　物理暴击 +15%　魔法暴击 +15%","skills":[],"explain":["攻击时， 有5%的几率使敌人进入出血状态。","攻击出血状态的敌人时， 增加40%的暴击伤害。"],"set":""},{"id":101030211,"name":"不从之神","level":75,"slot":"weapon","armor":"","wg":"club","type":"钝器","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_club_club_102.png","atk":"940~796","matk":"812~688","ind":520,"pdef":"","mdef":"","str":88,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -3%　硬直 +1%","skills":[],"explain":["↑↓+[宠物技能键]输入时， 可以随机发动一种特殊效果， 效果持续20秒。（消耗2个无色小晶块；冷却时间20秒）","- 武器发出蓝光且被击时免疫所有伤害； 同时攻击时附加40%的伤害。","- 使自身进入霸体状态； 破招攻击时， 附加40%的伤害。","- 使自身进入伪装状态， 背击攻击时， 附加40%的伤害。","攻击时， 有2%的几率使敌人进入眩晕状态。"],"set":""},{"id":101040144,"name":"歃血之怨","level":75,"slot":"weapon","armor":"","wg":"beamswd","type":"巨剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_swordman_beamswd_beamswd_95.png","atk":"875~675","matk":"846~646","ind":572,"pdef":"","mdef":"","str":58,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　硬直 -1%","skills":[],"explain":["攻击时， 使敌人进入出血状态。","攻击出血状态的敌人时， 附加40%的伤害。","攻击出血状态的敌人时， 可以使自身进入祝福状态。","攻击出血状态的敌人时， 可以使自身进入加速状态。"],"set":""},{"id":102000132,"name":"虎王之坦","level":75,"slot":"weapon","armor":"","wg":"knuckle","type":"拳套","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_knuckle_knuckle_118.png","atk":"893~693","matk":"1081~881","ind":572,"pdef":"","mdef":"","str":0,"intel":58,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":25,"affix":"攻击速度 +10%　施放速度 +2%　魔法暴击 +3%","skills":["[念气环绕] 攻击力+40%","[念兽 : 龙虎啸] 攻击力+40%","[念气环绕] 攻击力+40%","[念兽 : 龙虎啸] 攻击力+40%"],"explain":["近距离武器攻击力 +25%","[念兽 : 龙虎啸]攻击力 +40%","[念气环绕]攻击力 +40%"],"set":""},{"id":102010188,"name":"铁拳制裁臂铠","level":75,"slot":"weapon","armor":"","wg":"gauntlet","type":"臂铠","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_gauntlet_gauntlet_102.png","atk":"1026~869","matk":"769~652","ind":520,"pdef":"","mdef":"","str":88,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -8%　硬直 +1%","skills":["[膝击] +5级","[浮空凌云踢] +4级","[暴力抓取] +1级","[死亡旋律] +2级","[地狱风火轮] +4级","[背摔] +5级","[螺旋彗星落] +4级","[暴力抓取] +1级","[末日风暴] +2级","[地狱摇篮] +4级"],"explain":["背击伤害 +30%"],"set":""},{"id":102020123,"name":"路易斯的毒王血爪","level":75,"slot":"weapon","armor":"","wg":"claw","type":"爪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_claw_claw_108.png","atk":"941~741","matk":"941~741","ind":572,"pdef":"","mdef":"","str":58,"intel":29,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"物理暴击 +3%","skills":["[爪精通] +3级","[罗网投掷] +3级","[砖块投掷] +3级","[毒针投掷] +3级","[爪精通] +3级","[投网] +3级","[砖袭] +3级","[毒影针] +3级"],"explain":["攻击出血状态的敌人时， 附加30%的伤害。","被攻击时， 使自身进入霸体状态5秒。"],"set":""},{"id":102030149,"name":"黑暗契约者","level":75,"slot":"weapon","armor":"","wg":"tonfa","type":"东方棍","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_tonfa_tonfa_101.png","atk":"812~688","matk":"855~724","ind":520,"pdef":"810~810","mdef":"","str":58,"intel":88,"vit":0,"spr":0,"elem":"暗属性","addDmg":0,"incDmg":0,"affix":"攻击速度 +5%　硬直 +2%　stuck resistance +3%　暗属性攻击 +35%","skills":[],"explain":["HP低于100%时， 增加10%的攻击速度、 施放速度和移动速度。","HP低于100%时， 增加20点暗属性强化值。","HP低于100%时， 增加20%的伤害。"],"set":""},{"id":102040096,"name":"电光石火之拳","level":75,"slot":"weapon","armor":"","wg":"bglove","type":"手套","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_fighter_bglove_bglove_92.png","atk":"897~760","matk":"812~688","ind":520,"pdef":"","mdef":"","str":58,"intel":0,"vit":0,"spr":0,"elem":"光属性","addDmg":0,"incDmg":0,"affix":"攻击速度 +15%　移动速度 +5%　硬直 +2%　光属性攻击 +15%","skills":["[铁山靠] +4级","[强拳] +2级","[闪电之舞] +4级","[柔化肌肉] +2级","[铁山靠] +4级","[强拳] +2级","[闪电之舞] +4级","[柔化肌肉] +2级"],"explain":["攻击速度 +5%","攻击时， 有2%的几率使敌人进入眩晕状态。","施放[铁山靠]时， 有50%的几率不受冷却时间影响。","施放[闪电之舞]时， 有50%的几率不受冷却时间影响。","↑↓+[宠物技能键]输入时， 可以减少[闪电之舞]90%的冷却时间和50%的攻击力。 (消耗1个白色小晶块)"],"set":""},{"id":104000150,"name":"仇之杀","level":75,"slot":"weapon","armor":"","wg":"revolver","type":"左轮枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_revolver_revolver_98.png","atk":"800~662","matk":"673~557","ind":520,"pdef":"","mdef":"","str":58,"intel":0,"vit":0,"spr":0,"elem":"水属性","addDmg":0,"incDmg":30,"affix":"物理暴击 +2%","skills":["[回头一击] 冷却-50%","[复仇反击] 冷却-50%","[回头一击] 冷却-50%","[复仇反击] 冷却-50%"],"explain":["施放[复仇反击]时， 使自身增加20%的物理攻击力， 效果持续60秒。","[复仇反击]冷却时间 -50%","[回头一击]冷却时间 -50%","近距离武器攻击力 +30%"],"set":""},{"id":104010134,"name":"游戏制作人专用手枪","level":75,"slot":"weapon","armor":"","wg":"automatic","type":"自动手枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_automatic_automatic_105.png","atk":"617~417","matk":"904~704","ind":572,"pdef":"","mdef":"","str":0,"intel":58,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 -1%","skills":["[RX-78追击者] +5级，攻击力+30%，冷却-30%","[Ez-8自爆者] +5级，攻击力+30%，冷却-30%，范围+30%","[机械改良] +3级","[机械引爆] +2级","[Ez-10反击者] +3级","[RX-78追击者] +5级，攻击力+30%，冷却-30%","[Ez-8自爆者] +5级，攻击力+30%，冷却-30%，范围+30%","[机械改良] +3级","[机械引爆] +2级","[Ez-10反击者] +3级"],"explain":["[RX-78追击者]冷却时间 -30%","[Ez-8自爆者]冷却时间 -30%","[RX-78追击者]爆炸范围 +30%","[Ez-8自爆者]爆炸范围 +30%","[RX-78追击者]攻击力 +30%","[Ez-8自爆者]攻击力 +30%","被攻击时， 嗜战追击者和危机追击者的召唤几率增加100%。"],"set":""},{"id":104020141,"name":"江山略 - 战弩","level":75,"slot":"weapon","armor":"","wg":"bowgun","type":"手弩","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_bowgun_bowgun_97.png","atk":"673~557","matk":"747~619","ind":520,"pdef":"","mdef":"","str":58,"intel":29,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +2%　硬直 +1%　物理暴击 +3%","skills":[],"explain":["↑↓+[宠物技能键]输入时， 可以随机发动一种特殊效果， 效果持续20秒。（消耗2个无色小晶块； 冷却时间20秒）","- 武器发出蓝光且被击时免疫所有伤害； 同时攻击时附加40%的伤害。","- 使自身进入霸体状态； 破招攻击时，附加40%的伤害。","- 使自身进入伪装状态， 同时所有队员增加40点的所有属性强化值。"],"set":""},{"id":104030147,"name":"雷明顿一号","level":75,"slot":"weapon","armor":"","wg":"musket","type":"步枪","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_musket_musket_102.png","atk":"859~711","matk":"747~619","ind":520,"pdef":"","mdef":"","str":58,"intel":88,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"","skills":["[爆炎弹] +3级","[冰冻弹] +3级","[银弹] +3级","[弹药改良] +2级","[散弹枪] +3级","[破甲弹] +3级","[爆炎弹] +3级","[冰冻弹] +3级","[银弹] +3级","[散弹枪] +3级","[破甲弹] +3级","[子弹精通] +2级"],"explain":["[银弹]、 [冰冻弹]、 [爆炎弹]、 [破甲弹]冷却时间 -50%","[聚合弹]步枪消耗的属性弹数量 +50%","[聚合弹]攻击力 +50%","[散弹枪]攻击力 +50%"],"set":""},{"id":104040153,"name":"天才遗作 - 手炮","level":75,"slot":"weapon","armor":"","wg":"hcannon","type":"手炮","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_gunner_hcannon_hcannon_124.png","atk":"1027~827","matk":"617~417","ind":572,"pdef":"","mdef":"","str":88,"intel":0,"vit":0,"spr":0,"elem":"火属性","addDmg":25,"incDmg":0,"affix":"攻击速度 +10%　移动速度 +5%","skills":["[M-137格林机枪] +2级，施放后僵直时间 -50%","[重火器精通] +1级","[X-1压缩量子炮] +2级","[M-137格林机枪] +2级，施放后僵直时间 -50%","[重火器精通] +1级","[X-1压缩量子炮] +2级"],"explain":["攻击速度 +10%","[M-137格林机枪]施放后僵直时间 -50%","[压缩量子炮]蓄电时间上限 -40%","[压缩量子炮]聚怪范围 +40%","攻击时， 附加25%的伤害。"],"set":""},{"id":106000088,"name":"武斗之花 - 独秀","level":75,"slot":"weapon","armor":"","wg":"spear","type":"矛","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_spear_spear_116.png","atk":"1026~869","matk":"726~615","ind":520,"pdef":"","mdef":"","str":88,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":25,"incDmg":0,"affix":"攻击速度 -5%　硬直 +1%　物理暴击 +2%","skills":["[矛精通] +1级"],"explain":["攻击时， 附加25%的伤害。","施放[天击]、 [龙牙]时， 使自身进入霸体状态。","施放[魔法旋风]时， 使自身进入霸体状态。","攻击时， 有5%的几率使自身进入霸体状态20秒。 (冷却时间20秒)"],"set":""},{"id":106010123,"name":"万夫莫敌","level":75,"slot":"weapon","armor":"","wg":"rod","type":"魔杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_rod_rod_105.png","atk":"769~652","matk":"940~796","ind":520,"pdef":"","mdef":"","str":0,"intel":88,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　施放速度 +10%　硬直 -1%　光属性攻击 +35%　水属性攻击 +35%　all activestatus resistance +30%","skills":["[移动施法] 移动速度+20%."],"explain":["[移动施法]移动速度+20%.","施放[瞬移]时，可以使自身进入霸体状态1.5秒。","被攻击时，增加30点所有异常状态抗性和发动霸体BUFF，并且攻击时增加25%的伤害。（持续时间30秒，冷却时间30秒）"],"set":""},{"id":106020089,"name":"闪耀的魔法少女棒","level":75,"slot":"weapon","armor":"","wg":"pole","type":"棍","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_pole_pole_104.png","atk":"923~782","matk":"769~652","ind":520,"pdef":"","mdef":"","str":58,"intel":58,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　硬直 +1%","skills":["[棍棒精通] +5级","[变身贝亚娜] +3级，冷却-50%"],"explain":["攻击速度 +5%","施放[变身贝亚娜]时，不需要炫纹。","[变身贝雅娜]冷却时间 -50%"],"set":""},{"id":106030124,"name":"江山略 - 法杖","level":75,"slot":"weapon","armor":"","wg":"staff","type":"法杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_staff_staff_115.png","atk":"812~688","matk":"1026~869","ind":520,"pdef":"","mdef":"","str":0,"intel":58,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -10%","skills":[],"explain":["↑↓+[宠物技能键]输入时，可以随机发动一种特殊效果，效果持续20秒。（消耗2个无色小晶块；冷却时间20秒）","-武器发出蓝光且被击时免疫所有伤害；同时攻击时附加40%的伤害。","-使自身进入霸体状态；破招攻击时，附加40%的伤害。","-使自身进入伪装状态，同时所有队员增加40点的所有属性强化值。"],"set":""},{"id":106040093,"name":"魔女的南瓜扫把","level":75,"slot":"weapon","armor":"","wg":"broom","type":"扫帚","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_mage_broom_broom_91.png","atk":"941~741","matk":"1034~834","ind":572,"pdef":"","mdef":"","str":0,"intel":65,"vit":0,"spr":0,"elem":"","addDmg":20,"incDmg":0,"affix":"攻击速度 +6%　移动速度 +3%　火属性攻击 +35%","skills":["[亲和 - 杰克爆弹] +5级","[熔岩药瓶] +5级","[暴炎加热炉] +5级"],"explain":["攻击时， 附加22%的伤害。"],"set":""},{"id":108000101,"name":"无尽之贪欲","level":75,"slot":"weapon","armor":"","wg":"cross","type":"十字架","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_cross_cross_95.png","atk":"855~724","matk":"812~688","ind":520,"pdef":"810~810","mdef":"810~810","str":0,"intel":58,"vit":70,"spr":70,"elem":"","addDmg":30,"incDmg":0,"affix":"施放速度 +2%　移动速度 +2%","skills":[],"explain":["攻击时，附加30%的伤害量。"],"set":""},{"id":108010087,"name":"神兽之护","level":75,"slot":"weapon","armor":"","wg":"rosary","type":"念珠","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_rosary_rosary_89.png","atk":"769~652","matk":"983~833","ind":520,"pdef":"","mdef":"","str":0,"intel":88,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 -5%　施放速度 +5%　魔法暴击 +2%　所有属性强化 +35%","skills":["[式神 : 玄武] +2级，持续+35%，移动速度 +35%","[式神 : 白虎] +3级，攻击力+35%","[苍龙击] +1级，攻击力+35%","[朱雀符] +2级，攻击力+35%"],"explain":["[朱雀符]大小 +35%","[朱雀符]攻击力 +35%","[式神 : 白虎]白虎珠大小 +35%","[式神 : 白虎]光环范围 +35%","[式神 : 白虎]攻击力 +35%","[式神 : 玄武]移动速度 +35%","[式神 : 玄武]抓取时间 +35%","[苍龙逐日]攻击力+35%"],"set":""},{"id":108020083,"name":"风驰电掣 - 连袭","level":75,"slot":"weapon","armor":"","wg":"totem","type":"图腾","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_totem_totem_102.png","atk":"897~760","matk":"769~652","ind":520,"pdef":"","mdef":"","str":88,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 +1%","skills":[],"explain":["根据当前的连击次数触发攻击加速Buff，效果持续10秒，效果随着连击次数的增加而增加。","-12连击:攻击速度 +10%、力量 +50","-32连击:攻击速度 +20%、力量 +100","-60连击:攻击速度 +30%、力量 +150","-120连击:攻击速度 +40%、力量 +200","-达到120连击时，可以重置自身技能的冷却时间，但只能重置一个剩余冷却时间最长的技能。（冷却时间10秒）"],"set":""},{"id":108030081,"name":"混元之斧","level":75,"slot":"weapon","armor":"","wg":"axe","type":"斧","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_axe_axe_98.png","atk":"1026~869","matk":"726~615","ind":520,"pdef":"","mdef":"","str":58,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"硬直 +2%","skills":[],"explain":["攻击时，增加6%的物理和魔法攻击力，效果持续60秒。（最多重叠10次；冷却时间6秒）","被攻击时，降低自身4%的物理和魔法防御力，效果持续60秒。（最多重叠10次；冷却时间6秒）"],"set":""},{"id":108040103,"name":"锁龙骨","level":75,"slot":"weapon","armor":"","wg":"scythe","type":"镰刀","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_priest_scythe_scythe_96.png","atk":"812~688","matk":"855~724","ind":520,"pdef":"","mdef":"","str":58,"intel":58,"vit":0,"spr":0,"elem":"暗属性","addDmg":0,"incDmg":0,"affix":"攻击速度 +8%　物理暴击 +2%　魔法暴击 +2%","skills":[],"explain":["攻击时，有4%的几率附加444%的伤害。","每2点光属性强化，可以增加1点暗属性强化。"],"set":""},{"id":109000102,"name":"沾血之魂","level":75,"slot":"weapon","armor":"","wg":"dagger","type":"匕首","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_dagger_dagger_121.png","atk":"798~636","matk":"769~652","ind":520,"pdef":"","mdef":"","str":58,"intel":0,"vit":0,"spr":0,"elem":"","addDmg":0,"incDmg":0,"affix":"攻击速度 +10%　硬直 -1%　物理暴击 +10%","skills":[],"explain":["攻击时， 使敌人进入出血状态3秒； 出血状态下的敌人， 每0.5秒受到75点伤害。","攻击出血状态下敌人时， 附加35%的伤害。"],"set":""},{"id":109010094,"name":"超光速之刃","level":75,"slot":"weapon","armor":"","wg":"twinswd","type":"双剑","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_twinswd_twinswd_115.png","atk":"872~738","matk":"684~579","ind":520,"pdef":"","mdef":"","str":58,"intel":0,"vit":0,"spr":0,"elem":"光属性","addDmg":0,"incDmg":0,"affix":"移动速度 +5%　硬直 +2%　物理暴击 +5%　光属性攻击 +15%","skills":["[终结追击] +2级","[疾风乱舞] +4级","[雷光刃影] +4级"],"explain":["攻击速度 +5%","施放[疾风乱舞]时， 有50%的几率不受冷却时间影响。","施放[雷光刃影]时， 有50%的几率不受冷却时间影响。","↑↓+[宠物技能键]输入时， 可以减少[疾风乱舞]90%的冷却时间、 50%的攻击力， 效果持续60秒。 (消耗1个白色小晶块； 冷却时间60秒； 动后立即重置[疾风乱舞]的剩余冷却时间)"],"set":""},{"id":109020084,"name":"咒印巫师之杖","level":75,"slot":"weapon","armor":"","wg":"wand","type":"权杖","icon":"/assets/icons/sprite_item_new_equipment_01_weapon_thief_wand_wand_120.png","atk":"738~585","matk":"983~833","ind":520,"pdef":"","mdef":"","str":0,"intel":0,"vit":0,"spr":0,"elem":"暗属性","addDmg":0,"incDmg":0,"affix":"魔法暴击 +5%　暗属性攻击 +40%","skills":["[驱使僵尸] +5级，攻击力+40%，冷却-30%，攻击次数 +80%，僵尸召唤数量上限 +100%，攻击间隔 -50%"],"explain":["[驱使僵尸]数量上限 +5","[驱使僵尸]攻击力 +40%","[驱使僵尸]冷却时间 -30%","[驱使僵尸]爆炸范围 +30%","[驱使僵尸]攻击间隔 -50%","[驱使僵尸]攻击次数 +80%"],"set":""}];
 
     const SLOT_ORDER = ['weapon','coat','shoulder','belt','pants','shoes','amulet','wrist','ring','magicstone','support'];
     const SLOT_LABEL = { weapon:'武器', coat:'上衣', shoulder:'头肩', belt:'腰带', pants:'下装', shoes:'鞋', amulet:'项链', wrist:'手镯', ring:'戒指', magicstone:'魔法石', support:'辅助装备' };
 
     // 武器类型 → 职业归属（按 DNF 职业可用武器）
     const WG_LABEL = {
-        // v6.02：lswd / beamswd 中文名对调修正（游戏资源 Item/weapon/swordman/{lswd,beamswd}.img；
-        // lswd 攻速 -9、无 required_skill_id 实为巨剑，beamswd 攻速 +10、required_skill_id=33 实为光剑）
-        ssword:'短剑', katana:'太刀', lswd:'巨剑', beamswd:'光剑', club:'钝器',
+        ssword:'短剑', katana:'太刀', lswd:'光剑', beamswd:'巨剑', club:'钝器',
         knuckle:'拳套', gauntlet:'臂铠', claw:'爪', tonfa:'东方棍', bglove:'手套',
         revolver:'左轮枪', automatic:'自动手枪', bowgun:'手弩', musket:'步枪', hcannon:'手炮',
         rod:'魔杖', staff:'法杖', pole:'棍', spear:'矛', broom:'扫帚',
@@ -6104,15 +4743,12 @@
         special: ['magicstone', 'support'],
     };
     const JOB_ORDER = ['鬼剑士', '格斗家', '神枪手', '魔法师', '圣职者', '暗夜使者'];
-    // v5.101：武器类型按职业顺序排列；全部职业时展开即 28 个类型
-    const WG_ORDER = JOB_ORDER.reduce((acc, job) => acc.concat(Object.keys(WG_LABEL).filter(wg => WG_JOB[wg] === job)), []);
-    const WG_JOB_DEFS = [['all', '全部职业']].concat(JOB_ORDER.map(job => [job, job]));
     const PART_DEFS = [['all', '全部部位'], ['coat', '上衣'], ['pants', '下装'], ['shoulder', '头肩'], ['shoes', '鞋子'], ['belt', '腰带']];
     const ARMOR_DEFS = [['all', '全部甲种'], ['cloth', '布甲'], ['leather', '皮甲'], ['light', '轻甲'], ['heavy', '重甲'], ['plate', '板甲']];
     const JEWEL_DEFS = [['all', '全部'], ['wrist', '手镯'], ['amulet', '项链'], ['ring', '戒指']];
     const SPECIAL_DEFS = [['all', '全部'], ['magicstone', '魔法石'], ['support', '辅助装备']];
-    let state = { q:'', cat:'all', job:'all', part:'all', armor:'all', jewel:'all', special:'all', wg:'all', rar:'all',
-        open:false, detail:null, ostat:'all', oslot:'all', orar:'all' };
+    let state = { q:'', cat:'all', job:'all', part:'all', armor:'all', jewel:'all', special:'all', open:false, detail:null,
+        ostat:'all', oslot:'all', orar:'all' };
     // v5.87：图鉴分「装备 / 宝珠」两页，默认仍停在装备
     let atlasMode = 'equip';
 
@@ -6173,28 +4809,6 @@
             .g85-meta{font-size:11px;color:#b6a47e;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
             .g85-lv{flex:0 0 auto;font-size:10px;color:#9a8a66;border:1px solid #4a3c22;border-radius:3px;padding:0 4px;margin-left:auto}
             .g85-empty{padding:30px 10px;text-align:center;color:#8a7a58;font-size:12px}
-            .g85-more{padding:9px 0 12px;text-align:center;color:#c8a86a;font-size:12px;cursor:pointer;
-                border-top:1px dashed #4a3c24;user-select:none}
-            .g85-more:hover{color:#f5c542}
-
-            /* v5.101：刷新按钮固定在标题栏关闭按钮正下方（标签行右端） */
-            .g85-refresh{margin-left:auto;padding:3px 10px;border-radius:4px;cursor:pointer;
-                border:1px solid #6b5633;background:#241d12;color:#d9c49a;
-                font:12px/1.5 "Microsoft YaHei",sans-serif}
-            .g85-refresh:hover{border-color:#f5c542;color:#f5c542;background:#3a2f18}
-            .g85-confirm{position:fixed;inset:0;z-index:1000025;display:flex;align-items:center;justify-content:center;
-                background:rgba(0,0,0,.55);animation:none}
-            .g85-confirm-box{width:min(330px,calc(100vw - 32px));box-sizing:border-box;padding:16px 16px 14px;
-                border-radius:10px;border:1px solid #9b7645;background:#2a2116;color:#edddc3;
-                font:13px/1.7 "Microsoft YaHei",sans-serif;box-shadow:0 14px 40px #000a}
-            .g85-confirm-title{color:#f5c542;font-weight:700;font-size:15px;margin-bottom:6px}
-            .g85-confirm-text{color:#c9b696;white-space:pre-line}
-            .g85-confirm-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
-            .g85-cbtn{padding:6px 14px;border-radius:5px;cursor:pointer;border:1px solid #6b5633;
-                background:#241d12;color:#d9c49a;font:13px/1 "Microsoft YaHei",sans-serif}
-            .g85-cbtn:hover{border-color:#a4885a;color:#f0e7d2}
-            .g85-cbtn.primary{border-color:#9b7645;background:#4a3517;color:#ffd794}
-            .g85-cbtn.primary:hover{background:#5d4319;border-color:#f5c542}
 
             .g85-detail{flex:1 1 auto;overflow-y:auto;padding:10px 12px 16px;display:none}
             .g85-detail::-webkit-scrollbar{width:6px}
@@ -6221,15 +4835,6 @@
             .g85-retry{margin-top:10px;padding:5px 14px;border-radius:4px;cursor:pointer;
                 border:1px solid #6b5633;background:#2e2516;color:#f5c542;font:12px/1.4 "Microsoft YaHei",sans-serif}
             .g85-retry:hover{border-color:#f5c542}
-
-            .g85-load{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 12px;
-                background:#171109;border-bottom:1px solid #2e2516;font-size:11px;color:#b6a47e}
-            .g85-load .g85-ltxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-            .g85-load .g85-lbar{flex:1 1 auto;height:4px;border-radius:2px;background:#2e2516;overflow:hidden}
-            .g85-load .g85-lbar i{display:block;height:100%;background:#f5c542;width:0;transition:width .2s ease}
-            .g85-load button{flex:0 0 auto;padding:2px 8px;border-radius:3px;cursor:pointer;
-                border:1px solid #6b5633;background:#241d12;color:#f5c542;font:11px/1.4 "Microsoft YaHei",sans-serif}
-            .g85-load button:hover{border-color:#f5c542}
         `;
         (document.head || document.documentElement).appendChild(st);
     }
@@ -6317,9 +4922,7 @@
     }
 
     // ---------- UI ----------
-    let capsule = null, panel = null, listEl = null, detailEl = null, catWrap = null, subWrap = null, sub2Wrap = null, rarWrap = null,
-        refreshEqBtn = null, refreshOrbBtn = null,
-        countEl = null, searchEl = null, loadEl = null;
+    let capsule = null, panel = null, listEl = null, detailEl = null, catWrap = null, subWrap = null, sub2Wrap = null, countEl = null, searchEl = null;
 
     function esc(s) {
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -6327,12 +4930,10 @@
 
     function filtered() {
         const q = state.q.trim().toLowerCase();
-        return equipData.filter(j => {
-            if (state.rar !== 'all' && String(j.rarity) !== state.rar) return false;
+        return ITEMS.filter(j => {
             if (state.cat !== 'all') {
                 if (CAT_SLOTS[state.cat].indexOf(j.slot) === -1) return false;
                 if (state.cat === 'weapon' && state.job !== 'all' && (WG_JOB[j.wg] || '') !== state.job) return false;
-                if (state.cat === 'weapon' && state.wg !== 'all' && j.wg !== state.wg) return false;
                 if (state.cat === 'armor') {
                     if (state.part !== 'all' && j.slot !== state.part) return false;
                     if (state.armor !== 'all' && j.armor !== state.armor) return false;
@@ -6355,34 +4956,15 @@
         return bits.join('　');
     }
 
-    // v5.101：列表分批渲染，首屏 120 条，滚动到底或点「加载更多」再追加
-    const ATLAS_BATCH = 120;
-    let renderArr = [];
-    let renderShown = 0;
-    let renderMoreEl = null;
-
     function renderList() {
         const arr = filtered();
-        if (countEl) countEl.textContent = arr.length + ' / ' + equipData.length;
-        const keepTop = listEl.scrollTop;
+        if (countEl) countEl.textContent = arr.length + ' / ' + ITEMS.length;
         listEl.innerHTML = '';
-        renderArr = arr;
-        renderShown = 0;
-        renderMoreEl = null;
         if (!arr.length) {
             listEl.innerHTML = '<div class="g85-empty">没有匹配的装备</div>';
             return;
         }
-        appendBatch();
-        if (keepTop > 0) listEl.scrollTop = keepTop;
-    }
-
-    function appendBatch() {
-        if (renderShown >= renderArr.length) return;
-        const end = Math.min(renderArr.length, renderShown + ATLAS_BATCH);
-        const frag = document.createDocumentFragment();
-        for (let i = renderShown; i < end; i++) {
-            const j = renderArr[i];
+        for (const j of arr) {
             const div = document.createElement('div');
             div.className = 'g85-item';
             div.innerHTML =
@@ -6393,22 +4975,7 @@
             div.querySelector('.g85-meta').textContent = (j.type || '') + (mainStat(j) ? '　' + mainStat(j) : '');
             div.querySelector('.g85-lv').textContent = 'Lv.' + j.level;
             div.addEventListener('click', () => openDetail(j));
-            frag.appendChild(div);
-        }
-        if (renderMoreEl && renderMoreEl.parentNode === listEl) listEl.insertBefore(frag, renderMoreEl);
-        else listEl.appendChild(frag);
-        renderShown = end;
-        if (renderShown < renderArr.length) {
-            if (!renderMoreEl) {
-                renderMoreEl = document.createElement('div');
-                renderMoreEl.className = 'g85-more';
-                renderMoreEl.addEventListener('click', appendBatch);
-                listEl.appendChild(renderMoreEl);
-            }
-            renderMoreEl.textContent = '加载更多（' + renderShown + ' / ' + renderArr.length + '）';
-        } else if (renderMoreEl) {
-            renderMoreEl.remove();
-            renderMoreEl = null;
+            listEl.appendChild(div);
         }
     }
 
@@ -6455,8 +5022,7 @@
         }
         detailEl.innerHTML = html;
         detailEl.querySelector('.g85-dname').textContent = j.name;
-        detailEl.querySelector('.g85-dsub').textContent =
-            (j.type || '') + ' · ' + (ATLAS_RARITY_LABEL[j.rarity] || '史诗') + ' · Lv.' + j.level;
+        detailEl.querySelector('.g85-dsub').textContent = (j.type || '') + ' · 史诗 · Lv.' + j.level;
         detailEl.querySelector('.g85-back').addEventListener('click', backToList);
         detailEl.scrollTop = 0;
     }
@@ -6499,7 +5065,6 @@
             state.armor = 'all';
             state.jewel = 'all';
             state.special = 'all';
-            state.wg = 'all';
             buildSubChips();
             syncSubRows();
         });
@@ -6510,8 +5075,7 @@
         if (!subWrap) return;
         if (state.cat === 'all') { subWrap.innerHTML = ''; return; }
         if (state.cat === 'weapon') {
-            fillChips(subWrap, WG_JOB_DEFS, state.job, key => { state.job = key; state.wg = 'all'; },
-                () => { buildSub2Chips(); renderList(); });
+            fillChips(subWrap, [['all', '全部职业']].concat(JOB_ORDER.map(j => [j, j])), state.job, key => { state.job = key; });
         } else if (state.cat === 'armor') {
             fillChips(subWrap, PART_DEFS, state.part, key => { state.part = key; });
         } else if (state.cat === 'jewel') {
@@ -6521,85 +5085,29 @@
         }
     }
 
-    // 第三行：防具=甲种；v5.101 武器=武器类型（全部职业时 28 个，指定职业时 5 个/暗夜 3 个）
+    // 第三行：仅「防具」出现（甲种），与游戏「全部甲种 / 布甲 / 皮甲 / 轻甲 / 重甲 / 板甲」一致
     function buildSub2Chips() {
         if (!sub2Wrap) return;
-        if (state.cat === 'armor') {
-            fillChips(sub2Wrap, ARMOR_DEFS, state.armor, key => { state.armor = key; });
-            return;
-        }
-        if (state.cat === 'weapon') {
-            const list = state.job === 'all' ? WG_ORDER : WG_ORDER.filter(wg => WG_JOB[wg] === state.job);
-            fillChips(sub2Wrap, [['all', '全部类型']].concat(list.map(wg => [wg, WG_LABEL[wg]])), state.wg,
-                key => { state.wg = key; });
-            return;
-        }
-        sub2Wrap.innerHTML = '';
-    }
-
-    // 第四行：品质（仅装备页），与上面三级分类、搜索同时生效
-    const RAR_DEFS = [['all', '全部品质'], ['3', '神器'], ['4', '史诗'], ['6', '传说']];
-    function buildRarChips() {
-        if (!rarWrap) return;
-        fillChips(rarWrap, RAR_DEFS, state.rar, key => { state.rar = key; });
-    }
-
-    // v5.101：二次确认弹窗（不用原生 confirm，避免阻塞整页）
-    let confirmEl = null;
-    function closeConfirm() {
-        if (confirmEl) { confirmEl.remove(); confirmEl = null; }
-    }
-    function askConfirm(title, text, okText, onOk) {
-        closeConfirm();
-        const box = document.createElement('div');
-        box.className = 'g85-confirm';
-        box.innerHTML = '<div class="g85-confirm-box"><div class="g85-confirm-title"></div><div class="g85-confirm-text"></div>' +
-            '<div class="g85-confirm-btns"><button class="g85-cbtn" type="button" data-v="0">取消</button>' +
-            '<button class="g85-cbtn primary" type="button" data-v="1"></button></div></div>';
-        box.querySelector('.g85-confirm-title').textContent = title;
-        box.querySelector('.g85-confirm-text').textContent = text;
-        box.querySelector('.g85-cbtn.primary').textContent = okText || '确定';
-        box.addEventListener('pointerdown', e => e.stopPropagation());
-        box.addEventListener('click', e => {
-            const b = e.target.closest('.g85-cbtn');
-            if (!b) return;
-            e.stopPropagation();
-            const ok = b.getAttribute('data-v') === '1';
-            closeConfirm();
-            if (ok) onOk();
-        });
-        confirmEl = box;
-        document.body.appendChild(box);
-    }
-
-    function askRefreshEquip() {
-        askConfirm('刷新装备图鉴',
-            '将重新枚举 7,745 个装备 ID 并逐件请求接口：约 75 秒、数千次请求（6 并发限速，可随时停止）。\n完成后覆盖本地缓存。\n确定现在刷新吗？',
-            '确定刷新', () => { ensureEquipData(true); });
-    }
-    function askRefreshOrbs() {
-        askConfirm('刷新宝珠图鉴',
-            '将重新请求一次宝珠列表（当前 174 条）并覆盖本地缓存。\n只发 1 次请求，通常 1 秒内完成。\n确定现在刷新吗？',
-            '确定刷新', () => { loadOrbs(true); });
+        if (state.cat !== 'armor') { sub2Wrap.innerHTML = ''; return; }
+        fillChips(sub2Wrap, ARMOR_DEFS, state.armor, key => { state.armor = key; });
     }
 
     function syncSubRows() {
         if (!subWrap || !sub2Wrap) return;
         subWrap.style.display = state.cat === 'all' ? 'none' : 'flex';
-        sub2Wrap.style.display = (state.cat === 'armor' || state.cat === 'weapon') ? 'flex' : 'none';
+        sub2Wrap.style.display = state.cat === 'armor' ? 'flex' : 'none';
         buildSub2Chips();
     }
 
     /* ================= v5.87 宝珠图鉴 =================
-     * 数据：GET /api/orbs 一次拿全量（当前 174 条，需 Bearer dnf_idle_token）；
+     * 数据：GET /api/orbs 一次拿全量（161 条，需 Bearer dnf_idle_token）；
      * 图标：接口本身不带 icon_path，按 id 逐个 GET /api/items/{id} 取
      *       icon_path + icon_index 拼 sprite 文件名，串行 60ms 间隔，结果进
-     *       localStorage（键 dnf_atlas_orbs_v5101，带版本号 v:5101，7 天过期）。
-     * v5.101：缓存版本升到 5101，老用户旧缓存自动失效；补 avoid → 回避率。
+     *       localStorage（键 dnf_atlas_orbs_v587，带版本号 v:587，7 天过期）。
      * 全部失败只影响宝珠页，装备页与其它功能不受影响。
      * ================================================== */
-    const ORB_CACHE_KEY = 'dnf_atlas_orbs_v5101';
-    const ORB_CACHE_VER = 5101;
+    const ORB_CACHE_KEY = 'dnf_atlas_orbs_v587';
+    const ORB_CACHE_VER = 587;
     const ORB_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
     const ORB_ICON_GAP_MS = 60;
 
@@ -6611,10 +5119,10 @@
         atkSpd: '攻击速度', castSpd: '施放速度', moveSpd: '移动速度',
         elemEnh: '属性强化', elemRes: '属性抗性',
         critP: '物理暴击', critM: '魔法暴击', crit: '暴击',
-        hitRate: '命中率', evasion: '回避率', avoid: '回避率', dmgReduce: '伤害减免',
+        hitRate: '命中率', evasion: '回避率', dmgReduce: '伤害减免',
     };
     const ORB_PCT_KEYS = ['pAtkPct', 'mAtkPct', 'atkSpd', 'castSpd', 'moveSpd', 'elemEnh', 'elemRes',
-        'critP', 'critM', 'crit', 'hitRate', 'evasion', 'avoid', 'dmgReduce'];
+        'critP', 'critM', 'crit', 'hitRate', 'evasion', 'dmgReduce'];
     const ORB_ELEM_LABEL = { fire: '火', light: '光', water: '水', dark: '暗', ice: '冰', all: '全' };
     const ORB_SLOT_LABEL = {
         weapon: '武器', coat: '上衣', pants: '下装', shoulder: '头肩', belt: '腰带', shoes: '鞋子',
@@ -6628,7 +5136,7 @@
     const ORB_STAT_GROUPS = {
         atk: ['pAtkFlat', 'pAtkPct', 'ind', 'critP', 'crit'],
         mag: ['mAtkFlat', 'mAtkPct', 'intel', 'spr', 'critM'],
-        def: ['pDefFlat', 'mDefFlat', 'hpMax', 'mpMax', 'hpRegen', 'mpRegen', 'vit', 'avoid', 'dmgReduce'],
+        def: ['pDefFlat', 'mDefFlat', 'hpMax', 'mpMax', 'hpRegen', 'mpRegen', 'vit', 'dmgReduce'],
         spd: ['atkSpd', 'castSpd', 'moveSpd'],
         elem: ['elemEnh', 'elemRes'],
     };
@@ -6878,10 +5386,7 @@
         const eq = atlasMode !== 'orb';
         if (catWrap) catWrap.style.display = eq ? 'flex' : 'none';
         if (subWrap) subWrap.style.display = eq && state.cat !== 'all' ? 'flex' : 'none';
-        if (sub2Wrap) sub2Wrap.style.display = eq && (state.cat === 'armor' || state.cat === 'weapon') ? 'flex' : 'none';
-        if (rarWrap) rarWrap.style.display = eq ? 'flex' : 'none';
-        if (refreshEqBtn) refreshEqBtn.style.display = eq ? '' : 'none';
-        if (refreshOrbBtn) refreshOrbBtn.style.display = eq ? 'none' : '';
+        if (sub2Wrap) sub2Wrap.style.display = eq && state.cat === 'armor' ? 'flex' : 'none';
         if (orbWraps) {
             orbWraps.stat.style.display = eq ? 'none' : 'flex';
             orbWraps.slot.style.display = eq ? 'none' : 'flex';
@@ -6892,7 +5397,7 @@
         }
         if (searchEl) searchEl.placeholder = eq ? '搜索名字 / 类型…' : '搜索名字 / 属性…';
         if (state.detail) backToList();
-        if (eq) { ensureEquipData(); renderList(); }
+        if (eq) renderList();
         else {
             if (!orbList && !orbState.loading) loadOrbs(false);
             renderOrbList();
@@ -6901,7 +5406,6 @@
 
     function switchAtlasMode(m) {
         if (atlasMode === m) return;
-        closeConfirm();
         atlasMode = m;
         state.q = '';
         if (searchEl) searchEl.value = '';
@@ -6912,16 +5416,12 @@
         const p = document.createElement('div');
         p.className = 'g85-panel';
         p.style.display = 'none';
-        p.innerHTML = '<div class="g85-head"><b>装备图鉴</b><span class="g85-count"></span><button class="g85-x" data-no-drag type="button" title="关闭">×</button></div>' +
-            '<div class="g85-tabs"><div class="g85-tab on" data-mode="equip">装备</div><div class="g85-tab" data-mode="orb">宝珠</div>' +
-            '<button class="g85-refresh" data-what="orb" type="button" title="刷新宝珠图鉴" style="display:none">刷新</button>' +
-            '<button class="g85-refresh" data-what="equip" type="button" title="刷新装备图鉴">刷新</button></div>' +
-            '<div class="g85-load" style="display:none"></div>' +
+        p.innerHTML = '<div class="g85-head"><b>史诗图鉴</b><span class="g85-count"></span><button class="g85-x" data-no-drag type="button" title="关闭">×</button></div>' +
+            '<div class="g85-tabs"><div class="g85-tab on" data-mode="equip">装备</div><div class="g85-tab" data-mode="orb">宝珠</div></div>' +
             '<div class="g85-search"><input placeholder="搜索名字 / 类型…" autocomplete="off"></div>' +
             '<div class="g85-chips g85-cats"></div>' +
             '<div class="g85-chips g85-sub"></div>' +
             '<div class="g85-chips g85-sub2"></div>' +
-            '<div class="g85-chips g85-rar"></div>' +
             '<div class="g85-chips g85-ostat" style="display:none"></div>' +
             '<div class="g85-chips g85-oslot" style="display:none"></div>' +
             '<div class="g85-chips g85-orar" style="display:none"></div>' +
@@ -6934,11 +5434,7 @@
         catWrap = p.querySelector('.g85-cats');
         subWrap = p.querySelector('.g85-sub');
         sub2Wrap = p.querySelector('.g85-sub2');
-        rarWrap = p.querySelector('.g85-rar');
-        refreshEqBtn = p.querySelector('.g85-refresh[data-what="equip"]');
-        refreshOrbBtn = p.querySelector('.g85-refresh[data-what="orb"]');
         countEl = p.querySelector('.g85-count');
-        loadEl = p.querySelector('.g85-load');
         searchEl = p.querySelector('.g85-search input');
         orbWraps = {
             stat: p.querySelector('.g85-ostat'),
@@ -6962,14 +5458,6 @@
         });
         buildCatChips();
         buildSubChips();
-        buildRarChips();
-        // v5.101：滚动接近底部自动追加下一批，兜底还有「加载更多」按钮
-        listEl.addEventListener('scroll', () => {
-            if (!renderMoreEl) return;
-            if (listEl.scrollTop + listEl.clientHeight >= listEl.scrollHeight - 160) appendBatch();
-        });
-        if (refreshEqBtn) refreshEqBtn.addEventListener('click', e => { e.stopPropagation(); askRefreshEquip(); });
-        if (refreshOrbBtn) refreshOrbBtn.addEventListener('click', e => { e.stopPropagation(); askRefreshOrbs(); });
         makeChipsDraggable(catWrap);
         makeChipsDraggable(subWrap);
         makeChipsDraggable(sub2Wrap);
@@ -7000,8 +5488,6 @@
             if (capsule) capsule.style.display = 'none';
             panel.style.display = 'flex';
             if (atlasMode === 'orb' && !orbList && !orbState.loading) loadOrbs(false);
-            // v5.100：装备页首次打开才开始按需拉取（有缓存则直接命中）
-            if (atlasMode !== 'orb') ensureEquipData();
             if (state.detail === null) {
                 listEl.classList.remove('hide');
                 detailEl.classList.remove('show');
@@ -7740,24 +6226,14 @@
         const store = getGameStore();
         if (!store || !store.character || !store.character.value) throw new Error('未找到当前角色');
         const me = store.character.value;
-        const [skills, loadout, shopData] = await Promise.all([
+        const [skills, loadout] = await Promise.all([
             getMyCharApi(store, 'skills'),
-            getMyCharApi(store, 'skill-loadout'),
-            getMyCharApi(store, 'skill-shop')
+            getMyCharApi(store, 'skill-loadout')
         ]);
 
         const myEntries = [];
         for (const s of (skills.skills || [])) myEntries.push({ s, group: 'active' });
         for (const s of (skills.passives || [])) myEntries.push({ s, group: 'passive' });
-        const myIds = new Set(myEntries.map(x => Number(x.s.id)));
-
-        // v6.03：skill-shop 含「未学习」技能的完整元数据（max/sp/tp/req_level/starter），
-        // 用于对方有、自己还没学的技能。老逻辑只遍历自己 /skills 返回的已学列表，
-        // 未学技能永远进不了计划，这就是「复制技能不会学习未学习技能」的根因。
-        const shopActive = new Map();
-        const shopPassive = new Map();
-        for (const s of (shopData.shop || [])) shopActive.set(Number(s.id), s);
-        for (const s of (shopData.passive_shop || [])) shopPassive.set(Number(s.id), s);
 
         const otherActive = new Map();
         const otherPassive = new Map();
@@ -7832,56 +6308,6 @@
                     spCost, tpCost,
                     costSp: isTp ? 0 : levels * spCost,
                     costTp: isTp ? levels * (tpCost || 1) : 0
-                });
-            }
-        }
-
-        // v6.03：对方有、自己背包里完全没有的技能（learned_level=0）。
-        // 元数据取自 skill-shop；执行时 raiseSkillTo 会先 skill-learn（被动 tp-learn）再逐级升。
-        // 注意 shop 的 block_reason='sp' 只是「当前 SP 不够」，阶段一归零后会返还，不能据此拦截。
-        const otherOnlyGroups = [
-            { map: otherActive, group: 'active', shop: shopActive },
-            { map: otherPassive, group: 'passive', shop: shopPassive }
-        ];
-        for (const { map, group, shop } of otherOnlyGroups) {
-            for (const [id, oth] of map) {
-                if (myIds.has(id)) continue;
-                const meta = shop.get(id);
-                const name = (meta && meta.name) || oth.name || ('技能 ' + id);
-                if (!meta) {
-                    skipped.push({ name: name, reason: '技能商店中没有该技能，无法学习' });
-                    continue;
-                }
-                if (meta.auto_granted || meta.automatic) {
-                    skipped.push({ name: name, reason: '自动习得，无法调整' });
-                    continue;
-                }
-                const max = Math.max(0, Number(meta.max_level) || Number(oth.max_level) || 0);
-                let tgt = Number(oth.learned_level);
-                if (!Number.isFinite(tgt)) tgt = Number(oth.eff_level) || 0;
-                tgt = Math.max(0, Math.min(max, tgt));
-                const starter = !!meta.starter;
-                if (group === 'active' && starter && tgt < 1) tgt = 1;
-                if (!(tgt > 0)) continue;
-
-                const isTp = group === 'passive' && (meta.passive_kind === 'tp'
-                    || (Number(meta.tp_cost) > 0 && !(Number(meta.sp_cost) > 0)));
-                const spCost = Number(meta.sp_cost) || 0;
-                const tpCost = Number(meta.tp_cost) || 0;
-                const reqLevel = Number(meta.req_level) || 0;
-                const blocked = meta.block_reason === 'awakening' || meta.block_reason === 'level'
-                    || meta.block_reason === 'base' || (reqLevel > 0 && reqLevel > (Number(me.level) || 0));
-                if (blocked) {
-                    skipped.push({ name: name, reason: meta.block_text || '当前无法学习（等级/觉醒限制）' });
-                    continue;
-                }
-                targets.push({ id, name, target: tgt, group });
-                raiseItems.push({
-                    id, name, group, isTp,
-                    from: 0, to: tgt, max, reqLevel,
-                    spCost, tpCost,
-                    costSp: isTp ? 0 : tgt * spCost,
-                    costTp: isTp ? tgt * (tpCost || 1) : 0
                 });
             }
         }
@@ -8040,10 +6466,7 @@
         }
 
         // 升级清单
-        const newLearnCount = plan.raiseOrder.filter(x => x.from === 0).length;
-        const u = sec('将学习/升级（' + plan.raiseItems.length + ' 项'
-            + (newLearnCount ? '，其中新学 ' + newLearnCount + ' 项' : '')
-            + '，消耗 SP ' + plan.costSp
+        const u = sec('将升级（' + plan.raiseItems.length + ' 项，消耗 SP ' + plan.costSp
             + (plan.costTp ? ' / TP ' + plan.costTp : '') + '）');
         if (!plan.raiseItems.length) {
             u.append(uiEl('div', 'dnf-cp-tip', '无'));
@@ -8336,6 +6759,719 @@
         }
     }
 
+    /* ============================================================
+     * 自动增幅（v5.99 整合）
+     * ------------------------------------------------------------
+     * 把原独立油猴脚本「DNF 自动增幅」并入本插件，复用：
+     *   - getGameStore / apiFetch / authHeaders（同一套 token 与接口）
+     *   - makeFloatingDraggable（同款拖动 + 位置记忆）
+     *   - showTip / log（统一提示与调试输出）
+     * 同时修掉独立脚本的三个高危点：
+     *   1. 停止后立刻重启会并行跑两套循环（运行代次 + timer/abort 清理）
+     *   2. 同名同等级装备取第一件（匹配不唯一就停止，不猜）
+     *   3. 保护券只数背包、不区分券种（保留计数，启动前明确提示）
+     * ============================================================ */
+    const AMP_LS_KEY = 'dnf_helper_amp_v1';
+    const AMP_PROTECT_IDS = [8326, 8325];
+    const AMP_MONO_ID = 3242;
+    const AMP_DEFAULT_INTERVAL = 1200;
+    const AMP_MIN_INTERVAL = 300;
+    const AMP_MAX_INTERVAL = 10000;
+    const AMP_MAX_LEVEL = 20;
+    const AMP_MAX_LOG = 60;
+    const AMP_POST_TIMEOUT_MS = 15000;
+
+    let ampPanelEl = null;
+    let ampLogEl = null;
+    let ampRunning = false;
+    let ampStopFlag = false;
+    let ampIdleWarned = false;
+    let ampModeWarned = false;
+    let ampRunGen = 0;
+    let ampTimer = null;
+    let ampAbort = null;
+    let ampCtx = null;
+    let ampState = ampLoadState();
+
+    function ampClampInt(v, def, min, max) {
+        const n = parseInt(v, 10);
+        if (!isFinite(n)) return def;
+        return Math.max(min, Math.min(max, n));
+    }
+    function ampDefaultState() {
+        return { target: 15, interval: AMP_DEFAULT_INTERVAL, pos: null, collapsed: false };
+    }
+    function ampLoadState() {
+        const s = ampDefaultState();
+        try {
+            const p = JSON.parse(localStorage.getItem(AMP_LS_KEY) || 'null');
+            if (p && typeof p === 'object') {
+                s.target = ampClampInt(p.target, s.target, 1, AMP_MAX_LEVEL);
+                s.interval = ampClampInt(p.interval, s.interval, AMP_MIN_INTERVAL, AMP_MAX_INTERVAL);
+                if (p.pos && Number.isFinite(p.pos.left) && Number.isFinite(p.pos.top)) {
+                    s.pos = { left: p.pos.left, top: p.pos.top };
+                }
+                s.collapsed = !!p.collapsed;
+            }
+        } catch (_) { }
+        return s;
+    }
+    function ampSaveState() {
+        try { localStorage.setItem(AMP_LS_KEY, JSON.stringify(ampState)); } catch (_) { }
+    }
+
+    function ampInjectStyles() {
+        if (document.getElementById('dnf-amp-style')) return;
+        const st = document.createElement('style');
+        st.id = 'dnf-amp-style';
+        st.textContent = `
+#dnf-amp-panel{position:fixed;z-index:1000002;width:286px;max-width:calc(100vw - 16px);display:flex;flex-direction:column;
+background:rgba(26,18,10,.97);border:1px solid #8a6a2f;border-radius:10px;color:#e8d9b0;
+font:12px/1.5 -apple-system,Segoe UI,Microsoft YaHei,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.6);
+overflow:hidden;box-sizing:border-box;max-height:calc(100vh - 16px)}
+#dnf-amp-panel .amp-head{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;
+background:linear-gradient(90deg,#3a2a12,#241a0c);border-bottom:1px solid #8a6a2f;cursor:move;user-select:none;flex:0 0 auto}
+#dnf-amp-panel .amp-title{font-weight:700;color:#ffd97a;letter-spacing:.5px}
+#dnf-amp-panel .amp-btns{display:flex;gap:5px}
+#dnf-amp-panel .amp-btns button{background:#4a3517;color:#ffd97a;border:1px solid #8a6a2f;border-radius:5px;
+min-width:22px;height:20px;cursor:pointer;font-size:11px;line-height:1;padding:0 5px}
+#dnf-amp-panel .amp-btns button:hover{background:#5c441f}
+#dnf-amp-panel .amp-body{padding:9px 10px;display:flex;flex-direction:column;gap:7px;min-height:0;
+overflow-y:auto;overscroll-behavior:contain}
+#dnf-amp-panel.amp-collapsed .amp-body{display:none}
+#dnf-amp-panel .amp-row{display:flex;align-items:center;gap:6px;min-width:0}
+#dnf-amp-panel .amp-label{color:#a8946a;flex:0 0 auto}
+#dnf-amp-panel .amp-gap{margin-left:4px}
+#dnf-amp-panel .amp-val{color:#fff;font-weight:700;flex:1;min-width:0}
+#dnf-amp-panel .amp-ellipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dnf-amp-panel .amp-meta{justify-content:space-between;color:#a8946a;font-size:11px}
+#dnf-amp-panel .amp-meta b{color:#7fe0c8;font-weight:700}
+#dnf-amp-panel .amp-input{background:#241a0c;color:#ffd97a;border:1px solid #8a6a2f;border-radius:5px;
+padding:4px 6px;font-size:12px;width:64px;box-sizing:border-box}
+#dnf-amp-panel .amp-input.amp-w{width:70px}
+#dnf-amp-panel .amp-actions{display:flex;gap:8px}
+#dnf-amp-panel .amp-btn{flex:1;background:#4a3517;color:#ffd97a;border:1px solid #8a6a2f;border-radius:6px;
+padding:6px 0;cursor:pointer;font-size:12px}
+#dnf-amp-panel .amp-btn:hover{background:#5c441f}
+#dnf-amp-panel .amp-btn:disabled{opacity:.4;cursor:not-allowed}
+#dnf-amp-panel .amp-primary{background:#7a5a1e;font-weight:700}
+#dnf-amp-panel .amp-primary:hover{background:#8f6c26}
+#dnf-amp-panel .amp-log{height:96px;overflow:auto;background:#171006;border:1px solid #3a2a12;border-radius:6px;
+padding:6px;font-size:11px;line-height:1.6;overscroll-behavior:contain}
+#dnf-amp-panel .amp-log div{word-break:break-all}
+#dnf-amp-panel .amp-ok{color:#7fe0c8}
+#dnf-amp-panel .amp-fail{color:#ffb454}
+#dnf-amp-panel .amp-err{color:#ff6b6b}
+#dnf-amp-panel .amp-info{color:#a8946a}
+#dnf-amp-panel .amp-tip{color:#a8946a;font-size:10.5px;line-height:1.5}
+`;
+        document.head.appendChild(st);
+    }
+
+    function ampLog(msg, cls) {
+        log('[增幅]', msg);
+        if (!ampLogEl) return;
+        const d = document.createElement('div');
+        d.className = cls || 'amp-info';
+        const t = new Date();
+        const hh = String(t.getHours()).padStart(2, '0');
+        const mm = String(t.getMinutes()).padStart(2, '0');
+        const ss = String(t.getSeconds()).padStart(2, '0');
+        d.textContent = hh + ':' + mm + ':' + ss + ' ' + msg;
+        ampLogEl.appendChild(d);
+        while (ampLogEl.children.length > AMP_MAX_LOG) ampLogEl.removeChild(ampLogEl.firstChild);
+        ampLogEl.scrollTop = ampLogEl.scrollHeight;
+    }
+
+    function ampRenderStatus(panel, counts) {
+        if (!ampPanelEl || !ampPanelEl.isConnected) return;
+        const q = (id) => ampPanelEl.querySelector('#' + id);
+        const nameEl = q('amp-name'), levelEl = q('amp-level'), flagEl = q('amp-protect-flag');
+        if (nameEl) nameEl.textContent = panel && panel.name ? panel.name : '—';
+        if (levelEl) levelEl.textContent = panel && panel.level != null ? '+' + panel.level : '—';
+        if (flagEl) {
+            flagEl.textContent = 'API 强制';
+            flagEl.title = '脚本调用接口时固定 use_protection:true，不读取页面勾选状态';
+        }
+        if (counts) {
+            const p = q('amp-protect'), m = q('amp-mono'), g = q('amp-gold');
+            if (p) p.textContent = counts.protect == null ? '—' : counts.protect;
+            if (m) m.textContent = counts.mono == null ? '—' : counts.mono;
+            if (g) g.textContent = counts.gold == null ? '—' : counts.gold;
+        }
+    }
+
+    function ampUpdateButtons() {
+        if (!ampPanelEl || !ampPanelEl.isConnected) return;
+        const s = ampPanelEl.querySelector('#amp-start');
+        const t = ampPanelEl.querySelector('#amp-stop');
+        if (s) s.disabled = ampRunning;
+        if (t) t.disabled = !ampRunning;
+    }
+
+    function ampBuildPanel() {
+        if (ampPanelEl && ampPanelEl.isConnected) return ampPanelEl;
+        ampInjectStyles();
+        const panel = document.createElement('div');
+        panel.id = 'dnf-amp-panel';
+        panel.innerHTML =
+            '<div class="amp-head">' +
+            '  <span class="amp-title">自动增幅</span>' +
+            '  <span class="amp-btns">' +
+            '    <button type="button" data-amp="refresh" title="重新读取页面状态与持有量">⟳</button>' +
+            '    <button type="button" data-amp="fold" title="折叠/展开">–</button>' +
+            '    <button type="button" data-amp="close" title="关闭并停止">×</button>' +
+            '  </span>' +
+            '</div>' +
+            '<div class="amp-body">' +
+            '  <div class="amp-row"><span class="amp-label">装备</span><span id="amp-name" class="amp-val amp-ellipsis">—</span></div>' +
+            '  <div class="amp-row amp-meta">' +
+            '    <span>当前 <b id="amp-level">—</b></span>' +
+            '    <span>保护 <b id="amp-protect-flag">—</b></span>' +
+            '    <span>券 <b id="amp-protect">—</b></span>' +
+            '  </div>' +
+            '  <div class="amp-row amp-meta">' +
+            '    <span>结晶 <b id="amp-mono">—</b></span>' +
+            '    <span>金币 <b id="amp-gold">—</b></span>' +
+            '  </div>' +
+            '  <div class="amp-row">' +
+            '    <span class="amp-label">目标 +</span><input id="amp-target" type="number" min="1" max="20" class="amp-input" />' +
+            '    <span class="amp-label amp-gap">间隔</span><input id="amp-interval" type="number" min="300" step="100" class="amp-input amp-w" />' +
+            '  </div>' +
+            '  <div class="amp-row amp-actions">' +
+            '    <button type="button" id="amp-start" class="amp-btn amp-primary">开始增幅</button>' +
+            '    <button type="button" id="amp-stop" class="amp-btn" disabled>停止</button>' +
+            '  </div>' +
+            '  <div id="amp-log" class="amp-log"></div>' +
+            '  <div class="amp-tip">跟随当前打造/增幅页面；脚本通过接口强制使用保护券（券数只统计背包），不使用增幅券。到目标等级、粉碎、无券、材料/金币不足或手动停止即退出。关闭本面板会立即停止。</div>' +
+            '</div>';
+        document.body.appendChild(panel);
+        ampPanelEl = panel;
+        ampLogEl = panel.querySelector('#amp-log');
+
+        const stopScrollChain = (e) => { e.stopPropagation(); };
+        panel.addEventListener('wheel', stopScrollChain, { passive: true });
+        panel.addEventListener('touchmove', stopScrollChain, { passive: true });
+
+        const head = panel.querySelector('.amp-head');
+        makeFloatingDraggable(panel, head, 'amp',
+            ampState.pos || { left: Math.max(8, innerWidth - 300), top: 70 },
+            (pos) => {
+                ampState.pos = { left: pos.left, top: pos.top };
+                ampSaveState();
+            });
+
+        const targetInput = panel.querySelector('#amp-target');
+        const intervalInput = panel.querySelector('#amp-interval');
+        targetInput.value = ampState.target;
+        intervalInput.value = ampState.interval;
+
+        panel.querySelector('[data-amp="refresh"]').addEventListener('click', (e) => {
+            e.stopPropagation();
+            ampRefreshAll(true);
+        });
+        panel.querySelector('[data-amp="fold"]').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const collapsed = !panel.classList.contains('amp-collapsed');
+            panel.classList.toggle('amp-collapsed', collapsed);
+            ampState.collapsed = collapsed;
+            ampSaveState();
+            e.currentTarget.textContent = collapsed ? '+' : '–';
+        });
+        panel.querySelector('[data-amp="close"]').addEventListener('click', (e) => {
+            e.stopPropagation();
+            ampClosePanel();
+        });
+        targetInput.addEventListener('change', () => {
+            ampState.target = ampClampInt(targetInput.value, ampState.target, 1, AMP_MAX_LEVEL);
+            targetInput.value = ampState.target;
+            ampSaveState();
+        });
+        intervalInput.addEventListener('change', () => {
+            ampState.interval = ampClampInt(intervalInput.value, ampState.interval, AMP_MIN_INTERVAL, AMP_MAX_INTERVAL);
+            intervalInput.value = ampState.interval;
+            if (ampCtx) ampCtx.interval = ampState.interval;
+            ampSaveState();
+        });
+        panel.querySelector('#amp-start').addEventListener('click', (e) => {
+            e.stopPropagation();
+            ampStart();
+        });
+        panel.querySelector('#amp-stop').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (ampRunning) ampStop(true, '已手动停止', 'amp-info');
+        });
+
+        panel.classList.toggle('amp-collapsed', !!ampState.collapsed);
+        panel.querySelector('[data-amp="fold"]').textContent = ampState.collapsed ? '+' : '–';
+        ampUpdateButtons();
+        ampRenderStatus(readAmpPanel());
+        return panel;
+    }
+
+    function ampClosePanel() {
+        ampClearRuntime();
+        if (ampPanelEl) ampPanelEl.remove();
+        ampPanelEl = null;
+        ampLogEl = null;
+    }
+
+    function ampTogglePanel() {
+        if (ampPanelEl && ampPanelEl.isConnected) { ampClosePanel(); return; }
+        ampBuildPanel();
+        ampRefreshAll(false);
+    }
+
+    function ampClearRuntime() {
+        ampStopFlag = true;
+        ampRunGen++;
+        ampRunning = false;
+        clearTimeout(ampTimer);
+        ampTimer = null;
+        if (ampAbort) { try { ampAbort.abort(); } catch (_) { } ampAbort = null; }
+        ampCtx = null;
+        ampIdleWarned = false;
+        ampModeWarned = false;
+        ampUpdateButtons();
+    }
+
+    function ampStop(manual, reason, cls) {
+        ampClearRuntime();
+        if (reason) ampLog(reason, cls || (manual ? 'amp-info' : 'amp-err'));
+        if (manual) showTip('自动增幅已停止');
+    }
+
+    /** 读取并粗判 dnf_idle_token（游戏登录后写入 localStorage）；非 JWT 时返回 unknown */
+    function ampTokenStatus() {
+        const token = getToken();
+        if (!token) return 'missing';
+        const parts = String(token).split('.');
+        if (parts.length !== 3) return 'unknown';
+        try {
+            let b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            const payload = JSON.parse(atob(b64));
+            if (payload && payload.exp) return Number(payload.exp) * 1000 <= Date.now() ? 'expired' : 'ok';
+        } catch (_) { }
+        return 'unknown';
+    }
+
+    function ampAuthExpired(status, error) {
+        return status === 401 || status === 403
+            || /未登录|登录凭据|token|401|403/i.test(String(error || ''));
+    }
+
+    function ampCharId() {
+        const store = getGameStore();
+        if (store) {
+            if (store.charId && store.charId.value) return String(store.charId.value);
+            if (store.character && store.character.value && store.character.value.id) {
+                return String(store.character.value.id);
+            }
+        }
+        const m = (location.hash || '').match(/game\/(\d+)/);
+        return m ? m[1] : null;
+    }
+
+    function ampStoreGold() {
+        const store = getGameStore();
+        const c = store && store.character ? store.character.value : null;
+        const g = c ? Number(c.gold) : NaN;
+        return isFinite(g) ? g : null;
+    }
+
+    function ampCountItem(list, ids) {
+        let total = 0;
+        (list || []).forEach((it) => {
+            if (it && ids.indexOf(Number(it.item_id)) >= 0) total += Number(it.count) || 0;
+        });
+        return total;
+    }
+
+    function readAmpPanel() {
+        const modal = document.querySelector('.craft-modal');
+        if (!modal) return null;
+        const text = (modal.innerText || '').trim();
+        if (!text) return null;
+        const m = text.match(/当前增幅(?:等级)?\s*[+＋:：（(]?\s*(\d+)/);
+        const level = m ? parseInt(m[1], 10) : null;
+        const nameEl = modal.querySelector('.craft-slot-name');
+        let name = nameEl ? (nameEl.innerText || '').trim() : '';
+        name = name.split(/\s+\+\s*\d+/)[0].trim();
+        const ampMode = /当前增幅/.test(text);
+        return { modal: modal, name: name, level: level, ampMode: ampMode, text: text };
+    }
+
+    function ampSelectedInstanceId(store) {
+        if (!store) return 0;
+        const keys = ['craftItem', 'craftInstance', 'craftEquipment', 'craftTarget', 'selectedCraftItem', 'selectedCraftInstance'];
+        for (const k of keys) {
+            try {
+                const ref = store[k];
+                const v = ref && typeof ref === 'object' && 'value' in ref ? ref.value : ref;
+                if (v && Number(v.instance_id) > 0) return Number(v.instance_id);
+            } catch (_) { }
+        }
+        return 0;
+    }
+
+    function ampNativeAutoActive(panel) {
+        if (!panel) return false;
+        if (/停止自动增幅|自动增幅中|自动增幅进行中/.test(panel.text || '')) return true;
+        const modal = panel.modal;
+        if (!modal) return false;
+        const marks = modal.querySelectorAll('input[type="checkbox"]:checked, [aria-checked="true"], .is-active, .active');
+        for (const el of marks) {
+            const row = el.closest('label') || el.parentElement;
+            if (row && /自动增幅/.test(row.textContent || '')) return true;
+        }
+        return false;
+    }
+
+    async function ampGetAbs(url) {
+        try {
+            const res = await apiFetch(url, { headers: authHeaders() });
+            let data = null;
+            try { data = await res.json(); } catch (_) { }
+            if (!res.ok) {
+                const msg = (data && (data.error || data.message)) || ('请求失败（HTTP ' + res.status + '）');
+                return { ok: false, status: res.status, error: msg };
+            }
+            return { ok: true, status: res.status, data: data };
+        } catch (e) {
+            return {
+                ok: false,
+                status: 0,
+                error: e && e.name === 'AbortError' ? '请求超时' : '网络连接失败'
+            };
+        }
+    }
+
+    async function ampLoadPool(cid) {
+        const [eq, inv, ch] = await Promise.all([
+            ampGetAbs('/api/characters/' + cid + '/equipped'),
+            ampGetAbs('/api/characters/' + cid + '/inventory'),
+            ampGetAbs('/api/characters/' + cid)
+        ]);
+        if (!eq.ok) return { ok: false, status: eq.status, error: '读取装备失败：' + eq.error };
+        if (!inv.ok) return { ok: false, status: inv.status, error: '读取背包失败：' + inv.error };
+        const eqList = (eq.data && eq.data.equipped) || [];
+        const invList = (inv.data && inv.data.inventory) || [];
+        const pool = eqList.concat(invList.filter(it => it && it.kind === 'equipment'));
+        const gold = ch.ok && ch.data && ch.data.character && ch.data.character.gold != null
+            ? ch.data.character.gold : ampStoreGold();
+        return {
+            ok: true,
+            pool: pool,
+            protect: ampCountItem(invList, AMP_PROTECT_IDS),
+            mono: ampCountItem(invList, [AMP_MONO_ID]),
+            gold: gold
+        };
+    }
+
+    function ampMatchEquip(pool, name, level) {
+        const exact = (pool || []).filter(e => e && String(e.name || '').trim() === name);
+        const byLevel = exact.filter(e => Number(e.amplify_level) === level);
+        return byLevel.length ? byLevel : exact;
+    }
+
+    async function ampRefreshAll(manual) {
+        const cid = ampCharId();
+        if (!cid) {
+            if (manual) ampLog('请先进入一个角色页面（地址 #/game/<id>）', 'amp-err');
+            return;
+        }
+        const panel = readAmpPanel();
+        ampRenderStatus(panel);
+        const inv = await ampGetAbs('/api/characters/' + cid + '/inventory');
+        if (!inv.ok) {
+            if (manual) {
+                ampLog(ampAuthExpired(inv.status, inv.error)
+                    ? '登录凭据已过期，请重新登录游戏后再刷新（dnf_idle_token）'
+                    : '读取背包失败：' + inv.error, 'amp-err');
+            }
+            return;
+        }
+        const list = (inv.data && inv.data.inventory) || [];
+        const counts = {
+            protect: ampCountItem(list, AMP_PROTECT_IDS),
+            mono: ampCountItem(list, [AMP_MONO_ID]),
+            gold: ampStoreGold()
+        };
+        if (counts.gold == null) {
+            const ch = await ampGetAbs('/api/characters/' + cid);
+            if (ch.ok && ch.data && ch.data.character) counts.gold = ch.data.character.gold;
+        }
+        ampRenderStatus(panel, counts);
+        if (manual) {
+            ampLog('已刷新：保护券 ' + counts.protect + ' 张，矛盾结晶 ' + counts.mono + ' 个', 'amp-info');
+        }
+    }
+
+    function ampSchedule(gen, delay) {
+        if (gen !== ampRunGen || ampStopFlag) return;
+        clearTimeout(ampTimer);
+        ampTimer = setTimeout(() => {
+            ampTimer = null;
+            if (gen !== ampRunGen || ampStopFlag) return;
+            ampRound(gen).catch((err) => {
+                if (gen === ampRunGen) ampStop(false, '运行异常：' + (err && err.message ? err.message : err));
+            });
+        }, Math.max(AMP_MIN_INTERVAL, Number(delay) || AMP_DEFAULT_INTERVAL));
+    }
+
+    async function ampResolveTarget(gen) {
+        const ctx = ampCtx;
+        if (!ctx || gen !== ampRunGen) return false;
+        const pool = await ampLoadPool(ctx.cid);
+        if (gen !== ampRunGen) return false;
+        if (!pool.ok) {
+            ampStop(false, ampAuthExpired(pool.status, pool.error)
+                ? '登录凭据已过期，请重新登录游戏后再开始（dnf_idle_token）'
+                : pool.error);
+            return false;
+        }
+        ampRenderStatus(readAmpPanel(), { protect: pool.protect, mono: pool.mono, gold: pool.gold });
+        if (pool.protect <= 0) { ampStop(false, '无增幅保护券，已停止（避免装备粉碎）'); return false; }
+        if (pool.mono <= 0) { ampStop(false, '矛盾结晶不足，已停止'); return false; }
+        if (pool.gold != null && Number(pool.gold) <= 0) { ampStop(false, '金币不足，已停止'); return false; }
+
+        if (ctx.instanceId > 0) {
+            const hit = pool.pool.find(e => Number(e.instance_id) === Number(ctx.instanceId));
+            // 只有名字也对得上才信任 store 里的实例编号，避免拿到详情弹窗等其它物品
+            if (hit && String(hit.name || '').trim() === ctx.name) {
+                if (hit.locked) { ampStop(false, '该装备已锁定，请先解锁'); return false; }
+                if (Number(hit.amplify_level) !== ctx.level) {
+                    ampLog('接口等级 +' + hit.amplify_level + ' 与页面 +' + ctx.level + ' 不一致，以页面为准继续', 'amp-info');
+                }
+                return true;
+            }
+            ampLog('页面选中装备未在接口池中唯一确认，降级为名称+等级匹配', 'amp-info');
+            ctx.instanceId = 0;
+        }
+
+        const hits = ampMatchEquip(pool.pool, ctx.name, ctx.level);
+        if (!hits.length) {
+            ampStop(false, '未在身上/背包找到装备「' + ctx.name + '」，请核对选中装备');
+            return false;
+        }
+        if (hits.length > 1) {
+            ampStop(false, '同名装备 ' + hits.length + ' 件且无法唯一确定，已停止（避免增幅错装备）');
+            return false;
+        }
+        const eq = hits[0];
+        if (eq.locked) { ampStop(false, '该装备已锁定，请先解锁'); return false; }
+        ctx.instanceId = Number(eq.instance_id) || 0;
+        if (!(ctx.instanceId > 0)) { ampStop(false, '装备实例编号异常，已停止'); return false; }
+        return true;
+    }
+
+    async function ampPost(cid, body) {
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        ampAbort = ctrl;
+        const timer = setTimeout(() => { try { ctrl && ctrl.abort(); } catch (_) { } }, AMP_POST_TIMEOUT_MS);
+        try {
+            const res = await fetch('/api/characters/' + cid + '/amplify', {
+                method: 'POST',
+                headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+                body: JSON.stringify(body),
+                signal: ctrl ? ctrl.signal : undefined
+            });
+            let data = null;
+            try { data = await res.json(); } catch (_) { }
+            return { ok: res.ok, status: res.status, data: data };
+        } catch (e) {
+            return {
+                ok: false,
+                status: 0,
+                data: null,
+                error: e && e.name === 'AbortError' ? '请求超时' : '网络连接失败'
+            };
+        } finally {
+            clearTimeout(timer);
+            if (ampAbort === ctrl) ampAbort = null;
+        }
+    }
+
+    async function ampRound(gen) {
+        if (gen !== ampRunGen || ampStopFlag) return;
+        const ctx = ampCtx;
+        if (!ctx) return;
+
+        const panel = readAmpPanel();
+        if (!panel) {
+            if (!ampIdleWarned) {
+                ampLog('打造页面已关闭，待机等待…', 'amp-info');
+                ampIdleWarned = true;
+            }
+            ampSchedule(gen, ctx.interval);
+            return;
+        }
+        ampIdleWarned = false;
+        ampRenderStatus(panel);
+        if (!panel.ampMode) {
+            if (!ampModeWarned) {
+                ampLog('已离开增幅页签，等待切回…', 'amp-fail');
+                ampModeWarned = true;
+            }
+            ampSchedule(gen, ctx.interval);
+            return;
+        }
+        ampModeWarned = false;
+        if (!panel.name) { ampStop(false, '未识别到选中装备'); return; }
+        if (panel.level == null) { ampStop(false, '未识别到当前增幅等级（页面文案可能已更新）'); return; }
+        if (String(ampCharId()) !== ctx.cid) { ampStop(false, '角色已切换，自动增幅已停止'); return; }
+        if (panel.name !== ctx.name) {
+            ampStop(false, '选中装备已变为「' + panel.name + '」，请重新开始');
+            return;
+        }
+        // 页面可能还没刷新：本地记录只增不减，避免接口已经到目标后继续发请求
+        if (panel.level >= ctx.currentLevel) ctx.currentLevel = panel.level;
+        const effectiveLevel = Math.max(panel.level, ctx.currentLevel);
+        ctx.level = effectiveLevel;
+        if (effectiveLevel >= ctx.target) { ampStop(false, '已达目标 +' + effectiveLevel, 'amp-ok'); return; }
+
+        // 只读背包刷新持有量；装备实例已缓存，不再重复拉 equipped
+        const inv = await ampGetAbs('/api/characters/' + ctx.cid + '/inventory');
+        if (gen !== ampRunGen) return;
+        if (!inv.ok) {
+            if (ampAuthExpired(inv.status, inv.error)) {
+                ampStop(false, '登录凭据已过期，请重新登录游戏后再开始（dnf_idle_token）');
+                return;
+            }
+            ampLog('读取背包失败：' + inv.error + '，本轮跳过', 'amp-fail');
+            ampSchedule(gen, ctx.interval);
+            return;
+        }
+        const invList = (inv.data && inv.data.inventory) || [];
+        const counts = {
+            protect: ampCountItem(invList, AMP_PROTECT_IDS),
+            mono: ampCountItem(invList, [AMP_MONO_ID]),
+            gold: ampStoreGold()
+        };
+        ampRenderStatus(panel, counts);
+        if (!(ctx.instanceId > 0)) {
+            const ok = await ampResolveTarget(gen);
+            if (!ok || gen !== ampRunGen) return;
+        }
+        if (counts.protect <= 0) { ampStop(false, '无增幅保护券，已停止（避免装备粉碎）'); return; }
+        if (counts.mono <= 0) { ampStop(false, '矛盾结晶不足，已停止'); return; }
+        if (counts.gold != null && Number(counts.gold) <= 0) { ampStop(false, '金币不足，已停止'); return; }
+
+        const res = await ampPost(ctx.cid, {
+            instance_id: Number(ctx.instanceId),
+            use_protection: true,
+            ticket_item_id: 0
+        });
+        if (gen !== ampRunGen) return;
+        if (!res.ok) {
+            if (res.status === 401 || res.status === 403) {
+                ampStop(false, '登录凭据已过期，请重新登录游戏后再开始（dnf_idle_token）');
+            } else if (res.status === 0) {
+                ampStop(false, '增幅请求' + (res.error || '失败') + '，已停止。请回到游戏确认本次是否已经生效。');
+            } else {
+                const msg = (res.data && (res.data.error || res.data.message)) || ('请求失败（HTTP ' + res.status + '）');
+                ampStop(false, '增幅中止：' + msg);
+            }
+            return;
+        }
+
+        const b = res.data || {};
+        const hasOutcome = b.outcome != null || b.success != null;
+        if (b.amplify_level == null && !hasOutcome && !b.destroyed) {
+            ampStop(false, '增幅接口未返回等级/结果，已停止（请回游戏确认本次是否生效）');
+            return;
+        }
+        const upgraded = b.outcome === 'upgrade' || b.success === true;
+        let newLevel = b.amplify_level != null ? Number(b.amplify_level)
+            : (upgraded ? Number(effectiveLevel) + 1 : Number(effectiveLevel));
+        if (!isFinite(newLevel)) newLevel = effectiveLevel;
+        ctx.currentLevel = newLevel;
+
+        if (b.destroyed) { ampStop(false, '增幅失败，装备已粉碎！'); return; }
+        if (b.mode === 'ticket') {
+            ampLog((b.success ? '增幅券生效！' : '增幅券失败') + ' 当前 +' + newLevel,
+                b.success ? 'amp-ok' : 'amp-fail');
+        } else if (b.outcome === 'upgrade' || b.success === true) {
+            ampLog('增幅成功！当前 +' + newLevel, 'amp-ok');
+        } else {
+            ampLog('增幅失败（' + (b.outcome || '未变化') + '），当前 +' + newLevel, 'amp-fail');
+        }
+
+        if (newLevel >= ctx.target) { ampStop(false, '已达目标 +' + newLevel, 'amp-ok'); return; }
+        ampSchedule(gen, ctx.interval);
+    }
+
+    function ampStart() {
+        if (ampRunning) return;
+        if (!ampPanelEl || !ampPanelEl.isConnected) return;
+        const cid = ampCharId();
+        if (!cid) { ampLog('请先进入一个角色页面（地址 #/game/<id>）', 'amp-err'); return; }
+        const tokenStatus = ampTokenStatus();
+        if (tokenStatus === 'missing' || tokenStatus === 'expired') {
+            ampLog('登录凭据已过期或缺失，请重新登录游戏后再开始（dnf_idle_token）', 'amp-err');
+            return;
+        }
+        const panel = readAmpPanel();
+        if (!panel) { ampLog('请先在游戏里打开打造/增幅页面', 'amp-err'); return; }
+        if (!panel.ampMode) { ampLog('当前不是「增幅」页签，请切换到增幅', 'amp-err'); return; }
+        if (!panel.name) { ampLog('未识别到选中装备，请在打造页面点选装备', 'amp-err'); return; }
+        if (panel.level == null) { ampLog('未识别到当前增幅等级（页面文案可能已更新）', 'amp-err'); return; }
+
+        const target = ampClampInt(ampPanelEl.querySelector('#amp-target').value, ampState.target, 1, AMP_MAX_LEVEL);
+        const interval = ampClampInt(ampPanelEl.querySelector('#amp-interval').value, ampState.interval, AMP_MIN_INTERVAL, AMP_MAX_INTERVAL);
+        ampState.target = target;
+        ampState.interval = interval;
+        ampSaveState();
+        ampPanelEl.querySelector('#amp-target').value = target;
+        ampPanelEl.querySelector('#amp-interval').value = interval;
+
+        if (panel.level >= target) {
+            ampLog('当前 +' + panel.level + ' 已达目标 +' + target, 'amp-ok');
+            return;
+        }
+        if (ampNativeAutoActive(panel)) {
+            if (!window.confirm('检测到游戏原生「自动增幅」可能正在运行。\n同时运行会导致等级跳变和装备匹配错误。\n仍要启动插件增幅吗？')) {
+                ampLog('已取消：请先停止游戏原生自动增幅', 'amp-info');
+                return;
+            }
+        }
+
+        ampRunGen++;
+        const gen = ampRunGen;
+        ampStopFlag = false;
+        ampCtx = {
+            cid: String(cid),
+            name: panel.name,
+            level: panel.level,
+            target: target,
+            interval: interval,
+            currentLevel: panel.level,
+            instanceId: ampSelectedInstanceId(getGameStore())
+        };
+        ampRunning = true;
+        ampUpdateButtons();
+        ampLog('开始跟随增幅：' + panel.name + '  +' + panel.level + ' → 目标 +' + target + '（强制保护券）', 'amp-info');
+        showTip('自动增幅已开始：' + panel.name + ' → +' + target);
+
+        ampResolveTarget(gen).then((ok) => {
+            if (!ok || gen !== ampRunGen) return;
+            ampSchedule(gen, 300);
+        }).catch((err) => {
+            if (gen === ampRunGen) ampStop(false, '初始化失败：' + (err && err.message ? err.message : err));
+        });
+    }
+
+    function initAutoAmplify() {
+        if (window.__dnfAmpInit599) return;
+        window.__dnfAmpInit599 = true;
+        ampInjectStyles();
+        setInterval(() => {
+            if (!ampPanelEl || !ampPanelEl.isConnected || ampRunning) return;
+            ampRenderStatus(readAmpPanel());
+        }, 1000);
+    }
+
     function start() {
         // 防止脚本被重复注入（Tampermonkey 更新 / SPA 重载）后出现多套定时器
         if (window.__dnfHelperStarted) return;
@@ -8379,6 +7515,8 @@
         initDecomposeGainToast();
         // v5.95：旁路读取「立即处理」响应，弹窗展示出售金币与分解产物
         initFilterGainPopup();
+        // v5.99：自动增幅（HUD「增」按钮打开面板，原独立油猴脚本并入）
+        initAutoAmplify();
 
         // 1. 扫描分层（v5.90：统一走模块级 runScans / runLightScans，不再本地重复定义）
         // DOM 变化去抖：合并为一轮轻量扫描
