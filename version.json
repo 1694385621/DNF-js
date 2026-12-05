@@ -1,1 +1,1 @@
-{"version":"6.11","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"自动增幅按钮改为直接内嵌在游戏打造弹窗原生增幅按钮旁，不再弹独立悬浮窗；保留目标 +N、单点验证、停止时消耗清单。"}
+{"version":"6.11","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"自动增幅按钮直接内嵌在游戏打造弹窗原生增幅按钮旁，不再弹独立悬浮窗；目标 +N 到点停止；无保护券自动购买 10 张青铜增幅保护券并回读确认；停止时输出本次金币/结晶/保护券消耗清单。"}
