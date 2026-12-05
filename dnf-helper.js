@@ -1,8 +1,8 @@
 ﻿// ==UserScript==
 // @name         DNF挂机助手
 // @namespace    http://tampermonkey.net/
-// @version      6.13
-// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券低于10自动补到10后继续；新增模块开关；改用原生增幅按钮执行并实时刷新等级）
+// @version      6.14
+// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券低于10自动补到10后继续；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮）
 // @author       You
 // @match        *://shileshihu.cn/*
 // @match        *://www.shileshihu.cn/*
@@ -265,7 +265,7 @@
     };
 
     /** 脚本版本（正文统一引用，升级只需改这里 + @version 元数据） */
-    const VERSION = '6.13';
+    const VERSION = '6.14';
 
     /**
      * 游戏接口 GET 统一超时（v5.90）
@@ -1505,14 +1505,6 @@
         applyHover(atlasBtn);
         atlasBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleEquipAtlas(); });
 
-        // v6.09：自动增幅入口（原独立油猴脚本并入，面板内完成识别/开始/停止）
-        const ampBtn = document.createElement('span');
-        ampBtn.title = '自动增幅（跟随打造/增幅页面）';
-        ampBtn._colorStyle = 'color:#ffb84d';
-        ampBtn.style.cssText = btnBase + ampBtn._colorStyle + ';font-size:11px;font-weight:700';
-        ampBtn.textContent = '增';
-        applyHover(ampBtn);
-        ampBtn.addEventListener('click', (e) => { e.stopPropagation(); ampTogglePanel(); });
         // 重置按钮
         const resetBtn = document.createElement('span');
         resetBtn.title = '点击重置统计';
@@ -1549,7 +1541,6 @@
         applyHover(toggleSpan);
         rightGroup.appendChild(logBtn);
         rightGroup.appendChild(atlasBtn);
-        rightGroup.appendChild(ampBtn);
         rightGroup.appendChild(resetBtn);
         rightGroup.appendChild(gearBtn);
         rightGroup.appendChild(toggleSpan);
@@ -1562,9 +1553,9 @@
             hudEl.dataset.hudCollapsed = hudCollapsed ? '1' : '0';
             toggleSpan.textContent = hudCollapsed ? '+' : '—';
             // 折叠时隐藏其余按钮（只留「+」），展开时恢复
-            [logBtn, atlasBtn, ampBtn, resetBtn, gearBtn, toggleSpan].forEach((el, i) => {
+            [logBtn, atlasBtn, resetBtn, gearBtn, toggleSpan].forEach((el, i) => {
                 el.style.cssText = btnBase + (el._colorStyle || '') +
-                    (hudCollapsed && i < 5 ? ';display:none !important' : '');
+                    (hudCollapsed && i < 4 ? ';display:none !important' : '');
             });
             hudEl.style.minWidth = '0';
             hudEl.style.padding = '0';
@@ -8712,12 +8703,6 @@ padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowra
         ampLogEl = null;
     }
 
-    function ampTogglePanel() {
-        if (!CONFIG.autoAmplify) { showTip('自动增幅模块已在设置中关闭'); return; }
-        const panel = ampEnsureInline();
-        if (!panel) { showTip('请先打开打造/增幅页面'); return; }
-        try { panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_) { }
-    }
     function ampClearRuntime() {
         ampStopFlag = true;
         ampRunGen++;
@@ -8733,6 +8718,8 @@ padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowra
 
     function ampStop(manual, reason, cls) {
         const ctx = ampCtx;
+        // 停止前用控制器里的最新等级刷新一次面板，避免页面 DOM 滞后时显示旧等级
+        if (ctx && ctx.currentLevel != null) ampRenderStatus(readAmpPanel());
         ampClearRuntime();
         if (reason) ampLog(reason, cls || (manual ? 'amp-info' : 'amp-err'));
         if (manual) showTip('自动增幅已停止');
@@ -9056,6 +9043,61 @@ padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowra
             } catch (_) { }
         }
         return 0;
+    }
+
+    /** API 增幅后，把新等级同步进游戏 store 和打造弹窗文本，尽量让页面实时变化 */
+    async function ampSyncCraftLevel(ctx, newLevel, oldLevel) {
+        const store = getGameStore();
+        if (store) {
+            try { if (typeof store.loadInventory === 'function') await store.loadInventory(); } catch (_) { }
+            const seen = new Set();
+            const update = (o, depth) => {
+                if (!o || typeof o !== 'object' || depth > 4 || seen.has(o)) return;
+                seen.add(o);
+                try {
+                    if (ctx.instanceId > 0 && Number(o.instance_id) === Number(ctx.instanceId)) {
+                        o.amplify_level = newLevel;
+                    }
+                } catch (_) { }
+                let keys = [];
+                try { keys = Object.keys(o); } catch (_) { return; }
+                for (const k of keys) {
+                    let v;
+                    try { v = o[k]; } catch (_) { continue; }
+                    if (v && typeof v === 'object') update(v, depth + 1);
+                }
+            };
+            let keys = [];
+            try { keys = Object.keys(store); } catch (_) { }
+            for (const k of keys) {
+                try {
+                    const ref = store[k];
+                    const v = ref && typeof ref === 'object' && 'value' in ref ? ref.value : ref;
+                    update(v, 0);
+                } catch (_) { }
+            }
+        }
+        ampPatchCraftDom(oldLevel, newLevel);
+    }
+
+    function ampPatchCraftDom(oldLevel, newLevel) {
+        const modal = document.querySelector('.craft-modal');
+        if (!modal) return;
+        const oldNum = Number(oldLevel);
+        const newNum = Number(newLevel);
+        if (!isFinite(oldNum) || !isFinite(newNum)) return;
+        const oldRe = new RegExp('\\+\\s*' + oldNum + '\\b', 'g');
+        const walker = document.createTreeWalker(modal, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+            let t = node.nodeValue;
+            if (!t) continue;
+            if (oldNum !== newNum) t = t.replace(oldRe, '+' + newNum);
+            if (/目标\s*[+＋]\s*\d+/.test(t)) {
+                t = t.replace(/目标\s*[+＋]\s*\d+/, '目标 +' + (newNum + 1));
+            }
+            node.nodeValue = t;
+        }
     }
 
     function ampNativeAutoActive(panel) {
@@ -9414,7 +9456,15 @@ padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowra
         if (!isFinite(newLevel)) newLevel = effectiveLevel;
         ctx.currentLevel = newLevel;
 
-        if (b.destroyed) { ampStop(false, '增幅失败，装备已粉碎！'); return; }
+        if (b.destroyed) {
+            ampRenderStatus(readAmpPanel());
+            ampStop(false, '增幅失败，装备已粉碎！');
+            return;
+        }
+        // 接口增幅不会自动刷新游戏 Vue 页面：主动同步 store 和打造弹窗文本
+        await ampSyncCraftLevel(ctx, newLevel, panel.level);
+        if (gen !== ampRunGen) return;
+        ampRenderStatus(readAmpPanel());
         if (b.mode === 'ticket') {
             ampLog((b.success ? '增幅券生效！' : '增幅券失败') + ' 当前 +' + newLevel,
                 b.success ? 'amp-ok' : 'amp-fail');
@@ -9473,14 +9523,14 @@ padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowra
             target: target,
             interval: interval,
             currentLevel: panel.level,
-            native: true,
+            native: false,
             instanceId: ampSelectedInstanceId(getGameStore())
         };
         ampRunning = true;
         const consumeEl = ampPanelEl.querySelector('#amp-consume');
         if (consumeEl) consumeEl.textContent = '本次消耗：进行中…';
         ampUpdateButtons();
-        ampLog('开始跟随增幅：' + panel.name + '  +' + panel.level + ' → 目标 +' + target + '（原生按钮 + 保护券）', 'amp-info');
+        ampLog('开始跟随增幅：' + panel.name + '  +' + panel.level + ' → 目标 +' + target + '（增幅接口 + 保护券）', 'amp-info');
         showTip('自动增幅已开始：' + panel.name + ' → +' + target);
 
         ampResolveTarget(gen).then((ok) => {
