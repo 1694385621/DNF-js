@@ -1,1 +1,1 @@
-{"version":"6.08","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"详情按钮范围修正：背包所有子页（装备、材料、消耗品等）统一注入「存仓」与「分解」，锁定装备的分解仍置灰；「上架拍卖」只在游戏原生详情没有该按钮时才补，避免重复。材料/消耗品保留数量选择+存仓+上架拍卖。其余同 6.07：装备打造全局重排、装备拥有数量角标。"}
+{"version":"5.99","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"整合自动增幅：HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；增加停止重启并发防护、同名装备唯一匹配、材料预检和登录凭据过期提示。"}
