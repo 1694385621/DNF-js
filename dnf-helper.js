@@ -8710,6 +8710,23 @@ height:30px;min-width:32px;cursor:pointer;font-size:14px;line-height:1}
         };
     }
 
+    /** 无保护券时自动购买 10 张青铜增幅保护券（8325），购买后回读背包确认 */
+    async function ampBuyBronze(cid, count) {
+        const store = getGameStore();
+        if (!store) return { ok: false, error: '未找到游戏状态，无法自动购买' };
+        const n = Math.max(1, Math.min(10, Number(count) || 10));
+        try {
+            await postCharacterApi(store, 'material-buy', { item_id: 8325, count: n }, 15000, '购买青铜增幅保护券失败');
+        } catch (e) {
+            return { ok: false, error: '购买青铜增幅保护券失败：' + (e && e.message ? e.message : e) };
+        }
+        const inv = await ampGetAbs('/api/characters/' + cid + '/inventory');
+        const list = inv.ok ? ((inv.data && inv.data.inventory) || []) : [];
+        const after = ampCountItem(list, [8325]);
+        if (after <= 0) return { ok: false, error: '购买后青铜保护券数量仍为 0' };
+        return { ok: true, count: after };
+    }
+
     function ampSpentText(start, end) {
         const d = (a, b) => Math.max(0, (Number(a) || 0) - (Number(b) || 0));
         const gold = d(start.gold, end.gold);
@@ -8835,8 +8852,16 @@ height:30px;min-width:32px;cursor:pointer;font-size:14px;line-height:1}
         }
         if (btn.disabled) { ampLog('原生增幅按钮当前为禁用状态，已取消点击', 'amp-err'); return; }
 
-        const beforeSnap = await ampSnapshot(cid);
+        let beforeSnap = await ampSnapshot(cid);
         if (!beforeSnap.ok) { ampLog('单点验证失败：读取开始库存失败', 'amp-err'); return; }
+        if (beforeSnap.p8325 <= 0 && beforeSnap.p8326 <= 0) {
+            ampLog('无保护券，尝试自动购买青铜增幅保护券 ×10…', 'amp-info');
+            const buy = await ampBuyBronze(cid, 10);
+            if (!buy.ok) { ampLog('自动补券失败：' + buy.error, 'amp-err'); return; }
+            ampLog('已自动购买青铜增幅保护券，当前 ' + buy.count + ' 张', 'amp-info');
+            beforeSnap = await ampSnapshot(cid);
+            if (!beforeSnap.ok) { ampLog('单点验证失败：补券后读取库存失败', 'amp-err'); return; }
+        }
         const beforeLevel = panel.level;
         const beforeText = panel.text;
         const beforeDisabled = !!btn.disabled;
@@ -9094,7 +9119,23 @@ height:30px;min-width:32px;cursor:pointer;font-size:14px;line-height:1}
         }
         if (ctx.attempts == null) ctx.attempts = 0;
         ampRenderStatus(readAmpPanel(), { protect: pool.protect, mono: pool.mono, gold: pool.gold });
-        if (pool.protect <= 0) { ampStop(false, '无增幅保护券，已停止（避免装备粉碎）'); return false; }
+        if (pool.protect <= 0) {
+            ampLog('无保护券，尝试自动购买青铜增幅保护券 ×10…', 'amp-info');
+            const buy = await ampBuyBronze(ctx.cid, 10);
+            if (gen !== ampRunGen) return false;
+            if (!buy.ok) { ampStop(false, '自动补券失败：' + buy.error); return false; }
+            ampLog('已自动购买青铜增幅保护券，当前 ' + buy.count + ' 张', 'amp-info');
+            const pool2 = await ampLoadPool(ctx.cid);
+            if (!pool2.ok) { ampStop(false, '补券后读取背包失败：' + pool2.error); return false; }
+            pool.protect = pool2.protect;
+            pool.p8325 = pool2.p8325;
+            pool.p8326 = pool2.p8326;
+            pool.mono = pool2.mono;
+            pool.gold = pool2.gold;
+            if (pool.protect <= 0) { ampStop(false, '补券后仍无保护券，已停止'); return false; }
+            // 购买的券不计入“增幅消耗”，金币差值仍会计入总消耗
+            if (ctx.startSnapshot) ctx.startSnapshot.p8325 = (ctx.startSnapshot.p8325 || 0) + 10;
+        }
         if (pool.mono <= 0) { ampStop(false, '矛盾结晶不足，已停止'); return false; }
         if (pool.gold != null && Number(pool.gold) <= 0) { ampStop(false, '金币不足，已停止'); return false; }
 
