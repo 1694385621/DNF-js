@@ -1,1 +1,1 @@
-{"version":"6.12","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"自动增幅按钮在原生增幅按钮旁；目标/间隔/材料消耗/日志全部放在增幅区域下方。青铜券低于10张自动补到10张后继续增幅，不因购买停止。目标+N到点停止，任何原因停止输出本次金币/结晶/保护券消耗。"}
+{"version":"6.13","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"自动增幅改用游戏原生增幅按钮执行，等级随游戏界面实时刷新；新增设置里的「自动增幅模块」总开关；按钮在原生增幅旁，设置和消耗在下方；青铜券低于10自动补到10后继续；目标+N到点停止并输出消耗清单。"}
