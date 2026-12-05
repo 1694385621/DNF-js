@@ -1,1 +1,1 @@
-{"version":"6.13","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"自动增幅改用游戏原生增幅按钮执行，等级随游戏界面实时刷新；新增设置里的「自动增幅模块」总开关；按钮在原生增幅旁，设置和消耗在下方；青铜券低于10自动补到10后继续；目标+N到点停止并输出消耗清单。"}
+{"version":"6.14","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"移除HUD「增」按钮；自动增幅改回调用 amplify 接口，并在每次结果后同步游戏 store 与打造弹窗文本（当前等级/目标/装备卡），面板当前等级也实时更新；保留模块开关、按钮内嵌、青铜券补到10后继续。"}
