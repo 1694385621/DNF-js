@@ -1,1 +1,1 @@
-{"version":"6.15","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"增幅目标旁新增「青铜补到」输入框，可自定义青铜券补券阈值（默认10，填0关闭）；低于阈值自动补到该值后继续增幅；保留模块开关、内嵌布局和停止消耗清单。"}
+{"version":"6.16","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"v6.16 自动增幅统计：只统计+10以上升级成功（+10不计入），统计本次/累计青铜券、金币、矛盾结晶消耗，按设定目标累计达成次数；手动、达标、材料不足、异常等任何原因停止后弹出统计详情页。"}
