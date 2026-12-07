@@ -1,8 +1,8 @@
 ﻿// ==UserScript==
 // @name         DNF挂机助手
 // @namespace    http://tampermonkey.net/
-// @version      6.16
-// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页）
+// @version      6.17
+// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数）
 // @author       You
 // @match        *://shileshihu.cn/*
 // @match        *://www.shileshihu.cn/*
@@ -265,7 +265,7 @@
     };
 
     /** 脚本版本（正文统一引用，升级只需改这里 + @version 元数据） */
-    const VERSION = '6.16';
+    const VERSION = '6.17';
 
     /**
      * 游戏接口 GET 统一超时（v5.90）
@@ -8418,7 +8418,7 @@
     }
 
     function ampDefaultStats() {
-        return { runs: 0, successAbove10: 0, bronze: 0, gold: 0, mono: 0, targetHits: {} };
+        return { runs: 0, bronze: 0, gold: 0, mono: 0, levelHits: {} };
     }
     function ampLoadStats() {
         const s = ampDefaultStats();
@@ -8426,15 +8426,16 @@
             const p = JSON.parse(localStorage.getItem(AMP_STATS_LS_KEY) || 'null');
             if (!p || typeof p !== 'object') return s;
             s.runs = ampClampInt(p.runs, 0, 0, 1000000000);
-            s.successAbove10 = ampClampInt(p.successAbove10, 0, 0, 1000000000);
             s.bronze = ampClampInt(p.bronze, 0, 0, 1000000000000);
             s.gold = ampClampInt(p.gold, 0, 0, 1000000000000000);
             s.mono = ampClampInt(p.mono, 0, 0, 1000000000000);
-            if (p.targetHits && typeof p.targetHits === 'object') {
-                Object.keys(p.targetHits).forEach((k) => {
+            const src = p.levelHits && typeof p.levelHits === 'object' ? p.levelHits
+                : (p.targetHits && typeof p.targetHits === 'object' ? p.targetHits : null);
+            if (src) {
+                Object.keys(src).forEach((k) => {
                     const lv = parseInt(k, 10);
-                    if (lv >= 1 && lv <= AMP_MAX_LEVEL) {
-                        s.targetHits[String(lv)] = ampClampInt(p.targetHits[k], 0, 0, 1000000000);
+                    if (lv >= 11 && lv <= AMP_MAX_LEVEL) {
+                        s.levelHits[String(lv)] = ampClampInt(src[k], 0, 0, 1000000000);
                     }
                 });
             }
@@ -8545,6 +8546,7 @@ border:1px solid #3a2a12;border-radius:6px;padding:5px 7px;min-width:0}
 #dnf-amp-stats .amp-stats-targets{display:flex;flex-wrap:wrap;gap:5px}
 #dnf-amp-stats .amp-stats-chip{background:#3a2a12;border:1px solid #8a6a2f;border-radius:999px;
 padding:3px 8px;color:#ffd97a;font-size:11px}
+#dnf-amp-stats .amp-stats-chip-target{background:#5a3a12;border-color:#ffd97a;color:#fff}
 #dnf-amp-stats .amp-stats-note{color:#a8946a;font-size:10.5px;line-height:1.5}
 @media (max-width:420px){#dnf-amp-stats .amp-stats-grid{grid-template-columns:1fr}}
 `;
@@ -8865,16 +8867,19 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
         };
     }
 
-    function ampStatsCountSuccess(ctx, beforeLevel, afterLevel) {
+    /** 记录本次升级真正“到达”的等级；失败掉级后重新升回同一等级会再次计数 */
+    function ampStatsRecordArrival(ctx, beforeLevel, afterLevel) {
         if (!ctx || !ctx.stats) return;
         const b = Number(beforeLevel);
         const a = Number(afterLevel);
-        if (isFinite(a) && isFinite(b) && a > b && a > 10) ctx.stats.successAbove10 += 1;
-    }
-    function ampStatsMarkTarget(ctx, level) {
-        if (!ctx || !ctx.stats) return;
-        const lv = Number(level);
-        if (isFinite(lv) && lv >= Number(ctx.target)) ctx.stats.targetReached = true;
+        if (!isFinite(a) || !isFinite(b) || a <= b) return;
+        const target = Math.min(AMP_MAX_LEVEL, Math.max(11, Number(ctx.target) || 11));
+        const from = Math.max(11, b + 1);
+        const to = Math.min(a, target);
+        for (let lv = from; lv <= to; lv++) {
+            const k = String(lv);
+            ctx.stats.levelHits[k] = (ctx.stats.levelHits[k] || 0) + 1;
+        }
     }
     function ampStatsFmt(n) {
         if (n == null || !isFinite(Number(n))) return '—';
@@ -8885,13 +8890,39 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
         if (sec < 60) return sec + ' 秒';
         return Math.floor(sec / 60) + ' 分 ' + (sec % 60) + ' 秒';
     }
-    function ampStatsTargetsText(total) {
-        const keys = Object.keys(total && total.targetHits || {})
-            .filter((k) => Number(total.targetHits[k]) > 0)
-            .sort((a, b) => Number(a) - Number(b));
+    /** 本次运行：从 +11 到目标等级逐档显示，含 0 次 */
+    function ampStatsRunLevelsText(levelHits, target) {
+        const t = Number(target);
+        if (!isFinite(t) || t < 11) return '<span class="amp-stats-note">目标未超过 +10，不计入统计</span>';
+        const end = Math.min(AMP_MAX_LEVEL, t);
+        const hits = levelHits || {};
+        let out = '';
+        for (let lv = 11; lv <= end; lv++) {
+            out += '<span class="amp-stats-chip' + (lv === t ? ' amp-stats-chip-target' : '') + '">+'
+                + lv + '（' + ampStatsFmt(hits[String(lv)] || 0) + '次）</span>';
+        }
+        return out;
+    }
+    /** 累计：显示所有有记录的等级 */
+    function ampStatsTotalLevelsText(levelHits) {
+        const hits = levelHits || {};
+        const keys = Object.keys(hits).map((k) => parseInt(k, 10))
+            .filter((lv) => lv >= 11 && lv <= AMP_MAX_LEVEL && Number(hits[String(lv)]) > 0)
+            .sort((a, b) => a - b);
         if (!keys.length) return '<span class="amp-stats-note">暂无达成记录</span>';
-        return keys.map((k) => '<span class="amp-stats-chip">达到 +' + k + '：'
-            + ampStatsFmt(total.targetHits[k]) + ' 次</span>').join('');
+        return keys.map((lv) => '<span class="amp-stats-chip">+' + lv + '（'
+            + ampStatsFmt(hits[String(lv)]) + '次）</span>').join('');
+    }
+    function ampStatsLevelsSummary(levelHits, target) {
+        const t = Number(target);
+        if (!isFinite(t) || t < 11) return '无（目标未超过 +10）';
+        const end = Math.min(AMP_MAX_LEVEL, t);
+        const hits = levelHits || {};
+        const parts = [];
+        for (let lv = 11; lv <= end; lv++) {
+            parts.push('+' + lv + ' ' + ampStatsFmt(hits[String(lv)] || 0) + '次');
+        }
+        return parts.join('、');
     }
 
     /** 任何原因停止后弹出统计详情页 */
@@ -8911,8 +8942,7 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
             '    <div class="amp-stats-sub"><span id="amp-stats-reason"></span><br><span id="amp-stats-equip"></span></div>' +
             '    <div class="amp-stats-section">本次运行</div>' +
             '    <div class="amp-stats-grid">' +
-            item('成功次数（+10 以上）', ampStatsFmt(run.successAbove10), 'amp-ok') +
-            item('达到目标 +' + run.target, run.targetReached ? '1 次' : '0 次', run.targetReached ? 'amp-ok' : 'amp-fail') +
+            item('目标 +' + run.target + ' 达成', ampStatsFmt(run.targetCount) + ' 次', run.targetCount > 0 ? 'amp-ok' : 'amp-fail') +
             item('青铜券消耗', run.bronze == null ? '—' : ampStatsFmt(run.bronze) + ' 张') +
             item('金币消耗', ampStatsFmt(run.gold)) +
             item('矛盾结晶消耗', ampStatsFmt(run.mono)) +
@@ -8920,16 +8950,18 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
             item('等级变化', '+' + (run.startLevel == null ? '?' : run.startLevel) + ' → +' + (run.currentLevel == null ? '?' : run.currentLevel)) +
             item('用时', ampStatsDuration(run.durationMs)) +
             '    </div>' +
+            '    <div class="amp-stats-section">本次按等级到达次数（+10 以上）</div>' +
+            '    <div class="amp-stats-targets">' + ampStatsRunLevelsText(run.levelHits, run.target) + '</div>' +
             '    <div class="amp-stats-section">累计统计</div>' +
             '    <div class="amp-stats-grid">' +
             item('累计运行', ampStatsFmt(total.runs) + ' 次') +
-            item('累计成功（+10 以上）', ampStatsFmt(total.successAbove10), 'amp-ok') +
             item('累计青铜券', ampStatsFmt(total.bronze) + ' 张') +
             item('累计金币', ampStatsFmt(total.gold)) +
             item('累计矛盾结晶', ampStatsFmt(total.mono)) +
             '    </div>' +
-            '    <div class="amp-stats-targets">' + ampStatsTargetsText(total) + '</div>' +
-            '    <div class="amp-stats-note">统计只计算 +10 以上的升级成功，+10 本身不计入。目标达成次数按你设置的目标等级累计。</div>' +
+            '    <div class="amp-stats-section">累计按等级到达次数（+10 以上）</div>' +
+            '    <div class="amp-stats-targets">' + ampStatsTotalLevelsText(total.levelHits) + '</div>' +
+            '    <div class="amp-stats-note">每次成功到达 +11 及以上等级都会计数；失败掉级后重新升回同一等级会再次计数，+10 本身不计入。目标达成次数就是目标等级的到达次数。</div>' +
             '  </div>' +
             '</div>';
         const reasonEl = mask.querySelector('#amp-stats-reason');
@@ -8973,14 +9005,15 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
             endNote = '（统计异常：' + (e && e.message ? e.message : e) + '）';
         }
         const stats = ctx.stats || {};
+        const levelHits = stats.levelHits || {};
         const run = {
             name: ctx.name,
             target: ctx.target,
             startLevel: ctx.startLevel != null ? ctx.startLevel : ctx.level,
             currentLevel: ctx.currentLevel,
             attempts: ctx.attempts || 0,
-            successAbove10: stats.successAbove10 || 0,
-            targetReached: !!stats.targetReached,
+            levelHits: levelHits,
+            targetCount: Number(levelHits[String(ctx.target)] || 0),
             boughtBronze: stats.boughtBronze || 0,
             bronze: spent ? spent.p8325 : null,
             gold: spent ? spent.gold : null,
@@ -8988,26 +9021,26 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
             durationMs: Date.now() - (stats.startedAt || Date.now())
         };
         ampStats.runs += 1;
-        ampStats.successAbove10 += run.successAbove10;
+        Object.keys(levelHits).forEach((k) => {
+            const n = Number(levelHits[k]) || 0;
+            if (n > 0) ampStats.levelHits[k] = (ampStats.levelHits[k] || 0) + n;
+        });
         if (run.bronze != null) ampStats.bronze += run.bronze;
         if (run.gold != null) ampStats.gold += run.gold;
         if (run.mono != null) ampStats.mono += run.mono;
-        if (run.targetReached) {
-            const k = String(run.target);
-            ampStats.targetHits[k] = (ampStats.targetHits[k] || 0) + 1;
-        }
         ampSaveStats();
 
+        const levelSummary = ampStatsLevelsSummary(levelHits, run.target);
         const consumeEl = ampPanelEl && ampPanelEl.querySelector('#amp-consume');
         if (consumeEl) {
             consumeEl.textContent = spent
-                ? '本次消耗：' + spent.text + '；+10 以上成功 ' + run.successAbove10 + ' 次'
+                ? '本次消耗：' + spent.text + '；到达 ' + levelSummary
                 : '本次消耗：统计读取失败' + endNote;
         }
         const msg = '本次自动增幅结束（尝试 ' + run.attempts + ' 次，当前 +'
             + (run.currentLevel != null ? run.currentLevel : '?') + '）：'
             + (spent ? '消耗 ' + spent.text : '消耗读取失败' + endNote)
-            + '，+10 以上成功 ' + run.successAbove10 + ' 次';
+            + '；到达 ' + levelSummary;
         ampLog(msg, 'amp-info');
         ampShowStatsModal(run, ampStats, reason);
     }
@@ -9554,7 +9587,6 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
         if (panel.level >= ctx.currentLevel) ctx.currentLevel = panel.level;
         const effectiveLevel = Math.max(panel.level, ctx.currentLevel);
         ctx.level = effectiveLevel;
-        ampStatsMarkTarget(ctx, effectiveLevel);
         if (effectiveLevel >= ctx.target) { ampStop(false, '已达目标 +' + effectiveLevel, 'amp-ok'); return; }
 
         // 只读背包刷新持有量；装备实例已缓存，不再重复拉 equipped
@@ -9621,8 +9653,7 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
             const after = result.panel || readAmpPanel();
             const afterLevel = after && after.level != null ? after.level : beforeLevel;
             if (afterLevel > ctx.currentLevel) ctx.currentLevel = afterLevel;
-            ampStatsCountSuccess(ctx, beforeLevel, afterLevel);
-            ampStatsMarkTarget(ctx, afterLevel);
+            ampStatsRecordArrival(ctx, beforeLevel, afterLevel);
             ampRenderStatus(after);
             const afterText = (after && after.text) || '';
             if (/粉碎|破坏/.test(afterText)) { ampStop(false, '装备已粉碎，已停止'); return; }
@@ -9674,8 +9705,7 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
             ampStop(false, '增幅失败，装备已粉碎！');
             return;
         }
-        ampStatsCountSuccess(ctx, effectiveLevel, newLevel);
-        ampStatsMarkTarget(ctx, newLevel);
+        ampStatsRecordArrival(ctx, effectiveLevel, newLevel);
         // 接口增幅不会自动刷新游戏 Vue 页面：主动同步 store 和打造弹窗文本
         await ampSyncCraftLevel(ctx, newLevel, panel.level);
         if (gen !== ampRunGen) return;
@@ -9746,7 +9776,7 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
             instanceId: ampSelectedInstanceId(getGameStore()),
             lastCounts: null,
             statsCommitted: false,
-            stats: { successAbove10: 0, targetReached: false, boughtBronze: 0, startedAt: Date.now() }
+            stats: { levelHits: {}, boughtBronze: 0, startedAt: Date.now() }
         };
         ampRunning = true;
         const consumeEl = ampPanelEl.querySelector('#amp-consume');
