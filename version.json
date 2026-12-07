@@ -1,1 +1,1 @@
-{"version":"6.16","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"v6.16 自动增幅统计：只统计+10以上升级成功（+10不计入），统计本次/累计青铜券、金币、矛盾结晶消耗，按设定目标累计达成次数；手动、达标、材料不足、异常等任何原因停止后弹出统计详情页。"}
+{"version":"6.17","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"v6.17 自动增幅统计按到达等级分档：+11、+12、+13…每次到达各计1次，失败掉级后重新升回同一等级会再次计数，+10不计入；保留本次/累计青铜券、金币、矛盾结晶消耗与停止统计弹窗。"}
