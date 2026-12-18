@@ -1,1 +1,1 @@
-{"version":"6.17","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"v6.17 自动增幅统计按到达等级分档：+11、+12、+13…每次到达各计1次，失败掉级后重新升回同一等级会再次计数，+10不计入；保留本次/累计青铜券、金币、矛盾结晶消耗与停止统计弹窗。"}
+{"version":"6.18","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"v6.18 新增背包「一键开罐」：金币罐/深渊宝珠每批最多 100 个、批间限速、可随时停止，结束后汇总获得的金币与深渊派对邀请函；装备图鉴改用装备词典分页发现并只对新增 id 补详情，不再枚举 7,745 个 ID（保留旧 ID 段扫描兜底）；宝珠图鉴补史诗品质与硬直恢复/异常状态抗性词条；图鉴新增「罐子/宝珠」分组，显示持有数并可直接开 1/全开。"}
