@@ -1,8 +1,8 @@
 ﻿// ==UserScript==
 // @name         DNF挂机助手
 // @namespace    http://tampermonkey.net/
-// @version      6.17
-// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数）
+// @version      6.18
+// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数；v6.18 新增背包「一键开罐」（金币罐/深渊宝珠，每批最多 100 个、可随时停止、汇总金币与邀请函）+ 装备图鉴改用装备词典分页发现并只对新增 id 补详情（不再枚举 7,745 个 ID，保留旧 ID 段扫描兜底）+ 宝珠图鉴补史诗品质与硬直恢复/异常状态抗性词条 + 图鉴新增「罐子/宝珠」分组（显示持有数、可直接开 1/全开））
 // @author       You
 // @match        *://shileshihu.cn/*
 // @match        *://www.shileshihu.cn/*
@@ -265,7 +265,7 @@
     };
 
     /** 脚本版本（正文统一引用，升级只需改这里 + @version 元数据） */
-    const VERSION = '6.17';
+    const VERSION = '6.18';
 
     /**
      * 游戏接口 GET 统一超时（v5.90）
@@ -5257,6 +5257,218 @@
     }
 
     /* ============================================================
+     * v6.18：背包「一键开罐」（金币罐 / 深渊宝珠）
+     * ------------------------------------------------------------
+     * 游戏原生在「背包 → 消耗品」点金币罐/深渊宝珠只开 1 个
+     * （bagClick: kind==="goldjar" → openGoldJar(item_id,1)，abyssorb 同理），
+     * 手里几十个只能逐个点。这里在背包工具栏加一个「一键开罐」：
+     *   - 只处理 kind 为 goldjar / abyssorb 的堆叠道具，按背包实时数量收口；
+     *   - 每批最多 100 个（与原生 openGoldJar/openAbyssOrb 的 clamp 一致），
+     *     批间 250ms，避免请求风暴；
+     *   - 直接 POST 与原生相同的 gold-jar-open / abyss-orb-open 接口，
+     *     这样能拿到每批的 count / gold / invites 做汇总；金币用返回的
+     *     gold_left 同步到角色面板（与原生行为一致）；
+     *   - 运行中按钮变「停止开罐」，再次点击只落停止标志，不再发新请求；
+     *   - 单批 15s 硬超时；失败立即停止，已开出的物品保留；
+     *   - 结束后刷新背包，数量与工具栏数字随之更新。
+     * 不复制/隐藏任何游戏节点，也不改原生代码。
+     * ============================================================ */
+    const JAR_KIND_LABEL = { goldjar: '金币罐', abyssorb: '深渊宝珠' };
+    const JAR_BATCH_MAX = 100;
+    const JAR_GAP_MS = 250;
+    const JAR_TIMEOUT_MS = 15000;
+    let _jarBtn = null;
+    let _jarBusy = false;
+    let _jarStop = false;
+    let _jarMaskEl = null;
+
+    const jarSleep = ms => new Promise(r => setTimeout(r, ms));
+
+    /** 背包里所有可一键开启的罐子/宝珠（按 kind + item_id 合并堆叠） */
+    function jarEntriesFromStore(store) {
+        const inv = (store && store.inventory && store.inventory.value) || [];
+        const map = new Map();
+        for (const x of inv) {
+            if (!x || !JAR_KIND_LABEL[x.kind]) continue;
+            const id = Number(x.item_id);
+            const n = Math.floor(Number(x.count) || 0);
+            if (!id || n <= 0) continue;
+            const key = x.kind + ':' + id;
+            const cur = map.get(key);
+            if (cur) cur.count += n;
+            else map.set(key, { item_id: id, kind: x.kind, name: x.name || ('物品 #' + id), count: n });
+        }
+        return [...map.values()];
+    }
+
+    /** 背包里某个罐子/宝珠的持有数（图鉴分组用） */
+    function jarHeldCount(store, itemId, kind) {
+        const inv = (store && store.inventory && store.inventory.value) || [];
+        let n = 0;
+        for (const x of inv) {
+            if (!x || x.kind !== kind || Number(x.item_id) !== Number(itemId)) continue;
+            n += Math.floor(Number(x.count) || 0);
+        }
+        return n;
+    }
+
+    function closeJarConfirm() {
+        if (_jarMaskEl) { _jarMaskEl.remove(); _jarMaskEl = null; }
+    }
+
+    /** 开罐二次确认（不用原生 confirm，避免阻塞整页） */
+    function openJarConfirm(entries, onOk) {
+        closeJarConfirm();
+        const total = entries.reduce((n, x) => n + x.count, 0);
+        const mask = document.createElement('div');
+        mask.style.cssText = 'position:fixed;inset:0;z-index:1000025;display:flex;align-items:center;' +
+            'justify-content:center;background:rgba(0,0,0,.55)';
+        const box = document.createElement('div');
+        box.style.cssText = 'width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:16px;border-radius:10px;' +
+            'border:1px solid #9b7645;background:#2a2116;color:#edddc3;' +
+            'font:13px/1.7 "Microsoft YaHei",sans-serif;box-shadow:0 14px 40px #000a';
+        const title = document.createElement('div');
+        title.style.cssText = 'color:#f5c542;font-weight:700;font-size:15px;margin-bottom:6px';
+        title.textContent = '一键开罐';
+        const body = document.createElement('div');
+        body.style.cssText = 'color:#c9b696;white-space:pre-line;max-height:40vh;overflow:auto';
+        body.textContent = entries.map(x =>
+            '· ' + x.name + ' ×' + x.count + '（' + (JAR_KIND_LABEL[x.kind] || x.kind) + '）').join('\n') +
+            '\n\n共 ' + total + ' 个，每批最多 ' + JAR_BATCH_MAX + ' 个，可随时停止。';
+        const note = document.createElement('div');
+        note.style.cssText = 'color:#9a8a66;font-size:12px;margin-top:8px';
+        note.textContent = '开罐是消耗操作，结果不可撤销。';
+        const btns = document.createElement('div');
+        btns.style.cssText = 'display:flex;gap:10px;justify-content:flex-end;margin-top:14px';
+        const btnStyle = 'padding:6px 14px;border-radius:5px;cursor:pointer;border:1px solid #6b5633;' +
+            'background:#241d12;color:#d9c49a;font:13px/1 "Microsoft YaHei",sans-serif';
+        const cancel = document.createElement('button');
+        cancel.type = 'button';
+        cancel.textContent = '取消';
+        cancel.style.cssText = btnStyle;
+        cancel.addEventListener('click', closeJarConfirm);
+        const ok = document.createElement('button');
+        ok.type = 'button';
+        ok.textContent = '开始开罐';
+        ok.style.cssText = btnStyle + ';border-color:#9b7645;background:#4a3517;color:#ffd794';
+        ok.addEventListener('click', () => { closeJarConfirm(); onOk(); });
+        btns.append(cancel, ok);
+        box.append(title, body, note, btns);
+        mask.appendChild(box);
+        mask.addEventListener('click', e => { if (e.target === mask) closeJarConfirm(); });
+        _jarMaskEl = mask;
+        document.body.appendChild(mask);
+    }
+
+    /**
+     * 逐个/按批开罐。entries: [{ item_id, kind, name, count }]
+     * 批次上限 100、批间 250ms；失败/超时立即停止，已开物品保留。
+     */
+    async function runJarOpen(entries) {
+        if (_jarBusy) { showTip('正在开罐，请等待当前批次结束或点击停止'); return; }
+        const store = getGameStore();
+        if (!store) { showTip('还没进入游戏，无法开罐'); return; }
+        const list = (entries || []).filter(x => x && x.count > 0);
+        if (!list.length) return;
+        _jarBusy = true;
+        _jarStop = false;
+        const total = list.reduce((n, x) => n + x.count, 0);
+        showTip('开始开罐：共 ' + total + ' 个');
+        let opened = 0, goldJars = 0, orbs = 0, gold = 0, invites = 0, inviteName = '', failMsg = '';
+        try {
+            for (const item of list) {
+                let remain = item.count;
+                while (remain > 0) {
+                    if (_jarStop) break;
+                    const batch = Math.min(JAR_BATCH_MAX, remain);
+                    const data = item.kind === 'goldjar'
+                        ? await postCharacterApi(store, 'gold-jar-open', { item_id: item.item_id, count: batch }, JAR_TIMEOUT_MS, '开罐失败')
+                        : await postCharacterApi(store, 'abyss-orb-open', { item_id: item.item_id, count: batch }, JAR_TIMEOUT_MS, '开启宝珠失败');
+                    const done = Math.max(1, Math.min(batch, Math.floor(Number(data && data.count) || batch)));
+                    remain -= done;
+                    opened += done;
+                    if (item.kind === 'goldjar') {
+                        goldJars += done;
+                        gold += Number(data && data.gold) || 0;
+                        if (data && data.gold_left !== undefined && store.character && store.character.value) {
+                            store.character.value.gold = Number(data.gold_left) || 0;
+                        }
+                    } else {
+                        orbs += done;
+                        invites += Number(data && data.invites) || 0;
+                        if (data && data.invite_name) inviteName = String(data.invite_name);
+                    }
+                    if (typeof store.loadInventory === 'function') {
+                        try { await store.loadInventory(); } catch (_) { }
+                    }
+                    applyGoldJarOpenButton();
+                    if (_jarStop) break;
+                    if (remain > 0) await jarSleep(JAR_GAP_MS);
+                }
+                if (_jarStop) break;
+            }
+        } catch (err) {
+            failMsg = (err && err.message) ? err.message : String(err || '开罐失败');
+            log('[开罐] 中止：' + failMsg + '（本次已开 ' + opened + ' 个）');
+        } finally {
+            _jarBusy = false;
+            _jarStop = false;
+            try { if (typeof store.loadInventory === 'function') await store.loadInventory(); } catch (_) { }
+            applyGoldJarOpenButton();
+            const parts = [];
+            if (goldJars) parts.push('金币罐 ' + goldJars + ' 个 → ' + gold + ' 金币');
+            if (orbs) parts.push('深渊宝珠 ' + orbs + ' 个 → ' + invites + ' 张' + (inviteName || '深渊派对邀请函'));
+            if (!parts.length) parts.push('未开启任何物品');
+            showTip('开罐' + (failMsg ? '中止' : '结束') + '：' + parts.join('；') + (failMsg ? '（' + failMsg + '）' : ''));
+        }
+    }
+
+    /** 背包「消耗品」页工具栏入口：没有罐子时不注入，离开该页自动清理 */
+    function applyGoldJarOpenButton() {
+        const store = getGameStore();
+        const inBag = !!(store && store.tab && store.tab.value === 'bag');
+        const show = inBag && store.bagSub && store.bagSub.value === 'consume';
+        const entries = show ? jarEntriesFromStore(store) : [];
+        if (_jarBtn && (!_jarBtn.isConnected || !show || (!_jarBusy && !entries.length))) {
+            _jarBtn.remove();
+            _jarBtn = null;
+        }
+        if (!show) return;
+        if (!_jarBusy && !entries.length) return;
+        const tab = document.querySelector('.bag-tab');
+        if (!tab) return;
+        const toolbar = Array.prototype.find.call(tab.children, c => c && c.classList && c.classList.contains('bag-toolbar'));
+        if (!toolbar) return;
+
+        let btn = toolbar.querySelector('[data-dnf-jar-open]');
+        if (!btn) {
+            btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'sm';
+            btn.setAttribute('data-dnf-jar-open', '1');
+            btn.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (_jarBusy) { _jarStop = true; btn.textContent = '正在停止…'; return; }
+                const list = jarEntriesFromStore(getGameStore());
+                if (!list.length) { showTip('背包里没有可开启的金币罐或深渊宝珠'); return; }
+                openJarConfirm(list, () => runJarOpen(list));
+            });
+            toolbar.appendChild(btn);
+        }
+        _jarBtn = btn;
+        btn.disabled = false;
+        if (_jarBusy) {
+            btn.textContent = '停止开罐';
+            btn.title = '正在按批开罐（每批最多 ' + JAR_BATCH_MAX + ' 个），点击停止；已开出的物品会保留';
+        } else {
+            const total = entries.reduce((n, x) => n + x.count, 0);
+            btn.textContent = '一键开罐（' + total + '）';
+            btn.title = '开启背包中全部金币罐与深渊宝珠（每批最多 ' + JAR_BATCH_MAX + ' 个，可随时停止）';
+        }
+    }
+
+    /* ============================================================
      * HP / MP 血条实时同步（v5.47）
      *
      * 现象：经验条会随进度实时增长，但 HP / MP 条永远满格，看起来像张贴图。
@@ -5539,6 +5751,7 @@
         applyCraftProtectBuyButton();
         ampEnsureInline();
         applyClearBoxAllButton();
+        applyGoldJarOpenButton();
     }
     function runScans() {
         runLightScans();
@@ -5731,15 +5944,20 @@
         140300605,140300609,140312197,140312197,140312203,140312203,140312299,140312303,140322052,140322053,140322168,140322172,140344261,140344263,140344402,140344406,140352609,140352610,140352732,140352736,600330000,600330012,601030000,601030001,602040000,602040001,2024100201,2024100229
     ];
 
-    /* ---------- 图鉴数据加载器（v5.100） ---------- */
+    /* ---------- 图鉴数据加载器（v6.18：装备词典发现） ---------- */
     const ATLAS_RARITY_LABEL = { 3: '神器', 4: '史诗', 6: '传说' };
-    // v5.101：收纳范围变为「史诗 + 传说 + Lv85 神器散件」，缓存版本必须升，旧缓存自然失效
-    const ATLAS_CACHE_KEY = 'dnf_atlas_equip_v5101';
-    const ATLAS_CACHE_VER = 5101;
+    // v6.18：发现方式改为「装备词典分页 + 新增 id 增量补详情」，缓存版本升，旧缓存仅作种子
+    const ATLAS_CACHE_KEY = 'dnf_atlas_equip_v6100';
+    const ATLAS_CACHE_VER = 6100;
+    const ATLAS_LEGACY_CACHE_KEYS = ['dnf_atlas_equip_v5101'];
     const ATLAS_TTL_FULL = 7 * 24 * 60 * 60 * 1000;   // 完整数据：7 天
     const ATLAS_TTL_PART = 12 * 60 * 60 * 1000;        // 未跑完的数据：12 小时
     const ATLAS_CONCURRENCY = 6;                        // 与上一轮 ID 段扫描一致，实测 0 次 429
     const ATLAS_REQ_TIMEOUT = 8000;
+    const ATLAS_DICT_PAGE_SIZE = 100;
+    const ATLAS_DICT_RARITIES = [4, 6, 3];   // 史诗 / 传说 / 神器（神器只收 Lv85 散件）
+    const ATLAS_DICT_MAX_PAGES = 200;         // 单品质最多翻 200 页（2 万个 id）兜底
+    const ATLAS_DICT_RECHECK_MS = 30 * 60 * 1000;   // 同一次会话内词典最多半小时查一次
 
     const ATLAS_AFFIX_LABEL = {
         'attack speed': '攻击速度', 'cast speed': '施放速度', 'move speed': '移动速度',
@@ -5770,6 +5988,7 @@
     let atlasSkillNames = null;
     let _atlasIds = null;
     let _atlasRenderAt = 0;
+    let _atlasDictCheckedAt = 0;
 
     /** ID 段展开成候选 id（只算一次，7745 个） */
     function atlasCandidateIds() {
@@ -5803,6 +6022,21 @@
             // 配额不足只影响下次冷启动速度，不影响本次已展示的数据
             log('[图鉴] 缓存写入失败:', err && err.name);
         }
+    }
+
+    /**
+     * v6.18：旧版（v5.101）缓存只作为增量种子。
+     * 旧缓存已经包含上次拉过的装备详情，直接复用可以避免升级后把
+     * 1,700+ 个 id 全部重拉一遍，只补词典里新增的 id。
+     */
+    function atlasLegacyCacheRead() {
+        for (const key of ATLAS_LEGACY_CACHE_KEYS) {
+            try {
+                const obj = JSON.parse(localStorage.getItem(key) || 'null');
+                if (obj && Array.isArray(obj.items) && obj.items.length) return obj.items;
+            } catch (_) { }
+        }
+        return null;
     }
 
     function atlasTypeText(raw) {
@@ -5927,14 +6161,17 @@
     }
 
     /**
-     * 首次打开装备页时调用：
-     *   ① 命中未过期缓存 → 直接用（未跑完的继续在后台补）；
-     *   ② 否则先用最小基线渲染，再后台逐件拉取，边拉边刷新列表。
+     * 首次打开装备页时调用（v6.18）：
+     *   ① 命中未过期缓存 / 旧版缓存 → 先渲染已有数据；
+     *   ② 再走一次「装备词典发现」，只对本地还没有的 id 拉详情；
+     *   ③ 词典不可用时回退旧的 ID 段扫描。
+     * 同一会话内词典最多半小时查一次，避免来回切页重复请求。
      */
     function ensureEquipData(force) {
         if (!force) {
             if (equipLoad.status === 'loading') return;
-            if (equipLoad.status === 'ready') return;
+            if (equipLoad.status !== 'aborted' && equipLoad.status !== 'error'
+                && Date.now() - _atlasDictCheckedAt < ATLAS_DICT_RECHECK_MS) return;
         }
         const cached = force ? null : atlasCacheRead();
         if (cached) {
@@ -5942,10 +6179,184 @@
             equipLoad = { status: 'ready', done: 0, total: 0, hit: cached.items.length, next: 0, source: 'cache', err: '' };
             renderAtlasProgress();
             if (state && state.detail === null) renderList();
-            if (!cached.complete) atlasScan(Number(cached.next) || 0, cached.items);
+        } else if (!force) {
+            const legacy = atlasLegacyCacheRead();
+            if (legacy) {
+                equipData = atlasMerge(ATLAS_SEED, legacy);
+                equipLoad = { status: 'ready', done: 0, total: 0, hit: legacy.length, next: 0, source: 'cache', err: '' };
+                renderAtlasProgress();
+                if (state && state.detail === null) renderList();
+            }
+        }
+        atlasDiscover(force);
+    }
+
+    /**
+     * v6.18：按品质分页读取装备词典，返回全部候选 id。
+     * 任一页失败都返回 null（上层回退旧的 ID 段扫描）。
+     */
+    async function atlasDictionaryIds(run) {
+        const ids = [];
+        const seen = new Set();
+        for (const rarity of ATLAS_DICT_RARITIES) {
+            let page = 1, pages = 1;
+            while (page <= pages) {
+                if (run !== equipRun || equipAbort) return ids;
+                let r = null;
+                try {
+                    r = await atlasFetch('/api/dictionary/items?kind=equipment&rarity=' + rarity
+                        + '&page=' + page + '&size=' + ATLAS_DICT_PAGE_SIZE);
+                } catch (_) { r = null; }
+                if (!r || !r.data) return null;
+                const data = r.data;
+                if (page === 1) {
+                    const total = Number(data.total) || 0;
+                    pages = Math.max(1, Math.min(ATLAS_DICT_MAX_PAGES, Math.ceil(total / ATLAS_DICT_PAGE_SIZE)));
+                }
+                const rows = Array.isArray(data.items) ? data.items : [];
+                for (const it of rows) {
+                    const id = Number(it && it.id);
+                    if (!id || seen.has(id)) continue;
+                    // 神器只收 Lv85 散件（套装另有名称，详情里再过滤）
+                    if (rarity === 3 && Number(it.level) !== 85) continue;
+                    seen.add(id);
+                    ids.push(id);
+                }
+                equipLoad.dictPage = (equipLoad.dictPage || 0) + 1;
+                equipLoad.dictFound = ids.length;
+                renderAtlasProgress();
+                if (rows.length < ATLAS_DICT_PAGE_SIZE) break;
+                page++;
+            }
+        }
+        return ids;
+    }
+
+    /**
+     * v6.18：装备词典发现 → 只对新增 id 拉详情。
+     * force=true（手动刷新）时不复用本地记录，全部重新拉一遍。
+     */
+    async function atlasDiscover(force) {
+        const run = ++equipRun;
+        equipAbort = false;
+        const base = new Map();
+        if (!force) {
+            (equipData || []).forEach(x => {
+                const id = Number(x && x.id);
+                if (id) base.set(id, x);
+            });
+        }
+        const found = new Map(base);
+        atlasFound = found;
+        equipData = atlasMerge(ATLAS_SEED, [...found.values()]);
+        equipLoad = { status: 'loading', phase: 'dict', dictPage: 0, dictFound: 0,
+            done: 0, total: 0, hit: found.size, next: 0, source: 'dictionary', err: '' };
+        _atlasDictCheckedAt = Date.now();
+        renderAtlasProgress();
+        if (state && state.detail === null) renderList();
+
+        if (!atlasSkillNames) {
+            try {
+                const r = await atlasFetch('/api/meta/skill-names');
+                if (r && r.data && r.data.skill_names) atlasSkillNames = r.data.skill_names;
+            } catch (_) { /* 拿不到就退回「技能 <id>」显示 */ }
+        }
+
+        const ids = await atlasDictionaryIds(run);
+        if (run !== equipRun || equipAbort) return;
+        if (!ids) {
+            log('[图鉴] 装备词典不可用，回退旧 ID 段扫描');
+            atlasScan(0, [...found.values()]);
             return;
         }
-        atlasScan(0, []);
+
+        const newIds = ids.filter(id => !found.has(id));
+        equipLoad.phase = 'items';
+        equipLoad.done = 0;
+        equipLoad.total = newIds.length;
+        equipLoad.next = 0;
+        renderAtlasProgress();
+        if (!newIds.length) {
+            equipLoad.status = 'ready';
+            equipLoad.source = 'dictionary';
+            atlasCacheWrite([...found.values()], true, 0);
+            renderAtlasProgress();
+            if (!state.detail) renderList();
+            return;
+        }
+
+        let idx = 0, done = 0, rateLimited = 0, netFail = 0, halt = false;
+        const failed = [];
+        const flush = (forceRender) => {
+            const now = Date.now();
+            if (!forceRender && now - _atlasRenderAt < 800) return;
+            _atlasRenderAt = now;
+            equipData = atlasMerge(ATLAS_SEED, [...found.values()]);
+            renderAtlasProgress();
+            if (panel && panel.style.display !== 'none' && state.detail === null) renderList();
+        };
+
+        const worker = async () => {
+            while (true) {
+                if (run !== equipRun || equipAbort || halt) return;
+                const i = idx++;
+                if (i >= newIds.length) return;
+                let r;
+                try { r = await atlasFetch('/api/items/' + newIds[i]); }
+                catch (_) { r = { failed: true }; }
+                if (r && r.rateLimited) {
+                    rateLimited++;
+                    await new Promise(res => setTimeout(res, 1500));
+                    if (rateLimited <= 20) failed.push(newIds[i]);
+                } else if (r && (r.failed || r.bad)) {
+                    netFail++;
+                    failed.push(newIds[i]);
+                } else if (r && r.data) {
+                    const rec = atlasFromApi(r.data);
+                    if (rec) found.set(rec.id, rec);
+                }
+                if (netFail >= 30 && found.size <= base.size) halt = true;
+                done++;
+                equipLoad.done = done;
+                equipLoad.hit = found.size;
+                equipLoad.next = Math.min(idx, newIds.length);
+                flush(false);
+            }
+        };
+        await Promise.all(Array.from({ length: ATLAS_CONCURRENCY }, worker));
+        if (run !== equipRun) return;
+
+        for (const id of failed) {
+            if (run !== equipRun || equipAbort) break;
+            try {
+                const r = await atlasFetch('/api/items/' + id);
+                if (r && r.data) {
+                    const rec = atlasFromApi(r.data);
+                    if (rec) found.set(rec.id, rec);
+                }
+            } catch (_) { }
+        }
+        if (run !== equipRun) return;
+
+        const items = [...found.values()];
+        if (netFail > 0 && items.length <= base.size && !equipAbort) {
+            equipData = atlasMerge(ATLAS_SEED, items);
+            equipLoad.status = 'error';
+            equipLoad.hit = items.length;
+            equipLoad.err = '拉取失败（' + netFail + ' 个请求异常），当前显示已有 ' + items.length + ' 件';
+            renderAtlasProgress();
+            if (!state.detail) renderList();
+            return;
+        }
+        const complete = !equipAbort && !halt && done >= newIds.length && netFail === 0;
+        equipData = atlasMerge(ATLAS_SEED, items);
+        equipLoad.status = equipAbort ? 'aborted' : 'ready';
+        equipLoad.hit = items.length;
+        equipLoad.source = 'dictionary';
+        equipLoad.err = equipAbort ? '已停止：已加载 ' + items.length + ' 件，可继续' : '';
+        atlasCacheWrite(items, complete, 0);
+        renderAtlasProgress();
+        if (!state.detail) renderList();
     }
 
     function atlasStopScan() {
@@ -6066,11 +6477,17 @@
         if (!loadEl) return;
         const L = equipLoad;
         if (L.status === 'loading') {
-            const pct = L.total ? Math.round(L.done / L.total * 100) : 0;
             loadEl.style.display = 'flex';
-            loadEl.innerHTML = '<div class="g85-lbar"><i style="width:' + pct + '%"></i></div>' +
-                '<span class="g85-ltxt">加载 ' + L.done + '/' + L.total + ' · 命中 ' + L.hit + '</span>' +
-                '<button type="button" data-act="stop">停止</button>';
+            if (L.phase === 'dict') {
+                loadEl.innerHTML = '<span class="g85-ltxt">读取装备词典 · 第 ' + (L.dictPage || 0) +
+                    ' 页 · 已发现 ' + (L.dictFound || 0) + ' 件</span>' +
+                    '<button type="button" data-act="stop">停止</button>';
+            } else {
+                const pct = L.total ? Math.round(L.done / L.total * 100) : 0;
+                loadEl.innerHTML = '<div class="g85-lbar"><i style="width:' + pct + '%"></i></div>' +
+                    '<span class="g85-ltxt">加载 ' + L.done + '/' + L.total + ' · 命中 ' + L.hit + '</span>' +
+                    '<button type="button" data-act="stop">停止</button>';
+            }
         } else if (L.status === 'aborted' || L.status === 'error') {
             loadEl.style.display = 'flex';
             loadEl.innerHTML = '<span class="g85-ltxt">' + esc(L.err || '加载中断') + '</span>' +
@@ -6333,7 +6750,7 @@
 
     // ---------- UI ----------
     let capsule = null, panel = null, listEl = null, detailEl = null, catWrap = null, subWrap = null, sub2Wrap = null, rarWrap = null,
-        refreshEqBtn = null, refreshOrbBtn = null,
+        refreshEqBtn = null, refreshOrbBtn = null, refreshJarBtn = null,
         countEl = null, searchEl = null, loadEl = null;
 
     function esc(s) {
@@ -6377,6 +6794,7 @@
     let renderMoreEl = null;
 
     function renderList() {
+        if (!listEl || atlasMode !== 'equip') return;
         const arr = filtered();
         if (countEl) countEl.textContent = arr.length + ' / ' + equipData.length;
         const keepTop = listEl.scrollTop;
@@ -6589,13 +7007,20 @@
 
     function askRefreshEquip() {
         askConfirm('刷新装备图鉴',
-            '将重新枚举 7,745 个装备 ID 并逐件请求接口：约 75 秒、数千次请求（6 并发限速，可随时停止）。\n完成后覆盖本地缓存。\n确定现在刷新吗？',
+            '将重新读取装备词典（史诗 / 传说 / Lv85 神器散件），再按 id 拉取全部详情：\n' +
+            '通常 1,500~2,000 次请求，6 并发限速，可随时停止，完成后覆盖本地缓存。\n确定现在刷新吗？',
             '确定刷新', () => { ensureEquipData(true); });
     }
     function askRefreshOrbs() {
+        const n = orbList ? orbList.length : 0;
         askConfirm('刷新宝珠图鉴',
-            '将重新请求一次宝珠列表（当前 174 条）并覆盖本地缓存。\n只发 1 次请求，通常 1 秒内完成。\n确定现在刷新吗？',
+            '将重新请求一次宝珠列表' + (n ? '（当前 ' + n + ' 条）' : '') + '并覆盖本地缓存。\n只发 1 次请求，通常 1 秒内完成。\n确定现在刷新吗？',
             '确定刷新', () => { loadOrbs(true); });
+    }
+    function askRefreshJars() {
+        askConfirm('刷新罐子/宝珠图鉴',
+            '将重新读取金币罐与深渊宝珠词典（2 次请求）并覆盖本地缓存。\n确定现在刷新吗？',
+            '确定刷新', () => { loadJarDict(true); });
     }
 
     function syncSubRows() {
@@ -6609,12 +7034,12 @@
      * 数据：GET /api/orbs 一次拿全量（当前 174 条，需 Bearer dnf_idle_token）；
      * 图标：接口本身不带 icon_path，按 id 逐个 GET /api/items/{id} 取
      *       icon_path + icon_index 拼 sprite 文件名，串行 60ms 间隔，结果进
-     *       localStorage（键 dnf_atlas_orbs_v5101，带版本号 v:5101，7 天过期）。
-     * v5.101：缓存版本升到 5101，老用户旧缓存自动失效；补 avoid → 回避率。
+     *       localStorage（键 dnf_atlas_orbs_v6100，带版本号 v:6100，7 天过期）。
+     * v6.18：缓存版本升到 6100；补品质 4（史诗）与 hitRecovery / statusResist 词条。
      * 全部失败只影响宝珠页，装备页与其它功能不受影响。
      * ================================================== */
-    const ORB_CACHE_KEY = 'dnf_atlas_orbs_v5101';
-    const ORB_CACHE_VER = 5101;
+    const ORB_CACHE_KEY = 'dnf_atlas_orbs_v6100';
+    const ORB_CACHE_VER = 6100;
     const ORB_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
     const ORB_ICON_GAP_MS = 60;
 
@@ -6627,9 +7052,10 @@
         elemEnh: '属性强化', elemRes: '属性抗性',
         critP: '物理暴击', critM: '魔法暴击', crit: '暴击',
         hitRate: '命中率', evasion: '回避率', avoid: '回避率', dmgReduce: '伤害减免',
+        hitRecovery: '硬直恢复', statusResist: '异常状态抗性',
     };
     const ORB_PCT_KEYS = ['pAtkPct', 'mAtkPct', 'atkSpd', 'castSpd', 'moveSpd', 'elemEnh', 'elemRes',
-        'critP', 'critM', 'crit', 'hitRate', 'evasion', 'avoid', 'dmgReduce'];
+        'critP', 'critM', 'crit', 'hitRate', 'evasion', 'avoid', 'dmgReduce', 'statusResist'];
     const ORB_ELEM_LABEL = { fire: '火', light: '光', water: '水', dark: '暗', ice: '冰', all: '全' };
     const ORB_SLOT_LABEL = {
         weapon: '武器', coat: '上衣', pants: '下装', shoulder: '头肩', belt: '腰带', shoes: '鞋子',
@@ -6647,8 +7073,8 @@
         spd: ['atkSpd', 'castSpd', 'moveSpd'],
         elem: ['elemEnh', 'elemRes'],
     };
-    const ORB_RARITY_LABEL = { 1: '稀有', 2: '稀有', 3: '神器' };
-    const ORB_RARITY_DEFS = [['all', '全部'], ['1', '稀有 1'], ['2', '稀有 2'], ['3', '神器 3']];
+    const ORB_RARITY_LABEL = { 1: '稀有', 2: '稀有', 3: '神器', 4: '史诗' };
+    const ORB_RARITY_DEFS = [['all', '全部'], ['1', '稀有 1'], ['2', '稀有 2'], ['3', '神器 3'], ['4', '史诗 4']];
 
     let orbList = null;
     let orbState = { loading: false, error: '' };
@@ -6725,6 +7151,10 @@
 
     function renderOrbList() {
         if (!listEl || atlasMode !== 'orb') return;
+        // 切到宝珠页后清掉装备列表的「加载更多」游标，避免滚动时把装备批次插进来
+        renderArr = [];
+        renderShown = 0;
+        renderMoreEl = null;
         if (!orbList) {
             if (orbState.loading) {
                 if (countEl) countEl.textContent = '加载中';
@@ -6885,32 +7315,211 @@
         fillChips(orbWraps.rar, ORB_RARITY_DEFS, state.orar, key => { state.orar = key; }, afterOrb);
     }
 
-    /** 切换装备 / 宝珠两页：只改显隐与数据源，装备页筛选状态原样保留 */
+    /* ================= v6.18 罐子 / 深渊宝珠 =================
+     * 数据：GET /api/dictionary/items?kind=goldjar / abyssorb（各 1 页）；
+     * 词典没有返回时，用背包里实际持有的同类物品兜底，保证分组可用。
+     * 面板只读展示 + 「开 1」「全开」两个入口，实际开罐复用背包工具栏的
+     * runJarOpen（同样的批量、限速、停止与汇总）。缓存 7 天。
+     * ================================================== */
+    const JAR_CACHE_KEY = 'dnf_atlas_jars_v6100';
+    const JAR_CACHE_VER = 6100;
+    const JAR_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
+    const JAR_DICT_KINDS = [['goldjar', '金币罐'], ['abyssorb', '深渊宝珠']];
+
+    let jarDict = null;
+    let jarState = { loading: false, error: '' };
+
+    function readJarCache() {
+        try {
+            const c = JSON.parse(localStorage.getItem(JAR_CACHE_KEY) || 'null');
+            if (!c || c.v !== JAR_CACHE_VER || !Array.isArray(c.items) || !c.items.length) return null;
+            if (!Number.isFinite(c.at) || Date.now() - c.at > JAR_CACHE_TTL) return null;
+            return c;
+        } catch (_) { return null; }
+    }
+    function writeJarCache() {
+        if (!jarDict) return;
+        try {
+            localStorage.setItem(JAR_CACHE_KEY, JSON.stringify({ v: JAR_CACHE_VER, at: Date.now(), items: jarDict }));
+        } catch (_) { }
+    }
+
+    async function loadJarDict(force) {
+        if (jarState.loading) return;
+        if (!force) {
+            const c = readJarCache();
+            if (c) {
+                jarDict = c.items;
+                jarState = { loading: false, error: '' };
+                renderJarList();
+                return;
+            }
+        }
+        const token = orbToken();
+        if (!token) {
+            jarState = { loading: false, error: '罐子数据需要登录后加载（未检测到登录凭据）' };
+            renderJarList();
+            return;
+        }
+        jarState = { loading: true, error: '' };
+        renderJarList();
+        const map = new Map();
+        let error = '';
+        try {
+            for (const [kind, label] of JAR_DICT_KINDS) {
+                const r = await apiFetch('/api/dictionary/items?kind=' + encodeURIComponent(kind) + '&page=1&size=100',
+                    { headers: { Authorization: 'Bearer ' + token } });
+                if (!r.ok) throw new Error('装备词典 HTTP ' + r.status);
+                const j = await r.json();
+                const rows = j && Array.isArray(j.items) ? j.items : [];
+                for (const it of rows) {
+                    const id = Number(it && it.id);
+                    if (!id) continue;
+                    map.set(kind + ':' + id, {
+                        id: id, kind: kind, kindLabel: label,
+                        name: it.name || ('物品 #' + id),
+                        rarity: Number(it.rarity) || 0,
+                        level: Number(it.level) || 0,
+                        icon: atlasIconPath(it.icon_path, it.icon_index),
+                    });
+                }
+            }
+        } catch (e) {
+            error = '罐子数据加载失败：' + ((e && e.message) || '网络异常');
+        }
+        // 兜底：词典缺项（或接口不支持该 kind）时，把背包里持有的同类物品并进来
+        for (const x of jarEntriesFromStore(getGameStore())) {
+            const key = x.kind + ':' + x.item_id;
+            if (!map.has(key)) {
+                map.set(key, { id: x.item_id, kind: x.kind, kindLabel: JAR_KIND_LABEL[x.kind] || x.kind,
+                    name: x.name, rarity: 0, level: 0, icon: '' });
+            }
+        }
+        jarDict = [...map.values()].sort((a, b) =>
+            String(a.kind).localeCompare(String(b.kind)) || String(a.name).localeCompare(String(b.name), 'zh'));
+        jarState = { loading: false, error: jarDict.length ? '' : (error || '罐子数据暂不可用') };
+        writeJarCache();
+        renderJarList();
+    }
+
+    function jarFiltered() {
+        const q = state.q.trim().toLowerCase();
+        const arr = jarDict || [];
+        if (!q) return arr;
+        return arr.filter(x => (String(x.name) + ' ' + (x.kindLabel || '')).toLowerCase().indexOf(q) !== -1);
+    }
+
+    function renderJarList() {
+        if (!listEl || atlasMode !== 'jar') return;
+        renderArr = [];
+        renderShown = 0;
+        renderMoreEl = null;
+        if (!jarDict) {
+            if (countEl) countEl.textContent = jarState.loading ? '加载中' : '—';
+            listEl.innerHTML = '<div class="g85-empty"><div class="g85-orberr"></div></div>';
+            const msg = listEl.querySelector('.g85-orberr');
+            if (msg) msg.textContent = jarState.loading ? '正在读取罐子数据…' : (jarState.error || '罐子数据暂不可用');
+            if (!jarState.loading) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'g85-retry';
+                btn.textContent = '重新加载';
+                btn.addEventListener('click', () => loadJarDict(true));
+                listEl.querySelector('.g85-empty').appendChild(btn);
+            }
+            return;
+        }
+        const arr = jarFiltered();
+        if (countEl) countEl.textContent = arr.length + ' / ' + jarDict.length;
+        listEl.innerHTML = '';
+        if (!arr.length) {
+            listEl.innerHTML = '<div class="g85-empty">没有匹配的罐子 / 宝珠</div>';
+            return;
+        }
+        const store = getGameStore();
+        for (const j of arr) {
+            const held = jarHeldCount(store, j.id, j.kind);
+            const div = document.createElement('div');
+            div.className = 'g85-item';
+            div.innerHTML = (j.icon ? '<img loading="lazy" src="' + j.icon + '" alt="">' : '<div class="g85-ph">?</div>') +
+                '<div style="min-width:0;flex:1 1 auto"><div class="g85-nm"></div><div class="g85-meta"></div></div>' +
+                '<div style="flex:0 0 auto;display:flex;gap:4px"></div>';
+            div.querySelector('.g85-nm').textContent = j.name;
+            div.querySelector('.g85-meta').textContent = (j.kindLabel || '罐子') + '　持有 ' + held;
+            const ops = div.lastElementChild;
+            const one = document.createElement('button');
+            one.type = 'button';
+            one.className = 'g85-cbtn';
+            one.textContent = '开 1';
+            one.title = '开启 1 个' + (j.kindLabel || '');
+            one.disabled = held <= 0 || _jarBusy;
+            one.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (_jarBusy) { showTip('正在开罐，请等待当前批次结束或点击停止'); return; }
+                askConfirm('开启 ' + j.name,
+                    '开启 1 个「' + j.name + '」？\n开罐是消耗操作，结果不可撤销。',
+                    '确定开启', () => {
+                        runJarOpen([{ item_id: j.id, kind: j.kind, name: j.name, count: 1 }])
+                            .then(() => { if (atlasMode === 'jar') renderJarList(); });
+                    });
+            });
+            const all = document.createElement('button');
+            all.type = 'button';
+            all.className = 'g85-cbtn primary';
+            all.textContent = '全开';
+            all.title = '开启当前持有的全部' + (j.kindLabel || '');
+            all.disabled = held <= 0 || _jarBusy;
+            all.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (_jarBusy) { showTip('正在开罐，请等待当前批次结束或点击停止'); return; }
+                const n = jarHeldCount(getGameStore(), j.id, j.kind);
+                if (n <= 0) { renderJarList(); return; }
+                askConfirm('全部开启 ' + j.name,
+                    '开启全部「' + j.name + '」共 ' + n + ' 个？\n开罐是消耗操作，结果不可撤销。',
+                    '确定全开', () => {
+                        runJarOpen([{ item_id: j.id, kind: j.kind, name: j.name, count: n }])
+                            .then(() => { if (atlasMode === 'jar') renderJarList(); });
+                    });
+            });
+            ops.append(one, all);
+            listEl.appendChild(div);
+        }
+    }
+
+    /** 切换装备 / 宝珠 / 罐子三页：只改显隐与数据源，装备页筛选状态原样保留 */
     function applyAtlasMode(root) {
         // buildPanel 里 panel 还没赋值，用传入的 root；其余场景用全局 panel
         const scope = root || panel;
         if (!scope) return;
-        const eq = atlasMode !== 'orb';
+        const eq = atlasMode === 'equip';
+        const orb = atlasMode === 'orb';
+        const jar = atlasMode === 'jar';
         if (catWrap) catWrap.style.display = eq ? 'flex' : 'none';
         if (subWrap) subWrap.style.display = eq && state.cat !== 'all' ? 'flex' : 'none';
         if (sub2Wrap) sub2Wrap.style.display = eq && (state.cat === 'armor' || state.cat === 'weapon') ? 'flex' : 'none';
         if (rarWrap) rarWrap.style.display = eq ? 'flex' : 'none';
         if (refreshEqBtn) refreshEqBtn.style.display = eq ? '' : 'none';
-        if (refreshOrbBtn) refreshOrbBtn.style.display = eq ? 'none' : '';
+        if (refreshOrbBtn) refreshOrbBtn.style.display = orb ? '' : 'none';
+        if (refreshJarBtn) refreshJarBtn.style.display = jar ? '' : 'none';
         if (orbWraps) {
-            orbWraps.stat.style.display = eq ? 'none' : 'flex';
-            orbWraps.slot.style.display = eq ? 'none' : 'flex';
-            orbWraps.rar.style.display = eq ? 'none' : 'flex';
+            orbWraps.stat.style.display = orb ? 'flex' : 'none';
+            orbWraps.slot.style.display = orb ? 'flex' : 'none';
+            orbWraps.rar.style.display = orb ? 'flex' : 'none';
         }
         for (const tab of scope.querySelectorAll('.g85-tab')) {
             tab.classList.toggle('on', tab.getAttribute('data-mode') === atlasMode);
         }
-        if (searchEl) searchEl.placeholder = eq ? '搜索名字 / 类型…' : '搜索名字 / 属性…';
+        if (searchEl) searchEl.placeholder = eq ? '搜索名字 / 类型…' : (orb ? '搜索名字 / 属性…' : '搜索名字 / 罐子…');
         if (state.detail) backToList();
         if (eq) { ensureEquipData(); renderList(); }
-        else {
+        else if (orb) {
             if (!orbList && !orbState.loading) loadOrbs(false);
             renderOrbList();
+        } else {
+            if (!jarDict && !jarState.loading) loadJarDict(false);
+            renderJarList();
         }
     }
 
@@ -6929,7 +7538,9 @@
         p.style.display = 'none';
         p.innerHTML = '<div class="g85-head"><b>装备图鉴</b><span class="g85-count"></span><button class="g85-x" data-no-drag type="button" title="关闭">×</button></div>' +
             '<div class="g85-tabs"><div class="g85-tab on" data-mode="equip">装备</div><div class="g85-tab" data-mode="orb">宝珠</div>' +
+            '<div class="g85-tab" data-mode="jar">罐子/宝珠</div>' +
             '<button class="g85-refresh" data-what="orb" type="button" title="刷新宝珠图鉴" style="display:none">刷新</button>' +
+            '<button class="g85-refresh" data-what="jar" type="button" title="刷新罐子/宝珠词典" style="display:none">刷新</button>' +
             '<button class="g85-refresh" data-what="equip" type="button" title="刷新装备图鉴">刷新</button></div>' +
             '<div class="g85-load" style="display:none"></div>' +
             '<div class="g85-search"><input placeholder="搜索名字 / 类型…" autocomplete="off"></div>' +
@@ -6952,6 +7563,7 @@
         rarWrap = p.querySelector('.g85-rar');
         refreshEqBtn = p.querySelector('.g85-refresh[data-what="equip"]');
         refreshOrbBtn = p.querySelector('.g85-refresh[data-what="orb"]');
+        refreshJarBtn = p.querySelector('.g85-refresh[data-what="jar"]');
         countEl = p.querySelector('.g85-count');
         loadEl = p.querySelector('.g85-load');
         searchEl = p.querySelector('.g85-search input');
@@ -6973,18 +7585,21 @@
         searchEl.addEventListener('input', () => {
             state.q = searchEl.value;
             if (state.detail) backToList();
-            if (atlasMode === 'orb') renderOrbList(); else renderList();
+            if (atlasMode === 'orb') renderOrbList();
+            else if (atlasMode === 'jar') renderJarList();
+            else renderList();
         });
         buildCatChips();
         buildSubChips();
         buildRarChips();
         // v5.101：滚动接近底部自动追加下一批，兜底还有「加载更多」按钮
         listEl.addEventListener('scroll', () => {
-            if (!renderMoreEl) return;
+            if (atlasMode !== 'equip' || !renderMoreEl) return;
             if (listEl.scrollTop + listEl.clientHeight >= listEl.scrollHeight - 160) appendBatch();
         });
         if (refreshEqBtn) refreshEqBtn.addEventListener('click', e => { e.stopPropagation(); askRefreshEquip(); });
         if (refreshOrbBtn) refreshOrbBtn.addEventListener('click', e => { e.stopPropagation(); askRefreshOrbs(); });
+        if (refreshJarBtn) refreshJarBtn.addEventListener('click', e => { e.stopPropagation(); askRefreshJars(); });
         makeChipsDraggable(catWrap);
         makeChipsDraggable(subWrap);
         makeChipsDraggable(sub2Wrap);
@@ -7015,8 +7630,10 @@
             if (capsule) capsule.style.display = 'none';
             panel.style.display = 'flex';
             if (atlasMode === 'orb' && !orbList && !orbState.loading) loadOrbs(false);
+            if (atlasMode === 'jar' && !jarDict && !jarState.loading) loadJarDict(false);
+            else if (atlasMode === 'jar') renderJarList();
             // v5.100：装备页首次打开才开始按需拉取（有缓存则直接命中）
-            if (atlasMode !== 'orb') ensureEquipData();
+            if (atlasMode === 'equip') ensureEquipData();
             if (state.detail === null) {
                 listEl.classList.remove('hide');
                 detailEl.classList.remove('show');
