@@ -7006,8 +7006,10 @@
     }
 
     function askRefreshEquip() {
+        const n = equipData ? equipData.length : 0;
         askConfirm('刷新装备图鉴',
-            '将重新读取装备词典（史诗 / 传说 / Lv85 神器散件），再按 id 拉取全部详情：\n' +
+            '将重新读取装备词典（史诗 / 传说 / Lv85 神器散件）并逐件拉取详情：\n' +
+            (n ? '当前图鉴 ' + n + ' 件，' : '') +
             '通常 1,500~2,000 次请求，6 并发限速，可随时停止，完成后覆盖本地缓存。\n确定现在刷新吗？',
             '确定刷新', () => { ensureEquipData(true); });
     }
