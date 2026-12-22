@@ -1,8 +1,8 @@
 ﻿// ==UserScript==
 // @name         DNF挂机助手
 // @namespace    http://tampermonkey.net/
-// @version      6.19
-// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数；v6.18 新增背包「一键开罐」（金币罐/深渊宝珠，每批最多 100 个、可随时停止、汇总金币与邀请函）+ 装备图鉴改用装备词典分页发现并只对新增 id 补详情（不再枚举 7,745 个 ID，保留旧 ID 段扫描兜底）+ 宝珠图鉴补史诗品质与硬直恢复/异常状态抗性词条 + 图鉴新增「罐子/宝珠」分组（显示持有数、可直接开 1/全开））；v6.19 自动增幅补券改买商城现售的《强化增幅保护券》（item_id 8326，5,000,000 金币/张；青铜券 8325 已下架），补到 N 张阈值继续生效 + 游戏英文文案汉化（level too low→等级不足、class cannot use this item→职业不符无法使用、异次元属性/红字按钮 str/intel/vit/spr→力量/智力/体力/精神，只改插件层显示不动游戏代码）
+// @version      6.20
+// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数；v6.18 新增背包「一键开罐」（金币罐/深渊宝珠，每批最多 100 个、可随时停止、汇总金币与邀请函）+ 装备图鉴改用装备词典分页发现并只对新增 id 补详情（不再枚举 7,745 个 ID，保留旧 ID 段扫描兜底）+ 宝珠图鉴补史诗品质与硬直恢复/异常状态抗性词条 + 图鉴新增「罐子/宝珠」分组（显示持有数、可直接开 1/全开））；v6.19 自动增幅补券改买商城现售的《强化增幅保护券》（item_id 8326，5,000,000 金币/张；青铜券 8325 已下架），补到 N 张阈值继续生效 + 游戏英文文案汉化（level too low→等级不足、class cannot use this item→职业不符无法使用、异次元属性/红字按钮 str/intel/vit/spr→力量/智力/体力/精神，只改插件层显示不动游戏代码）+ 背包材料页「宝珠/徽章」二次筛选（属性种类多选、同选多项取交集；加成数额分档 ≤5/≤10/≤20/>20；结果可勾选，二次核对后调用原生批量出售，徽章因服务端不支持回收自动排除；v6.20 加成数额新增自定义区间：只填最小值、只填最大值或 min~max，固定档位保留，多属性仍需同时落入该区间）
 // @author       You
 // @match        *://shileshihu.cn/*
 // @match        *://www.shileshihu.cn/*
@@ -265,7 +265,7 @@
     };
 
     /** 脚本版本（正文统一引用，升级只需改这里 + @version 元数据） */
-    const VERSION = '6.19';
+    const VERSION = '6.20';
 
     /**
      * 游戏接口 GET 统一超时（v5.90）
@@ -4360,6 +4360,796 @@
     }
 
     /* ============================================================
+     * v6.20：背包材料页「宝珠 / 徽章」二次筛选 + 勾选批量出售
+     * ------------------------------------------------------------
+     * 背景：材料页里宝珠 65 条、徽章 143 条，只能靠名称搜索，找词条很费劲。
+     * 只在插件层做二次筛选，不改游戏原生渲染：
+     *   - 属性种类多选取交集（同时勾选「移动速度」「攻击速度」= 两项都具备）
+     *   - 加成数额分档（≤5 / ≤10 / ≤20 / >20），作用于所选属性的数值
+     *   - 筛选结果可勾选，仅对勾选项调用游戏原生 sell-batch 批量出售
+     * 数据来源（均为只读）：
+     *   - 宝珠属性：GET /api/orbs（id ↔ mods），与游戏宝珠图鉴同源
+     *   - 徽章属性：store.badgeState.owned（item_id ↔ mods），走原生 loadBadges
+     *   - 背包条目：store.inventory（kind=orb 是宝珠；徽章是 kind=misc）
+     * 安全约束：
+     *   - 实测徽章（kind=misc）调 /sell 会被服务端拒绝「该物品无法出售」，
+     *     所以徽章只参与筛选，列表标注不可出售且勾选框置灰；
+     *   - 出售前有二次核对页，逐条列出物品/数量/金额，必须手动勾选确认；
+     *   - 更改筛选条件会清空勾选，避免「已筛掉但仍在选中集合」被误卖。
+     * ============================================================ */
+    const MF_TIERS = [['all', '不限'], ['5', '+5 以下'], ['10', '+10 以下'], ['20', '+20 以下'], ['over20', '+20 以上']];
+    const MF_ATTR_LABEL = {
+        str: '力量', intel: '智力', vit: '体力', spr: '精神',
+        pAtkFlat: '物理攻击力', mAtkFlat: '魔法攻击力', pAtkPct: '物理攻击力', mAtkPct: '魔法攻击力',
+        armor: '物理防御力', marmor: '魔法防御力', eqPDefPct: '装备物理防御', eqMDefPct: '装备魔法防御',
+        hpMax: 'HP上限', mpMax: 'MP上限', hpRegen: 'HP恢复', mpRegen: 'MP恢复',
+        atkSpd: '攻击速度', castSpd: '施放速度', moveSpd: '移动速度',
+        critP: '物理暴击率', critM: '魔法暴击率', crit: '暴击率',
+        hitRate: '命中率', avoid: '回避率', hitRecovery: '硬直恢复',
+        dmgReduce: '伤害减免', statusResist: '异常状态抗性',
+        elemEnh: '属性强化', elemRes: '属性抗性',
+        superArmor: '霸体', camoflage: '伪装', ind: '独立攻击力',
+    };
+    const MF_ELEM_LABEL = { fire: '火', water: '冰', light: '光', dark: '暗', ice: '冰', all: '全' };
+    const MF_STATUS_LABEL = {
+        bleeding: '出血', poison: '中毒', shock: '感电', burn: '灼伤', freeze: '冰冻', stun: '眩晕',
+        stone: '石化', hold: '束缚', slow: '减速', blind: '失明', sleep: '睡眠', confuse: '混乱', curse: '诅咒',
+    };
+    const MF_PCT_KEYS = new Set(['atkSpd', 'castSpd', 'moveSpd', 'critP', 'critM', 'crit', 'hitRate', 'avoid',
+        'pAtkPct', 'mAtkPct', 'dmgReduce', 'eqPDefPct', 'eqMDefPct']);
+
+    const mfState = {
+        open: false, attrs: new Set(), tier: 'all', selected: new Set(),
+        // custom = 输入框草稿；appliedCustom = 已点「应用」后真正参与筛选的区间
+        custom: { min: '', max: '' },
+        appliedCustom: { min: '', max: '' },
+        confirm: false, ack: false, busy: false, msg: '', msgKind: ''
+    };
+    let mfPanelEl = null;
+    let mfBarBtn = null;
+    let mfOrbMap = null;
+    let mfOrbLoading = false;
+    let mfOrbError = '';
+    let mfBadgeLoading = false;
+    let mfBadgeError = '';
+    let mfCharId = 0;
+    let mfSig = '';
+    let mfTick = null;
+
+    /** 面板打开期间轻量自刷新：等背包/属性数据到位、或物品数量变化时补渲染 */
+    function mfStartTicker() {
+        if (mfTick) return;
+        mfTick = setInterval(() => {
+            if (!mfState.open || !mfPanelEl || !mfPanelEl.isConnected) { mfStopTicker(); return; }
+            if (mfState.busy) return;
+            const store = getGameStore();
+            if (!store) return;
+            const sig = mfRowsSignature(mfBuildRows(store));
+            if (sig !== mfSig) mfRenderPanel(store);
+        }, 800);
+    }
+    function mfStopTicker() {
+        if (!mfTick) return;
+        clearInterval(mfTick);
+        mfTick = null;
+    }
+
+    function mfEsc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function mfIconUrl(path, index) {
+        if (!path) return '';
+        const key = String(path).toLowerCase().replace(/\.img$/, '').replace(/\//g, '_');
+        return '/assets/icons/sprite_' + key + '_' + (Number(index) || 0) + '.png';
+    }
+    function mfFmtVal(v) {
+        const n = Number(v) || 0;
+        return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100);
+    }
+    function mfAttrKey(m) { return String(m && m.k || '') + (m && m.e ? ':' + m.e : ''); }
+    function mfAttrLabel(key) {
+        const parts = String(key || '').split(':');
+        const k = parts[0], e = parts[1] || '';
+        let label = MF_ATTR_LABEL[k] || k || '未知属性';
+        if (k === 'statusResist' && e) label = (MF_STATUS_LABEL[e] || e) + '抗性';
+        else if (e && (k === 'elemEnh' || k === 'elemRes')) label = (MF_ELEM_LABEL[e] || e) + label;
+        return label;
+    }
+    function mfModText(m) {
+        const k = String(m && m.k || '');
+        return mfAttrLabel(mfAttrKey(m)) + ' +' + mfFmtVal(m && m.v) + (MF_PCT_KEYS.has(k) ? '%' : '');
+    }
+    function mfToken() {
+        try { return localStorage.getItem('dnf_idle_token') || ''; } catch (_) { return ''; }
+    }
+
+    /** 徽章图鉴按 item_id 建表（只依赖游戏自己的 badgeState，不额外发请求） */
+    function mfBadgeOwnedMap(store) {
+        const out = new Map();
+        const bs = store && store.badgeState ? store.badgeState.value : null;
+        const owned = bs && Array.isArray(bs.owned) ? bs.owned : [];
+        for (const b of owned) {
+            const id = Number(b && b.item_id);
+            if (!(id > 0)) continue;
+            out.set(id, { mods: Array.isArray(b.mods) ? b.mods : [], socket: b.socket || '' });
+        }
+        return out;
+    }
+
+    /** 材料页里需要筛选的行：宝珠（kind=orb）+ 徽章（kind=misc 且属于徽章图鉴） */
+    function mfBuildRows(store) {
+        const inv = store && store.inventory ? store.inventory.value : null;
+        if (!Array.isArray(inv)) return [];
+        const badges = mfBadgeOwnedMap(store);
+        const map = new Map();
+        for (const x of inv) {
+            const id = Number(x && x.item_id);
+            if (!(id > 0)) continue;
+            let type = '', mods = [], elems = [], socket = '';
+            if (x.kind === 'orb') {
+                type = 'orb';
+                const o = mfOrbMap ? mfOrbMap.get(id) : null;
+                if (o) {
+                    mods = Array.isArray(o.mods) ? o.mods.slice() : [];
+                    elems = Array.isArray(o.elems) ? o.elems : [];
+                    if (Number(o.ind) > 0) mods.push({ k: 'ind', v: Number(o.ind) });
+                }
+            } else if (badges.has(id)) {
+                type = 'badge';
+                const b = badges.get(id);
+                mods = b.mods;
+                socket = b.socket;
+            } else continue;
+            const count = Math.max(0, Math.floor(Number(x.count) || 0));
+            if (count <= 0) continue;
+            const key = type + ':' + id;
+            const hit = map.get(key);
+            if (hit) { hit.count += count; continue; }
+            map.set(key, {
+                key: key, type: type, item_id: id,
+                name: String(x.name == null ? '' : x.name).trim() || ('物品 #' + id),
+                count: count, price: Number(x.price) || 0, rarity: Number(x.rarity) || 0,
+                icon: mfIconUrl(x.icon_path, x.icon_index),
+                mods: mods, elems: elems, socket: socket
+            });
+        }
+        const rows = Array.from(map.values());
+        for (const r of rows) {
+            // 实测：徽章（misc）服务端一律拒绝出售；宝珠按售价判断
+            r.sellable = r.type === 'orb' && r.price > 0 && r.count > 0;
+            r.unsellableReason = r.type === 'orb'
+                ? (r.price > 0 ? '' : '该宝珠售价为 0，游戏内无法出售')
+                : '徽章不可出售（服务端不支持回收徽章）';
+        }
+        rows.sort((a, b) => {
+            if (a.type !== b.type) return a.type === 'orb' ? -1 : 1;
+            // 低价优先：清理场景先看到便宜货，避免高价宝珠排在最前面被误选
+            return a.price - b.price || a.rarity - b.rarity || a.item_id - b.item_id;
+        });
+        return rows;
+    }
+
+    function mfAttrValue(row, key) {
+        let v = null;
+        for (const m of row.mods) {
+            if (mfAttrKey(m) !== key) continue;
+            const n = Number(m.v);
+            if (!Number.isFinite(n)) continue;
+            v = v == null ? n : Math.max(v, n);
+        }
+        return v;
+    }
+    function mfInTier(v, tier) {
+        if (tier === 'all') return true;
+        if (tier === 'over20') return Number(v) > 20;
+        if (tier === 'custom') {
+            const n = Number(v);
+            const ap = mfState.appliedCustom;
+            const minRaw = String(ap.min == null ? '' : ap.min).trim();
+            const maxRaw = String(ap.max == null ? '' : ap.max).trim();
+            const min = minRaw === '' ? null : Number(minRaw);
+            const max = maxRaw === '' ? null : Number(maxRaw);
+            if (min != null && Number.isFinite(min) && n < min) return false;
+            if (max != null && Number.isFinite(max) && n > max) return false;
+            return true;
+        }
+        return Number(v) <= Number(tier);
+    }
+    /** 当前档位的可读描述（用于条件摘要与自定义回显） */
+    function mfTierText() {
+        if (mfState.tier === 'custom') {
+            const ap = mfState.appliedCustom;
+            const min = String(ap.min == null ? '' : ap.min).trim();
+            const max = String(ap.max == null ? '' : ap.max).trim();
+            if (min !== '' && max !== '') return '自定义 ' + min + '~' + max;
+            if (min !== '') return '自定义 ≥' + min;
+            return '自定义 ≤' + max;
+        }
+        const hit = MF_TIERS.find(t => t[0] === mfState.tier);
+        return hit ? hit[1] : '不限';
+    }
+    /** 输入框草稿是否与已应用区间不同 */
+    function mfCustomDirty() {
+        const d = mfState.custom, a = mfState.appliedCustom;
+        return String(d.min == null ? '' : d.min) !== String(a.min == null ? '' : a.min)
+            || String(d.max == null ? '' : d.max) !== String(a.max == null ? '' : a.max);
+    }
+    function mfFilteredRows(rows) {
+        const attrs = Array.from(mfState.attrs);
+        if (!attrs.length) return rows;
+        return rows.filter(r => attrs.every(k => {
+            const v = mfAttrValue(r, k);
+            return v != null && mfInTier(v, mfState.tier);
+        }));
+    }
+    function mfAttrOptions(rows) {
+        const map = new Map();
+        for (const r of rows) {
+            for (const m of r.mods) {
+                const key = mfAttrKey(m);
+                if (!key || key === 'undefined') continue;
+                const hit = map.get(key) || { key: key, n: 0 };
+                hit.n++;
+                map.set(key, hit);
+            }
+        }
+        return Array.from(map.values()).sort((a, b) => b.n - a.n || a.key.localeCompare(b.key));
+    }
+    function mfPruneSelection(rows) {
+        const keys = new Set(rows.map(r => r.key));
+        for (const k of Array.from(mfState.selected)) {
+            if (!keys.has(k)) mfState.selected.delete(k);
+        }
+    }
+    function mfRowsSignature(rows) {
+        // 带上「宝珠词条是否已就绪」：词条后到时行数不变，也要触发一次重绘
+        return (mfOrbMap ? 'o1' : 'o0') + '|' + rows.map(r => r.key + 'x' + r.count).join('|');
+    }
+
+    function mfLoadOrbs() {
+        if (mfOrbLoading || mfOrbMap) return Promise.resolve();
+        const token = mfToken();
+        if (!token) { mfOrbError = '未检测到登录凭据，无法读取宝珠属性'; return Promise.resolve(); }
+        mfOrbLoading = true;
+        mfOrbError = '';
+        return apiFetch('/api/orbs', { headers: { Authorization: 'Bearer ' + token } })
+            .then(r => {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            })
+            .then(j => {
+                const arr = j && Array.isArray(j.orbs) ? j.orbs : [];
+                if (!arr.length) throw new Error('接口未返回宝珠数据');
+                const m = new Map();
+                for (const o of arr) m.set(Number(o.id), o);
+                mfOrbMap = m;
+            })
+            .catch(e => { mfOrbError = '宝珠属性读取失败：' + ((e && e.message) || '网络异常'); })
+            .finally(() => { mfOrbLoading = false; });
+    }
+    function mfLoadBadges(store) {
+        if (mfBadgeLoading) return Promise.resolve();
+        if (store && store.badgeState && store.badgeState.value) return Promise.resolve();
+        if (!store || typeof store.loadBadges !== 'function') {
+            mfBadgeError = '当前页面无法读取徽章数据';
+            return Promise.resolve();
+        }
+        mfBadgeLoading = true;
+        mfBadgeError = '';
+        return Promise.resolve(store.loadBadges())
+            .catch(e => { mfBadgeError = '徽章属性读取失败：' + ((e && e.message) || '网络异常'); })
+            .finally(() => { mfBadgeLoading = false; });
+    }
+    function mfEnsureData(store) {
+        const tasks = [];
+        if (!mfOrbMap && !mfOrbLoading) tasks.push(mfLoadOrbs());
+        tasks.push(mfLoadBadges(store));
+        if (!tasks.length) return;
+        Promise.all(tasks).finally(() => { if (mfPanelEl && mfState.open) mfRenderPanel(getGameStore()); });
+    }
+
+    function mfEnsureStyle() {
+        if (document.getElementById('dnf-mat-filter-style')) return;
+        const st = document.createElement('style');
+        st.id = 'dnf-mat-filter-style';
+        st.textContent =
+            '.dnf-mf-mask{position:fixed;inset:0;z-index:1000004;display:flex;align-items:center;' +
+            'justify-content:center;padding:12px;background:#0008}' +
+            '.dnf-mf-panel{display:flex;flex-direction:column;width:min(620px,calc(100vw - 24px));' +
+            'max-height:calc(100vh - 24px);box-sizing:border-box;overflow:hidden;border-radius:12px;' +
+            'border:1px solid #9b7645;background:#211a13;color:#edddc3;box-shadow:0 12px 36px #0009;' +
+            'font:13px/1.5 Microsoft YaHei,sans-serif;overflow-wrap:anywhere;word-break:break-word}' +
+            '.dnf-mf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;' +
+            'flex:0 0 auto;padding:10px 14px;background:#302319;border-bottom:1px solid #80613e}' +
+            '.dnf-mf-title{color:#ffd794;font-size:15px;font-weight:700;line-height:1.3}' +
+            '.dnf-mf-sub{color:#baa78e;font-size:12px;line-height:1.4}' +
+            '.dnf-mf-x{flex:0 0 auto;min-width:30px;min-height:30px;background:none;border:0;color:#dfc79e;' +
+            'font-size:22px;line-height:1;cursor:pointer}' +
+            '.dnf-mf-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:10px 14px;' +
+            'overscroll-behavior:contain}' +
+            '.dnf-mf-sec{margin-bottom:10px}' +
+            '.dnf-mf-sec-t{color:#ffd794;font-size:12px;font-weight:700;line-height:1.4;margin-bottom:5px}' +
+            '.dnf-mf-chips{display:flex;flex-wrap:wrap;gap:6px}' +
+            '.dnf-mf-chip{min-height:26px;padding:2px 9px;border-radius:13px;border:1px solid #6d5533;' +
+            'background:#2b2118;color:#e6d3b3;cursor:pointer;font:12px/20px Microsoft YaHei,sans-serif}' +
+            '.dnf-mf-chip.on{border-color:#c7751a;background:#4a3416;color:#ffd794}' +
+            '.dnf-mf-chip small{opacity:.72;margin-left:3px}' +
+            '.dnf-mf-hint{color:#baa78e;font-size:12px;line-height:1.5;margin:2px 0 6px}' +
+            '.dnf-mf-sum{color:#baa78e;font-size:12px;line-height:1.5;margin:6px 0}' +
+            '.dnf-mf-list{max-height:min(46vh,360px);overflow-y:auto;border:1px solid #3f3123;' +
+            'border-radius:8px;background:#1a130c;overscroll-behavior:contain}' +
+            '.dnf-mf-row{display:flex;align-items:center;gap:8px;padding:6px 8px;' +
+            'border-bottom:1px solid #2c2318;cursor:pointer}' +
+            '.dnf-mf-row:last-child{border-bottom:0}' +
+            '.dnf-mf-row.off{opacity:.62;cursor:default}' +
+            '.dnf-mf-row input{flex:0 0 auto;width:15px;height:15px;margin:0;accent-color:#c08b4a}' +
+            '.dnf-mf-ico{flex:0 0 auto;width:26px;height:26px;object-fit:contain}' +
+            '.dnf-mf-main{flex:1 1 auto;min-width:0}' +
+            '.dnf-mf-name{color:#f4e2c2;font-size:12px;line-height:1.4;overflow:hidden;' +
+            'text-overflow:ellipsis;white-space:nowrap}' +
+            '.dnf-mf-attrs{color:#c8b593;font-size:11px;line-height:1.45;overflow-wrap:anywhere}' +
+            '.dnf-mf-tag{display:inline-block;margin-left:4px;padding:0 4px;border-radius:4px;' +
+            'border:1px solid #6d5533;color:#ffd794;font-size:10px;line-height:14px;vertical-align:1px}' +
+            '.dnf-mf-meta{flex:0 0 auto;text-align:right;font-size:11px;line-height:1.45;color:#c8b593}' +
+            '.dnf-mf-meta .no{color:#ff9a9a}' +
+            '.dnf-mf-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;' +
+            'flex-wrap:wrap;padding:10px 14px;border-top:1px solid #56422f;background:#241b12}' +
+            '.dnf-mf-footinfo{font-size:12px;color:#e6d3b3}' +
+            '.dnf-mf-btns{display:flex;gap:8px;flex-wrap:wrap}' +
+            '.dnf-mf-btn{min-height:32px;padding:0 12px;border-radius:6px;border:1px solid #8f6d3f;' +
+            'background:#2a2118;color:#e6d3b3;cursor:pointer;font:700 12px/1 Microsoft YaHei,sans-serif}' +
+            '.dnf-mf-btn.primary{border-color:#c7751a;background:linear-gradient(180deg,#f0a23d,#d47e1c);' +
+            'color:#1a1206}' +
+            '.dnf-mf-btn[disabled]{opacity:.5;cursor:not-allowed}' +
+            '.dnf-mf-warn{color:#ff9a9a;font-size:12px;line-height:1.55;border:1px solid #7a3232;' +
+            'background:#2c1717;border-radius:6px;padding:6px 8px;margin-bottom:8px}' +
+            '.dnf-mf-cline{display:flex;justify-content:space-between;gap:8px;padding:3px 0;' +
+            'border-bottom:1px dashed #3f3123;font-size:12px;color:#e6d3b3}' +
+            '.dnf-mf-ack{display:flex;align-items:center;gap:8px;margin:10px 0 6px;' +
+            'font-size:12px;color:#ffd794;cursor:pointer}' +
+            '.dnf-mf-ack input{flex:0 0 auto;width:16px;height:16px;margin:0;accent-color:#c08b4a}' +
+            '.dnf-mf-msg{min-height:16px;font-size:12px;line-height:1.5;color:#c8b593}' +
+            '.dnf-mf-msg.err{color:#ff9a9a}' +
+            '.dnf-mf-msg.ok{color:#8ee6a0}' +
+            '.dnf-mf-range{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;' +
+            'font-size:12px;color:#c8b593}' +
+            '.dnf-mf-range.on{color:#ffd794}' +
+            '.dnf-mf-num{width:78px;height:26px;box-sizing:border-box;padding:0 6px;border-radius:5px;' +
+            'border:1px solid #6d5533;background:#1a130c;color:#f4e2c2;font:12px Microsoft YaHei,sans-serif}' +
+            '.dnf-mf-num:focus{outline:none;border-color:#c7751a}' +
+            '.dnf-mf-dirty{color:#ffb15e;font-size:11px}';
+        (document.head || document.documentElement).appendChild(st);
+    }
+
+    function mfEnsurePanel() {
+        if (mfPanelEl && mfPanelEl.isConnected) return mfPanelEl;
+        mfEnsureStyle();
+        const mask = document.createElement('div');
+        mask.className = 'dnf-mf-mask';
+        mask.setAttribute('data-dnf-mat-filter-panel', '1');
+        const panel = document.createElement('div');
+        panel.className = 'dnf-mf-panel';
+        panel.setAttribute('role', 'dialog');
+        panel.setAttribute('aria-label', '材料页宝珠徽章筛选');
+        mask.appendChild(panel);
+        mask.addEventListener('click', e => {
+            if (e.target === mask && !mfState.busy) mfClosePanel();
+        });
+        panel.addEventListener('click', e => {
+            const btn = e.target && e.target.closest ? e.target.closest('[data-mfbtn]') : null;
+            if (!btn) return;
+            e.preventDefault();
+            e.stopPropagation();
+            mfHandleAction(btn.getAttribute('data-mfbtn'));
+        });
+        panel.addEventListener('change', e => {
+            const el = e.target;
+            if (!el || !el.getAttribute) return;
+            const key = el.getAttribute('data-mfsel');
+            if (key) {
+                if (el.checked) mfState.selected.add(key);
+                else mfState.selected.delete(key);
+                mfRenderPanel(getGameStore());
+                return;
+            }
+            if (el.getAttribute('data-mfack') === '1') {
+                mfState.ack = !!el.checked;
+                mfRenderPanel(getGameStore());
+            }
+        });
+        panel.addEventListener('input', e => {
+            const el = e.target;
+            if (!el || !el.getAttribute) return;
+            // 输入过程中只记状态、不重绘，避免输入框失焦
+            if (el.getAttribute('data-mfmin') === '1') mfState.custom.min = el.value;
+            else if (el.getAttribute('data-mfmax') === '1') mfState.custom.max = el.value;
+            else return;
+            // 输入时即时提示「未应用」，但不整块重绘，避免输入框失焦
+            const dirty = mfPanelEl ? mfPanelEl.querySelector('[data-mfdirty]') : null;
+            if (dirty) {
+                dirty.style.display = (mfState.tier === 'custom' && mfCustomDirty()) ? 'inline' : 'none';
+            }
+        });
+        panel.addEventListener('keydown', e => {
+            const el = e.target;
+            if (!el || !el.getAttribute || e.key !== 'Enter') return;
+            if (el.getAttribute('data-mfmin') === '1' || el.getAttribute('data-mfmax') === '1') {
+                e.preventDefault();
+                mfHandleAction('applycustom');
+            }
+        });
+        document.body.appendChild(mask);
+        mfPanelEl = mask;
+        return mask;
+    }
+
+    function mfClosePanel(force) {
+        if (mfState.busy && !force) return;
+        mfStopTicker();
+        if (mfPanelEl) { mfPanelEl.remove(); mfPanelEl = null; }
+        mfState.open = false;
+        mfState.confirm = false;
+        mfState.ack = false;
+    }
+    function mfResetAll() {
+        mfStopTicker();
+        mfState.open = false;
+        mfState.attrs = new Set();
+        mfState.tier = 'all';
+        mfState.custom = { min: '', max: '' };
+        mfState.appliedCustom = { min: '', max: '' };
+        mfState.selected = new Set();
+        mfState.confirm = false;
+        mfState.ack = false;
+        mfState.msg = '';
+        mfState.msgKind = '';
+        mfSig = '';
+        if (mfPanelEl) { mfPanelEl.remove(); mfPanelEl = null; }
+    }
+
+    function mfOpenPanel(store) {
+        mfState.open = true;
+        mfState.confirm = false;
+        mfState.ack = false;
+        mfState.msg = '';
+        mfState.msgKind = '';
+        mfSig = '';
+        mfEnsureData(store);
+        mfRenderPanel(store);
+        mfStartTicker();
+    }
+
+    function mfHandleAction(act) {
+        if (!act) return;
+        if (act === 'close') { if (!mfState.busy) mfClosePanel(); return; }
+        if (act === 'retry') { mfOrbError = ''; mfBadgeError = ''; mfEnsureData(getGameStore()); mfRenderPanel(getGameStore()); return; }
+        if (act.indexOf('attr:') === 0) {
+            const k = act.slice(5);
+            if (mfState.attrs.has(k)) mfState.attrs.delete(k);
+            else mfState.attrs.add(k);
+            mfState.selected = new Set();
+            mfState.confirm = false;
+            mfState.ack = false;
+            mfState.msg = '';
+            mfState.msgKind = '';
+            mfRenderPanel(getGameStore());
+            return;
+        }
+        if (act.indexOf('tier:') === 0) {
+            mfState.tier = act.slice(5);
+            mfState.selected = new Set();
+            mfState.confirm = false;
+            mfState.ack = false;
+            mfState.msg = '';
+            mfState.msgKind = '';
+            mfRenderPanel(getGameStore());
+            return;
+        }
+        if (act === 'applycustom') {
+            const minRaw = String(mfState.custom.min == null ? '' : mfState.custom.min).trim();
+            const maxRaw = String(mfState.custom.max == null ? '' : mfState.custom.max).trim();
+            const min = minRaw === '' ? null : Number(minRaw);
+            const max = maxRaw === '' ? null : Number(maxRaw);
+            if (!minRaw && !maxRaw) {
+                mfState.msg = '自定义区间：请至少填写最小值或最大值';
+                mfState.msgKind = 'err';
+                mfRenderPanel(getGameStore());
+                return;
+            }
+            if ((min != null && !Number.isFinite(min)) || (max != null && !Number.isFinite(max))) {
+                mfState.msg = '自定义区间：请输入有效数字';
+                mfState.msgKind = 'err';
+                mfRenderPanel(getGameStore());
+                return;
+            }
+            if (min != null && max != null && min > max) {
+                mfState.msg = '自定义区间：最小值不能大于最大值';
+                mfState.msgKind = 'err';
+                mfRenderPanel(getGameStore());
+                return;
+            }
+            mfState.tier = 'custom';
+            mfState.appliedCustom = { min: minRaw, max: maxRaw };
+            mfState.selected = new Set();
+            mfState.confirm = false;
+            mfState.ack = false;
+            mfState.msg = '已应用 ' + mfTierText() + '，多属性需同时落入该区间';
+            mfState.msgKind = 'ok';
+            mfRenderPanel(getGameStore());
+            return;
+        }
+        if (act === 'clear') {
+            mfState.selected = new Set();
+            mfState.confirm = false;
+            mfState.ack = false;
+            mfRenderPanel(getGameStore());
+            return;
+        }
+        if (act === 'selectall') {
+            const store = getGameStore();
+            const rows = mfFilteredRows(mfBuildRows(store)).filter(r => r.sellable);
+            mfState.selected = new Set(rows.map(r => r.key));
+            mfState.confirm = false;
+            mfState.ack = false;
+            mfRenderPanel(store);
+            return;
+        }
+        if (act === 'sell') {
+            if (!mfState.selected.size) return;
+            mfState.confirm = true;
+            mfState.ack = false;
+            mfState.msg = '';
+            mfState.msgKind = '';
+            mfRenderPanel(getGameStore());
+            return;
+        }
+        if (act === 'back') {
+            mfState.confirm = false;
+            mfState.ack = false;
+            mfRenderPanel(getGameStore());
+            return;
+        }
+        if (act === 'dosell') {
+            if (!mfState.busy) mfDoSell(getGameStore());
+        }
+    }
+
+    /** 只出售勾选项；卖前重新按当前背包核对，数量/可售状态有变化立即中止 */
+    async function mfDoSell(store) {
+        if (!store || mfState.busy) return;
+        const rows = mfBuildRows(store);
+        const map = new Map(rows.map(r => [r.key, r]));
+        const picked = [];
+        for (const k of mfState.selected) {
+            const r = map.get(k);
+            if (r) picked.push(r);
+        }
+        if (!picked.length || picked.length !== mfState.selected.size || picked.some(r => !r.sellable)) {
+            mfState.msg = '勾选的物品已变化（可能已出售或变为不可出售），本次已中止，请重新勾选。';
+            mfState.msgKind = 'err';
+            mfState.confirm = false;
+            mfState.ack = false;
+            mfState.selected = new Set();
+            mfRenderPanel(store);
+            return;
+        }
+        if (!mfState.ack) return;
+        mfState.busy = true;
+        mfState.msg = '';
+        mfState.msgKind = '';
+        mfRenderPanel(store);
+        try {
+            const data = await postCharacterApi(store, 'sell-batch', {
+                instance_ids: [],
+                items: picked.map(r => ({ item_id: r.item_id, count: r.count }))
+            }, 20000, '批量出售失败');
+            const sold = Number(data && data.sold) || 0;
+            const gold = Number(data && data.gold_gained) || 0;
+            const skipped = Number(data && data.skipped) || 0;
+            mfState.selected = new Set();
+            mfState.confirm = false;
+            mfState.ack = false;
+            mfState.msg = '已出售 ' + sold + ' 项，获得 ' + gold.toLocaleString('zh-CN') + ' 金币' +
+                (skipped ? '（' + skipped + ' 项被跳过）' : '');
+            mfState.msgKind = skipped ? '' : 'ok';
+            // 先落结果、立即回到筛选视图，再后台刷新背包（避免刷新慢时一直停在确认页）
+            mfState.busy = false;
+            mfRenderPanel(getGameStore());
+            showTip(mfState.msg);
+            // 已出售成功：刷新失败只记日志，不能把结果改写成「出售失败」
+            try {
+                if (typeof store.loadInventory === 'function') await store.loadInventory();
+            } catch (refreshErr) {
+                log('[材料筛选] 出售后刷新背包失败:', refreshErr && refreshErr.message);
+            }
+        } catch (err) {
+            mfState.msg = (err && err.message) || '批量出售失败，请稍后重试';
+            mfState.msgKind = 'err';
+        } finally {
+            mfState.busy = false;
+            mfRenderPanel(getGameStore());
+        }
+    }
+
+    function mfRowAttrsText(r) {
+        if (!r.mods.length) {
+            if (r.type === 'orb' && !mfOrbMap) return '属性待加载…';
+            if (r.type === 'badge' && !mfBadgeLoading) return '属性待加载…';
+            return '无属性词条';
+        }
+        const parts = r.mods.map(mfModText);
+        const elems = (r.elems || []).map(e => (MF_ELEM_LABEL[e] || e) + '属性攻击');
+        if (elems.length) parts.push(elems.join('、'));
+        const socket = r.type === 'badge' && r.socket ? '槽位 ' + r.socket + ' · ' : '';
+        return socket + parts.join(' · ');
+    }
+
+    function mfRenderPanel(store) {
+        if (!mfState.open) return;
+        const mask = mfEnsurePanel();
+        const panel = mask.firstChild;
+        // 勾选/筛选会整块重绘，先记住列表与内容区的滚动位置，避免跳回顶部
+        const oldBody = panel.querySelector('.dnf-mf-body');
+        const oldList = panel.querySelector('.dnf-mf-list');
+        const keepBodyScroll = oldBody ? oldBody.scrollTop : 0;
+        const keepListScroll = oldList ? oldList.scrollTop : 0;
+        const st = store || getGameStore();
+        const rows = st ? mfBuildRows(st) : [];
+        mfPruneSelection(rows);
+        mfSig = mfRowsSignature(rows);
+        const filtered = mfFilteredRows(rows);
+        const orbN = filtered.filter(r => r.type === 'orb').length;
+        const badgeN = filtered.length - orbN;
+        const selRows = filtered.filter(r => mfState.selected.has(r.key) && r.sellable);
+        const selGold = selRows.reduce((sum, r) => sum + r.price * r.count, 0);
+        const hasFilter = mfState.attrs.size > 0 || mfState.tier !== 'all';
+        const badgeReady = !!(st && st.badgeState && st.badgeState.value);
+
+        let body = '';
+        if (mfState.confirm) {
+            const lines = selRows.map(r => '<div class="dnf-mf-cline"><span>' + mfEsc(r.name) + ' ×' + r.count +
+                '</span><span>+' + (r.price * r.count).toLocaleString('zh-CN') + ' 金币</span></div>').join('');
+            body =
+                '<div class="dnf-mf-body">' +
+                '<div class="dnf-mf-warn">出售不可撤销。请逐条核对：只出售下列 ' + selRows.length +
+                ' 项，未勾选或被筛掉的物品不会被出售。</div>' +
+                '<div>' + (lines || '<div class="dnf-mf-hint">没有可出售的勾选项</div>') + '</div>' +
+                '<div class="dnf-mf-sum">合计 ' + selRows.length + ' 项 / 共 ' +
+                selRows.reduce((s, r) => s + r.count, 0) + ' 个 · 预计获得 ' +
+                selGold.toLocaleString('zh-CN') + ' 金币</div>' +
+                '<label class="dnf-mf-ack"><input type="checkbox" data-mfack="1"' + (mfState.ack ? ' checked' : '') +
+                (mfState.busy ? ' disabled' : '') + '> 我已核对，仅出售以上勾选的物品</label>' +
+                '<div class="dnf-mf-msg ' + (mfState.msgKind || '') + '">' + mfEsc(mfState.msg) + '</div>' +
+                '</div>' +
+                '<div class="dnf-mf-foot"><div class="dnf-mf-footinfo">' +
+                (mfState.busy ? '正在出售…' : '确认后立即调用游戏原生批量出售') + '</div>' +
+                '<div class="dnf-mf-btns">' +
+                '<button type="button" class="dnf-mf-btn" data-mfbtn="back"' + (mfState.busy ? ' disabled' : '') + '>返回筛选</button>' +
+                '<button type="button" class="dnf-mf-btn primary" data-mfbtn="dosell"' +
+                (mfState.busy || !mfState.ack || !selRows.length ? ' disabled' : '') + '>' +
+                (mfState.busy ? '出售中…' : '确认出售') + '</button>' +
+                '</div></div>';
+        } else {
+            const options = mfAttrOptions(rows);
+            const chips = options.map(o => '<button type="button" class="dnf-mf-chip' +
+                (mfState.attrs.has(o.key) ? ' on' : '') + '" data-mfbtn="attr:' + mfEsc(o.key) + '">' +
+                mfEsc(mfAttrLabel(o.key)) + '<small>' + o.n + '</small></button>').join('');
+            const tierChips = MF_TIERS.map(t => '<button type="button" class="dnf-mf-chip' +
+                (mfState.tier === t[0] ? ' on' : '') + '" data-mfbtn="tier:' + t[0] + '">' + t[1] + '</button>').join('');
+            const list = filtered.length ? filtered.map(r => {
+                const checked = mfState.selected.has(r.key) ? ' checked' : '';
+                const disabled = r.sellable ? '' : ' disabled';
+                const meta = r.sellable
+                    ? '×' + r.count + '<br>' + r.price.toLocaleString('zh-CN') + '/个'
+                    : '×' + r.count + '<br><span class="no">不可出售</span>';
+                return '<label class="dnf-mf-row' + (r.sellable ? '' : ' off') + '" title="' +
+                    mfEsc(r.sellable ? '勾选后可批量出售（整组出售）' : r.unsellableReason) + '">' +
+                    '<input type="checkbox" data-mfsel="' + mfEsc(r.key) + '"' + checked + disabled + '>' +
+                    (r.icon ? '<img class="dnf-mf-ico" loading="lazy" alt="" src="' + mfEsc(r.icon) + '">' : '') +
+                    '<div class="dnf-mf-main"><div class="dnf-mf-name">' + mfEsc(r.name) +
+                    '<span class="dnf-mf-tag">' + (r.type === 'orb' ? '宝珠' : '徽章') + '</span></div>' +
+                    '<div class="dnf-mf-attrs">' + mfEsc(mfRowAttrsText(r)) + '</div></div>' +
+                    '<div class="dnf-mf-meta">' + meta + '</div></label>';
+            }).join('') : '<div class="dnf-mf-hint" style="padding:8px">没有符合条件的宝珠 / 徽章</div>';
+
+            const status = [];
+            if (mfOrbLoading || mfBadgeLoading) status.push('正在读取属性数据…');
+            if (mfOrbError) status.push(mfOrbError);
+            if (mfBadgeError) status.push(mfBadgeError);
+            if (!badgeReady && !mfBadgeLoading && !mfBadgeError) status.push('徽章属性待加载');
+            const statusHtml = status.length
+                ? '<div class="dnf-mf-hint">' + mfEsc(status.join('；')) +
+                  ' <button type="button" class="dnf-mf-btn" style="min-height:24px;padding:0 8px" data-mfbtn="retry">重试</button></div>'
+                : '';
+            const condAttrs = Array.from(mfState.attrs).map(mfAttrLabel).join(' + ');
+
+            body =
+                '<div class="dnf-mf-body">' +
+                '<div class="dnf-mf-sec"><div class="dnf-mf-sec-t">属性种类（多选取交集：同时勾选「移动速度」「攻击速度」= 两项都具备）</div>' +
+                '<div class="dnf-mf-chips">' + (chips || '<span class="dnf-mf-hint">暂无可筛选属性</span>') + '</div></div>' +
+                '<div class="dnf-mf-sec"><div class="dnf-mf-sec-t">加成数额（作用于所选属性；多属性需同时落档）</div>' +
+                '<div class="dnf-mf-chips">' + tierChips + '</div>' +
+                '<div class="dnf-mf-range' + (mfState.tier === 'custom' ? ' on' : '') + '">' +
+                '<span>自定义区间</span>' +
+                '<input class="dnf-mf-num" type="number" step="0.1" data-mfmin="1" placeholder="最小值" value="' +
+                mfEsc(mfState.custom.min) + '">' +
+                '<span>~</span>' +
+                '<input class="dnf-mf-num" type="number" step="0.1" data-mfmax="1" placeholder="最大值" value="' +
+                mfEsc(mfState.custom.max) + '">' +
+                '<button type="button" class="dnf-mf-btn" style="min-height:26px;padding:0 9px" data-mfbtn="applycustom">应用</button>' +
+                '<span class="dnf-mf-dirty" data-mfdirty="1" style="display:' +
+                (mfState.tier === 'custom' && mfCustomDirty() ? 'inline' : 'none') + '">输入未应用</span>' +
+                '<span>只填一侧＝单边限制</span></div></div>' +
+                statusHtml +
+                (mfState.msg ? '<div class="dnf-mf-msg ' + (mfState.msgKind || '') + '">' + mfEsc(mfState.msg) + '</div>' : '') +
+                '<div class="dnf-mf-sum">命中 ' + filtered.length + ' 项（宝珠 ' + orbN + ' / 徽章 ' + badgeN +
+                '）· 可出售 ' + filtered.filter(r => r.sellable).length + ' 项 · 已勾选 ' + selRows.length + ' 项' +
+                (hasFilter
+                    ? ' · 条件：' + (condAttrs || '不限属性') + (mfState.tier !== 'all' ? ' · ' + mfTierText() : '')
+                    : ' · 当前未设属性条件，显示全部') + '</div>' +
+                '<div class="dnf-mf-list">' + list + '</div>' +
+                '</div>' +
+                '<div class="dnf-mf-foot"><div class="dnf-mf-footinfo">已勾选 ' + selRows.length + ' 项 · 预计 ' +
+                selGold.toLocaleString('zh-CN') + ' 金币</div>' +
+                '<div class="dnf-mf-btns">' +
+                '<button type="button" class="dnf-mf-btn" data-mfbtn="selectall"' +
+                (filtered.some(r => r.sellable) ? '' : ' disabled') + '>全选可售</button>' +
+                '<button type="button" class="dnf-mf-btn" data-mfbtn="clear"' +
+                (selRows.length ? '' : ' disabled') + '>清空勾选</button>' +
+                '<button type="button" class="dnf-mf-btn primary" data-mfbtn="sell"' +
+                (selRows.length ? '' : ' disabled') + '>出售选中（' + selRows.length + '）</button>' +
+                '</div></div>';
+        }
+        panel.innerHTML =
+            '<div class="dnf-mf-head"><div><div class="dnf-mf-title">材料页筛选 · 宝珠 / 徽章</div>' +
+            '<div class="dnf-mf-sub">属性多选取交集 · 加成数额分档 · 仅出售勾选项</div></div>' +
+            '<button type="button" class="dnf-mf-x" data-mfbtn="close" aria-label="关闭">×</button></div>' + body;
+        const newBody = panel.querySelector('.dnf-mf-body');
+        const newList = panel.querySelector('.dnf-mf-list');
+        if (newBody && oldBody) newBody.scrollTop = keepBodyScroll;
+        if (newList && oldList) newList.scrollTop = keepListScroll;
+    }
+
+    /** 材料页工具栏入口：只加一个插件按钮，其他界面移除 */
+    function applyMaterialFilterButton() {
+        const store = getGameStore();
+        const active = !!(store && store.tab && store.tab.value === 'bag'
+            && store.bagSub && store.bagSub.value === 'material');
+        if (!active) {
+            if (mfBarBtn) { mfBarBtn.remove(); mfBarBtn = null; }
+            if (mfPanelEl) mfClosePanel(true);
+            return;
+        }
+        const cid = store.charId ? Number(store.charId.value) : 0;
+        if (mfCharId !== cid) {
+            mfCharId = cid;
+            mfResetAll();
+        }
+        const tab = document.querySelector('.bag-tab');
+        if (!tab) return;
+        const toolbar = Array.prototype.find.call(tab.children, c => c && c.classList && c.classList.contains('bag-toolbar'));
+        if (!toolbar) return;
+        let btn = toolbar.querySelector('[data-dnf-mat-filter]');
+        if (!btn) {
+            btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'sm';
+            btn.setAttribute('data-dnf-mat-filter', '1');
+            btn.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                mfOpenPanel(getGameStore());
+            });
+            toolbar.appendChild(btn);
+        }
+        mfBarBtn = btn;
+        const filtering = mfState.attrs.size > 0;
+        btn.textContent = '宝珠/徽章筛选' + (filtering ? '•' : '');
+        btn.title = '按属性种类（可多选取交集）与加成数额分档筛选材料页的宝珠/徽章，勾选后可批量出售';
+    }
+
+    /* ============================================================
      * 背包材料/消耗品「上架拍卖」按钮（v5.98）
      *
      * 不做自建接口：直接调用游戏 store 的原生上架流程
@@ -5832,6 +6622,7 @@
         applyWarehouseQuickDeposit();
         applyEquipBagSort();
         applyOwnedCountBadges();
+        applyMaterialFilterButton();
         applyCraftProtectBuyButton();
         ampEnsureInline();
         applyClearBoxAllButton();
