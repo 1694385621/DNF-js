@@ -1,1 +1,1 @@
-{"version":"6.23","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"v6.23 材料页宝珠出售、徽章存仓取消二次确认：勾选后直接执行，保留失败与数量变化中止校验，执行后刷新并汇总结果；徽章页「可镶嵌徽章」候选列表新增与材料页一致的筛选（属性多选交集、加成档位、自定义区间），只影响候选卡片显示，不改变游戏原生镶嵌行为；槽位切换自动重置条件，属性不在候选中时自动清理。"}
+{"version":"6.24","url":"https://gh-proxy.com/https://raw.githubusercontent.com/1694385621/DNF-js/main/dnf-helper.js","notes":"v6.24 徽章支持出售：实测徽章不走 /sell-batch（会被跳过），改用游戏独立接口 /badge-sell，统一 100 金币/个；材料页徽章页签新增价格列（100/个）、可售状态、出售入口与金币汇总，勾选后可出售，存仓入口保留；宝珠继续走 /sell-batch；徽章页候选筛选未改动。"}
