@@ -1,8 +1,8 @@
 ﻿// ==UserScript==
 // @name         DNF挂机助手
 // @namespace    http://tampermonkey.net/
-// @version      6.22
-// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数；v6.18 新增背包「一键开罐」（金币罐/深渊宝珠，每批最多 100 个、可随时停止、汇总金币与邀请函）+ 装备图鉴改用装备词典分页发现并只对新增 id 补详情（不再枚举 7,745 个 ID，保留旧 ID 段扫描兜底）+ 宝珠图鉴补史诗品质与硬直恢复/异常状态抗性词条 + 图鉴新增「罐子/宝珠」分组（显示持有数、可直接开 1/全开））；v6.19 自动增幅补券改买商城现售的《强化增幅保护券》（item_id 8326，5,000,000 金币/张；青铜券 8325 已下架），补到 N 张阈值继续生效 + 游戏英文文案汉化（level too low→等级不足、class cannot use this item→职业不符无法使用、异次元属性/红字按钮 str/intel/vit/spr→力量/智力/体力/精神，只改插件层显示不动游戏代码）+ 背包材料页「宝珠/徽章」二次筛选（属性种类多选、同选多项取交集；加成数额分档 ≤5/≤10/≤20/>20；结果可勾选，二次核对后调用原生批量出售，徽章因服务端不支持回收自动排除；v6.20 加成数额新增自定义区间：只填最小值、只填最大值或 min~max，固定档位保留，多属性仍需同时落入该区间；v6.21 材料页筛选拆分为「宝珠 / 徽章」两个独立页签，各自保留筛选与勾选状态，精简面板文案；徽章改为批量存仓（二次核对 + 存后按背包数量校验），宝珠保留批量出售；v6.22 修复某属性物品被清空后属性标签消失、条件仍在导致结果全空且无法取消的问题：已选属性保留可点击取消，属性在数据源中确实不存在时自动清理）
+// @version      6.23
+// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数；v6.18 新增背包「一键开罐」（金币罐/深渊宝珠，每批最多 100 个、可随时停止、汇总金币与邀请函）+ 装备图鉴改用装备词典分页发现并只对新增 id 补详情（不再枚举 7,745 个 ID，保留旧 ID 段扫描兜底）+ 宝珠图鉴补史诗品质与硬直恢复/异常状态抗性词条 + 图鉴新增「罐子/宝珠」分组（显示持有数、可直接开 1/全开））；v6.19 自动增幅补券改买商城现售的《强化增幅保护券》（item_id 8326，5,000,000 金币/张；青铜券 8325 已下架），补到 N 张阈值继续生效 + 游戏英文文案汉化（level too low→等级不足、class cannot use this item→职业不符无法使用、异次元属性/红字按钮 str/intel/vit/spr→力量/智力/体力/精神，只改插件层显示不动游戏代码）+ 背包材料页「宝珠/徽章」二次筛选（属性种类多选、同选多项取交集；加成数额分档 ≤5/≤10/≤20/>20；结果可勾选，二次核对后调用原生批量出售，徽章因服务端不支持回收自动排除；v6.20 加成数额新增自定义区间：只填最小值、只填最大值或 min~max，固定档位保留，多属性仍需同时落入该区间；v6.21 材料页筛选拆分为「宝珠 / 徽章」两个独立页签，各自保留筛选与勾选状态，精简面板文案；徽章改为批量存仓（二次核对 + 存后按背包数量校验），宝珠保留批量出售；v6.22 修复某属性物品被清空后属性标签消失、条件仍在导致结果全空且无法取消的问题：已选属性保留可点击取消，属性在数据源中确实不存在时自动清理；v6.23 材料页出售/存仓取消二次确认，勾选后直接执行并汇总结果；徽章页「可镶嵌徽章」候选列表新增与材料页一致的属性交集、加成档位与自定义区间筛选，仅影响候选显示）
 // @author       You
 // @match        *://shileshihu.cn/*
 // @match        *://www.shileshihu.cn/*
@@ -265,7 +265,7 @@
     };
 
     /** 脚本版本（正文统一引用，升级只需改这里 + @version 元数据） */
-    const VERSION = '6.22';
+    const VERSION = '6.23';
 
     /**
      * 游戏接口 GET 统一超时（v5.90）
@@ -4563,9 +4563,9 @@
         return rows;
     }
 
-    function mfAttrValue(row, key) {
+    function mfAttrValueOf(mods, key) {
         let v = null;
-        for (const m of row.mods) {
+        for (const m of (mods || [])) {
             if (mfAttrKey(m) !== key) continue;
             const n = Number(m.v);
             if (!Number.isFinite(n)) continue;
@@ -4573,12 +4573,15 @@
         }
         return v;
     }
-    function mfInTier(v, tier) {
+    function mfAttrValue(row, key) {
+        return mfAttrValueOf(row.mods, key);
+    }
+    function mfTierOk(v, tier, custom) {
         if (tier === 'all') return true;
         if (tier === 'over20') return Number(v) > 20;
         if (tier === 'custom') {
             const n = Number(v);
-            const ap = mfState.appliedCustom;
+            const ap = custom || {};
             const minRaw = String(ap.min == null ? '' : ap.min).trim();
             const maxRaw = String(ap.max == null ? '' : ap.max).trim();
             const min = minRaw === '' ? null : Number(minRaw);
@@ -4588,6 +4591,9 @@
             return true;
         }
         return Number(v) <= Number(tier);
+    }
+    function mfInTier(v, tier) {
+        return mfTierOk(v, tier, mfState.appliedCustom);
     }
     /** 当前档位的可读描述（用于条件摘要与自定义回显） */
     function mfTierText() {
@@ -4802,7 +4808,14 @@
             '.dnf-mf-num{width:78px;height:26px;box-sizing:border-box;padding:0 6px;border-radius:5px;' +
             'border:1px solid #6d5533;background:#1a130c;color:#f4e2c2;font:12px Microsoft YaHei,sans-serif}' +
             '.dnf-mf-num:focus{outline:none;border-color:#c7751a}' +
-            '.dnf-mf-dirty{color:#ffb15e;font-size:11px}';
+            '.dnf-mf-dirty{color:#ffb15e;font-size:11px}' +
+            '.dnf-bsf{display:flex;flex-direction:column;gap:6px;padding:8px 10px;margin:2px 0 8px;' +
+            'border:1px solid #3f3123;border-radius:8px;background:#1a130c}' +
+            '.dnf-bsf-line{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}' +
+            '.dnf-bsf-t{flex:0 0 auto;color:#ffd794;font-size:12px;font-weight:700;line-height:26px}' +
+            '.dnf-bsf .dnf-mf-chips{flex:1 1 auto;min-width:0}' +
+            '.dnf-bsf .dnf-mf-range{margin-top:0}' +
+            '.dnf-bsf-count{margin-left:auto;color:#baa78e;font-size:12px;line-height:26px}';
         (document.head || document.documentElement).appendChild(st);
     }
 
@@ -4992,21 +5005,13 @@
             return;
         }
         if (act === 'sell') {
-            if (mfState.tab !== 'orb' || !mfState.selected.size) return;
-            mfState.confirm = true;
-            mfState.ack = false;
-            mfState.msg = '';
-            mfState.msgKind = '';
-            mfRenderPanel(getGameStore());
+            if (mfState.tab !== 'orb' || !mfState.selected.size || mfState.busy) return;
+            mfDoSell(getGameStore());
             return;
         }
         if (act === 'deposit') {
-            if (mfState.tab !== 'badge' || !mfState.selected.size) return;
-            mfState.confirm = true;
-            mfState.ack = false;
-            mfState.msg = '';
-            mfState.msgKind = '';
-            mfRenderPanel(getGameStore());
+            if (mfState.tab !== 'badge' || !mfState.selected.size || mfState.busy) return;
+            mfDoDeposit(getGameStore());
             return;
         }
         if (act === 'back') {
@@ -5016,11 +5021,10 @@
             return;
         }
         if (act === 'dosell') {
-            if (!mfState.busy && mfState.tab === 'orb') mfDoSell(getGameStore());
             return;
         }
         if (act === 'dodeposit') {
-            if (!mfState.busy && mfState.tab === 'badge') mfDoDeposit(getGameStore());
+            return;
         }
     }
 
@@ -5043,7 +5047,6 @@
             mfRenderPanel(store);
             return;
         }
-        if (!mfState.ack) return;
         mfState.busy = true;
         mfState.msg = '';
         mfState.msgKind = '';
@@ -5100,7 +5103,6 @@
             mfRenderPanel(store);
             return;
         }
-        if (!mfState.ack) return;
         mfState.busy = true;
         mfState.msg = '';
         mfState.msgKind = '';
@@ -5205,33 +5207,7 @@
         const remain = wh ? Math.max(0, Number(wh.capacity) - Number(wh.used)) : null;
 
         let body = '';
-        if (mfState.confirm) {
-            const lines = selRows.map(r => '<div class="dnf-mf-cline"><span>' + mfEsc(r.name) + ' ×' + r.count +
-                '</span>' + (isOrb ? '<span>+' + (r.price * r.count).toLocaleString('zh-CN') + ' 金币</span>' : '') +
-                '</div>').join('');
-            const sumText = isOrb
-                ? '合计 ' + selRows.length + ' 项 / 共 ' + selCount + ' 个 · 预计获得 ' + selGold.toLocaleString('zh-CN') + ' 金币'
-                : '合计 ' + selRows.length + ' 项 / 共 ' + selCount + ' 个' +
-                  (remain == null ? '' : ' · 仓库剩余 ' + remain + ' 格');
-            body =
-                '<div class="dnf-mf-body">' +
-                '<div class="dnf-mf-warn">' + (isOrb ? '出售不可撤销。' : '存仓后物品进入共享仓库。') +
-                '仅处理下列 ' + selRows.length + ' 项。</div>' +
-                '<div>' + (lines || '<div class="dnf-mf-hint">没有可处理的勾选项</div>') + '</div>' +
-                '<div class="dnf-mf-sum">' + sumText + '</div>' +
-                '<label class="dnf-mf-ack"><input type="checkbox" data-mfack="1"' + (mfState.ack ? ' checked' : '') +
-                (mfState.busy ? ' disabled' : '') + '> 我已核对，仅' + (isOrb ? '出售' : '存仓') + '以上勾选项</label>' +
-                '<div class="dnf-mf-msg ' + (mfState.msgKind || '') + '">' + mfEsc(mfState.msg) + '</div>' +
-                '</div>' +
-                '<div class="dnf-mf-foot"><div class="dnf-mf-footinfo">' +
-                (mfState.busy ? (isOrb ? '正在出售…' : '正在存仓…') : (isOrb ? '批量出售' : '批量存仓')) + '</div>' +
-                '<div class="dnf-mf-btns">' +
-                '<button type="button" class="dnf-mf-btn" data-mfbtn="back"' + (mfState.busy ? ' disabled' : '') + '>返回筛选</button>' +
-                '<button type="button" class="dnf-mf-btn primary" data-mfbtn="' + (isOrb ? 'dosell' : 'dodeposit') + '"' +
-                (mfState.busy || !mfState.ack || !selRows.length ? ' disabled' : '') + '>' +
-                (mfState.busy ? (isOrb ? '出售中…' : '存仓中…') : (isOrb ? '确认出售' : '确认存仓')) + '</button>' +
-                '</div></div>';
-        } else {
+        {
             const options = mfAttrOptions(rows);
             const chips = options.map(o => '<button type="button" class="dnf-mf-chip' +
                 (mfState.attrs.has(o.key) ? ' on' : '') + (o.n ? '' : ' stale') + '"' +
@@ -5298,15 +5274,16 @@
                 (isOrb ? ' · 预计 ' + selGold.toLocaleString('zh-CN') + ' 金币' : ' · 共 ' + selCount + ' 个') + '</div>' +
                 '<div class="dnf-mf-btns">' +
                 '<button type="button" class="dnf-mf-btn" data-mfbtn="selectall"' +
-                (filtered.some(r => r.actionable) ? '' : ' disabled') + '>' + (isOrb ? '全选可售' : '全选可存') + '</button>' +
+                (filtered.some(r => r.actionable) && !mfState.busy ? '' : ' disabled') + '>' + (isOrb ? '全选可售' : '全选可存') + '</button>' +
                 '<button type="button" class="dnf-mf-btn" data-mfbtn="clear"' +
-                (selRows.length ? '' : ' disabled') + '>清空勾选</button>' +
+                (selRows.length && !mfState.busy ? '' : ' disabled') + '>清空勾选</button>' +
                 '<button type="button" class="dnf-mf-btn primary" data-mfbtn="' + (isOrb ? 'sell' : 'deposit') + '"' +
-                (selRows.length ? '' : ' disabled') + '>' + (isOrb ? '出售选中（' : '存仓选中（') + selRows.length + '）</button>' +
+                (selRows.length && !mfState.busy ? '' : ' disabled') + '>' +
+                (mfState.busy ? (isOrb ? '出售中…' : '存仓中…')
+                    : (isOrb ? '出售选中（' + selRows.length + '）' : '存仓选中（' + selRows.length + '）')) + '</button>' +
                 '</div></div>';
         }
-        const tabs = mfState.confirm ? '' :
-            '<div class="dnf-mf-tabs">' + MF_TABS.map(t => '<button type="button" class="dnf-mf-tab' +
+        const tabs = '<div class="dnf-mf-tabs">' + MF_TABS.map(t => '<button type="button" class="dnf-mf-tab' +
                 (mfState.tab === t[0] ? ' on' : '') + '" data-mfbtn="tab:' + t[0] + '">' + t[1] +
                 '<small>' + (tabCount[t[0]] || 0) + '</small></button>').join('') + '</div>';
         panel.innerHTML =
@@ -5355,6 +5332,216 @@
         const filtering = mfState.attrs.size > 0;
         btn.textContent = '宝珠/徽章筛选' + (filtering ? '•' : '');
         btn.title = '按属性与加成筛选宝珠/徽章；宝珠可批量出售，徽章可批量存仓';
+    }
+
+    /* ============================================================
+     * v6.23：徽章页「可镶嵌徽章」候选列表筛选
+     * - 数据与游戏同源：badgeState.owned 按当前槽位过滤
+     * - 只切换候选卡片的显示，不改游戏原生镶嵌按钮与数据
+     * ============================================================ */
+    const BSF_SOCKET_KIND = { red: 'A', yellow: 'B', green: 'C', blue: 'D', platinum: 'S' };
+    const bsfState = {
+        slot: 0, attrs: new Set(), tier: 'all',
+        custom: { min: '', max: '' }, appliedCustom: { min: '', max: '' },
+        note: '', sig: ''
+    };
+    let bsfBar = null;
+
+    function bsfResetFilters() {
+        bsfState.attrs = new Set();
+        bsfState.tier = 'all';
+        bsfState.custom = { min: '', max: '' };
+        bsfState.appliedCustom = { min: '', max: '' };
+        bsfState.note = '';
+    }
+    function bsfSlotNum(panel) {
+        const el = panel.querySelector('.badge-slot.target .badge-name');
+        const m = el && (el.textContent || '').match(/#\s*(\d+)/);
+        return m ? Number(m[1]) : 0;
+    }
+    function bsfCandidates(store, slotNum) {
+        const bs = store && store.badgeState ? store.badgeState.value : null;
+        const slots = bs && Array.isArray(bs.slots) ? bs.slots : [];
+        const slot = slots.find(s => Number(s && s.slot) === slotNum) || null;
+        const owned = bs && Array.isArray(bs.owned) ? bs.owned : [];
+        const list = owned.filter(b => {
+            if (!slot) return false;
+            if (slot.kind === 'any') return true;
+            const code = BSF_SOCKET_KIND[slot.kind];
+            if (!code) return true;
+            return String((b && b.socket) || '').split('/').some(w => w.trim().toUpperCase() === code);
+        });
+        return { slot: slot, list: list };
+    }
+    function bsfOptions(list) {
+        const map = new Map();
+        for (const b of list) {
+            for (const m of (Array.isArray(b && b.mods) ? b.mods : [])) {
+                const key = mfAttrKey(m);
+                if (!key || key === 'undefined') continue;
+                const hit = map.get(key) || { key: key, n: 0 };
+                hit.n++;
+                map.set(key, hit);
+            }
+        }
+        // 已选属性即使当前候选为 0 也保留，保证可点击取消
+        for (const key of bsfState.attrs) {
+            if (!map.has(key)) map.set(key, { key: key, n: 0, stale: true });
+        }
+        return Array.from(map.values()).sort((a, b) => b.n - a.n || a.key.localeCompare(b.key));
+    }
+    function bsfMatchBadge(b, attrs, tier, custom) {
+        for (const k of attrs) {
+            const v = mfAttrValueOf(b && b.mods, k);
+            if (v == null || !mfTierOk(v, tier, custom)) return false;
+        }
+        return true;
+    }
+    function bsfBarHtml(options, hit, total) {
+        const chips = options.map(o => '<button type="button" class="dnf-mf-chip' +
+            (bsfState.attrs.has(o.key) ? ' on' : '') + (o.n ? '' : ' stale') + '"' +
+            (o.n ? '' : ' title="当前无可用徽章，点击取消该条件"') +
+            ' data-bsfa="attr:' + mfEsc(o.key) + '">' + mfEsc(mfAttrLabel(o.key)) +
+            '<small>' + o.n + '</small></button>').join('');
+        const tiers = MF_TIERS.map(t => '<button type="button" class="dnf-mf-chip' +
+            (bsfState.tier === t[0] ? ' on' : '') + '" data-bsfa="tier:' + t[0] + '">' + t[1] + '</button>').join('');
+        const dirty = bsfState.tier === 'custom' &&
+            (String(bsfState.custom.min) !== String(bsfState.appliedCustom.min) ||
+                String(bsfState.custom.max) !== String(bsfState.appliedCustom.max));
+        return '<div class="dnf-bsf-line"><span class="dnf-bsf-t">属性</span>' +
+            '<div class="dnf-mf-chips">' + (chips || '<span class="dnf-mf-hint">暂无</span>') + '</div></div>' +
+            '<div class="dnf-bsf-line"><span class="dnf-bsf-t">加成</span>' +
+            '<div class="dnf-mf-chips">' + tiers + '</div>' +
+            '<div class="dnf-mf-range' + (bsfState.tier === 'custom' ? ' on' : '') + '">' +
+            '<input class="dnf-mf-num" type="number" step="0.1" data-bsmin="1" placeholder="最小值" value="' +
+            mfEsc(bsfState.custom.min) + '">' +
+            '<span>~</span>' +
+            '<input class="dnf-mf-num" type="number" step="0.1" data-bsmax="1" placeholder="最大值" value="' +
+            mfEsc(bsfState.custom.max) + '">' +
+            '<button type="button" class="dnf-mf-btn" style="min-height:26px;padding:0 9px" data-bsfa="apply">应用</button>' +
+            '<span class="dnf-mf-dirty" data-bsdirty="1" style="display:' + (dirty ? 'inline' : 'none') + '">未应用</span>' +
+            '</div>' +
+            '<span class="dnf-bsf-count">命中 ' + hit + ' / ' + total + '</span></div>' +
+            (bsfState.note ? '<div class="dnf-mf-hint">' + mfEsc(bsfState.note) + '</div>' : '');
+    }
+    function bsfAct(act) {
+        if (!act) return;
+        if (act.indexOf('attr:') === 0) {
+            const k = act.slice(5);
+            if (bsfState.attrs.has(k)) bsfState.attrs.delete(k);
+            else bsfState.attrs.add(k);
+            bsfState.note = '';
+        } else if (act.indexOf('tier:') === 0) {
+            bsfState.tier = act.slice(5);
+            bsfState.note = '';
+        } else if (act === 'apply') {
+            const minRaw = String(bsfState.custom.min == null ? '' : bsfState.custom.min).trim();
+            const maxRaw = String(bsfState.custom.max == null ? '' : bsfState.custom.max).trim();
+            const min = minRaw === '' ? null : Number(minRaw);
+            const max = maxRaw === '' ? null : Number(maxRaw);
+            if (!minRaw && !maxRaw) { bsfState.note = '自定义：请至少填写最小值或最大值'; bsfApplyBar(); return; }
+            if ((min != null && !Number.isFinite(min)) || (max != null && !Number.isFinite(max))) {
+                bsfState.note = '自定义：请输入有效数字'; bsfApplyBar(); return;
+            }
+            if (min != null && max != null && min > max) {
+                bsfState.note = '自定义：最小值不能大于最大值'; bsfApplyBar(); return;
+            }
+            bsfState.tier = 'custom';
+            bsfState.appliedCustom = { min: minRaw, max: maxRaw };
+            bsfState.note = '';
+        }
+        bsfApplyBar();
+    }
+    /** 遍历徽章页候选列表，按筛选条件切换卡片显示（不改原生按钮/数据） */
+    function bsfApplyBar() {
+        const panel = document.querySelector('.badge-panel');
+        if (!panel) { bsfBar = null; return; }
+        const store = getGameStore();
+        const picker = panel.querySelector('.badge-picker');
+        const grid = picker && picker.querySelector('.badge-grid');
+        if (!store || !picker || !grid) { bsfBar = null; return; }
+        const slotNum = bsfSlotNum(panel);
+        if (!slotNum) return;
+        if (slotNum !== bsfState.slot) {
+            bsfState.slot = slotNum;
+            bsfResetFilters();
+        }
+        const cand = bsfCandidates(store, slotNum);
+        if (!cand.slot) return;
+
+        // 属性全集 + 失效选择清理
+        const universe = new Set();
+        for (const b of cand.list) {
+            for (const m of (Array.isArray(b && b.mods) ? b.mods : [])) {
+                const k = mfAttrKey(m);
+                if (k && k !== 'undefined') universe.add(k);
+            }
+        }
+        const dropped = [];
+        for (const k of Array.from(bsfState.attrs)) {
+            if (!universe.has(k)) { bsfState.attrs.delete(k); dropped.push(k); }
+        }
+        if (dropped.length) {
+            bsfState.note = '已自动取消无可用属性的条件：' + dropped.map(mfAttrLabel).join('、');
+        }
+
+        const attrs = Array.from(bsfState.attrs);
+        const cards = grid.querySelectorAll('.badge-card');
+        let hit = 0;
+        cards.forEach((card, i) => {
+            const name = ((card.querySelector('.badge-name') || {}).textContent || '').trim();
+            let b = cand.list[i];
+            if (!b || String(b.name || '').trim() !== name) {
+                b = cand.list.find(x => String(x && x.name || '').trim() === name);
+            }
+            const ok = b ? bsfMatchBadge(b, attrs, bsfState.tier, bsfState.appliedCustom) : true;
+            card.style.display = ok ? '' : 'none';
+            if (ok) hit++;
+        });
+
+        if (!bsfBar || !bsfBar.isConnected) {
+            mfEnsureStyle();
+            bsfBar = document.createElement('div');
+            bsfBar.className = 'dnf-bsf';
+            picker.insertBefore(bsfBar, grid);
+            bsfBar.addEventListener('click', e => {
+                const btn = e.target && e.target.closest ? e.target.closest('[data-bsfa]') : null;
+                if (!btn) return;
+                e.preventDefault();
+                e.stopPropagation();
+                bsfAct(btn.getAttribute('data-bsfa'));
+            });
+            bsfBar.addEventListener('input', e => {
+                const el = e.target;
+                if (!el || !el.getAttribute) return;
+                if (el.getAttribute('data-bsmin') === '1') bsfState.custom.min = el.value;
+                else if (el.getAttribute('data-bsmax') === '1') bsfState.custom.max = el.value;
+                else return;
+                const dirty = bsfBar.querySelector('[data-bsdirty]');
+                if (dirty) {
+                    const diff = String(bsfState.custom.min) !== String(bsfState.appliedCustom.min) ||
+                        String(bsfState.custom.max) !== String(bsfState.appliedCustom.max);
+                    dirty.style.display = (bsfState.tier === 'custom' && diff) ? 'inline' : 'none';
+                }
+            });
+            bsfBar.addEventListener('keydown', e => {
+                const el = e.target;
+                if (!el || !el.getAttribute || e.key !== 'Enter') return;
+                if (el.getAttribute('data-bsmin') === '1' || el.getAttribute('data-bsmax') === '1') {
+                    e.preventDefault();
+                    bsfAct('apply');
+                }
+            });
+            bsfState.sig = '';
+        }
+        const options = bsfOptions(cand.list);
+        const sig = slotNum + '|' + attrs.join(',') + '|' + bsfState.tier + '|' +
+            bsfState.appliedCustom.min + '~' + bsfState.appliedCustom.max + '|' + hit + '/' + cards.length + '|' +
+            bsfState.note + '|' + options.map(o => o.key + ':' + o.n).join(',');
+        if (sig !== bsfState.sig) {
+            bsfState.sig = sig;
+            bsfBar.innerHTML = bsfBarHtml(options, hit, cards.length);
+        }
     }
 
     /* ============================================================
@@ -6831,6 +7018,7 @@
         applyEquipBagSort();
         applyOwnedCountBadges();
         applyMaterialFilterButton();
+        bsfApplyBar();
         applyCraftProtectBuyButton();
         ampEnsureInline();
         applyClearBoxAllButton();
