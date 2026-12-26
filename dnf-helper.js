@@ -1,8 +1,8 @@
 ﻿// ==UserScript==
 // @name         DNF挂机助手
 // @namespace    http://tampermonkey.net/
-// @version      6.24
-// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数；v6.18 新增背包「一键开罐」（金币罐/深渊宝珠，每批最多 100 个、可随时停止、汇总金币与邀请函）+ 装备图鉴改用装备词典分页发现并只对新增 id 补详情（不再枚举 7,745 个 ID，保留旧 ID 段扫描兜底）+ 宝珠图鉴补史诗品质与硬直恢复/异常状态抗性词条 + 图鉴新增「罐子/宝珠」分组（显示持有数、可直接开 1/全开））；v6.19 自动增幅补券改买商城现售的《强化增幅保护券》（item_id 8326，5,000,000 金币/张；青铜券 8325 已下架），补到 N 张阈值继续生效 + 游戏英文文案汉化（level too low→等级不足、class cannot use this item→职业不符无法使用、异次元属性/红字按钮 str/intel/vit/spr→力量/智力/体力/精神，只改插件层显示不动游戏代码）+ 背包材料页「宝珠/徽章」二次筛选（属性种类多选、同选多项取交集；加成数额分档 ≤5/≤10/≤20/>20；结果可勾选，二次核对后调用原生批量出售，徽章因服务端不支持回收自动排除；v6.20 加成数额新增自定义区间：只填最小值、只填最大值或 min~max，固定档位保留，多属性仍需同时落入该区间；v6.21 材料页筛选拆分为「宝珠 / 徽章」两个独立页签，各自保留筛选与勾选状态，精简面板文案；徽章改为批量存仓（二次核对 + 存后按背包数量校验），宝珠保留批量出售；v6.22 修复某属性物品被清空后属性标签消失、条件仍在导致结果全空且无法取消的问题：已选属性保留可点击取消，属性在数据源中确实不存在时自动清理；v6.23 材料页出售/存仓取消二次确认，勾选后直接执行并汇总结果；徽章页「可镶嵌徽章」候选列表新增与材料页一致的属性交集、加成档位与自定义区间筛选，仅影响候选显示；v6.24 徽章支持出售：改用游戏独立接口 badge-sell，统一 100 金币/个，材料页徽章页签新增价格列、可售状态与出售入口，存仓保留）
+// @version      6.25
+// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数；v6.18 新增背包「一键开罐」（金币罐/深渊宝珠，每批最多 100 个、可随时停止、汇总金币与邀请函）+ 装备图鉴改用装备词典分页发现并只对新增 id 补详情（不再枚举 7,745 个 ID，保留旧 ID 段扫描兜底）+ 宝珠图鉴补史诗品质与硬直恢复/异常状态抗性词条 + 图鉴新增「罐子/宝珠」分组（显示持有数、可直接开 1/全开））；v6.19 自动增幅补券改买商城现售的《强化增幅保护券》（item_id 8326，5,000,000 金币/张；青铜券 8325 已下架），补到 N 张阈值继续生效 + 游戏英文文案汉化（level too low→等级不足、class cannot use this item→职业不符无法使用、异次元属性/红字按钮 str/intel/vit/spr→力量/智力/体力/精神，只改插件层显示不动游戏代码）+ 背包材料页「宝珠/徽章」二次筛选（属性种类多选、同选多项取交集；加成数额分档 ≤5/≤10/≤20/>20；结果可勾选，二次核对后调用原生批量出售，徽章因服务端不支持回收自动排除；v6.20 加成数额新增自定义区间：只填最小值、只填最大值或 min~max，固定档位保留，多属性仍需同时落入该区间；v6.21 材料页筛选拆分为「宝珠 / 徽章」两个独立页签，各自保留筛选与勾选状态，精简面板文案；徽章改为批量存仓（二次核对 + 存后按背包数量校验），宝珠保留批量出售；v6.22 修复某属性物品被清空后属性标签消失、条件仍在导致结果全空且无法取消的问题：已选属性保留可点击取消，属性在数据源中确实不存在时自动清理；v6.23 材料页出售/存仓取消二次确认，勾选后直接执行并汇总结果；徽章页「可镶嵌徽章」候选列表新增与材料页一致的属性交集、加成档位与自定义区间筛选，仅影响候选显示；v6.24 徽章支持出售：改用游戏独立接口 badge-sell，统一 100 金币/个，材料页徽章页签新增价格列、可售状态与出售入口，存仓保留；v6.25 徽章页仅保留「可镶嵌徽章」模块（隐藏「背包徽章」）；材料页筛选结果整行可点击，调用游戏原生 showDetail 打开物品详情，复选框仍只负责勾选）
 // @author       You
 // @match        *://shileshihu.cn/*
 // @match        *://www.shileshihu.cn/*
@@ -265,7 +265,7 @@
     };
 
     /** 脚本版本（正文统一引用，升级只需改这里 + @version 元数据） */
-    const VERSION = '6.24';
+    const VERSION = '6.25';
 
     /**
      * 游戏接口 GET 统一超时（v5.90）
@@ -4439,6 +4439,7 @@
         mfState.msgKind = v.msgKind;
     }
     let mfPanelEl = null;
+    let mfDetailTimer = null;
     let mfBarBtn = null;
     let mfOrbMap = null;
     let mfOrbLoading = false;
@@ -4770,7 +4771,7 @@
             '.dnf-mf-sum{color:#baa78e;font-size:12px;line-height:1.5;margin:6px 0}' +
             '.dnf-mf-list{max-height:min(46vh,360px);overflow-y:auto;border:1px solid #3f3123;' +
             'border-radius:8px;background:#1a130c;overscroll-behavior:contain}' +
-            '.dnf-mf-row{display:flex;align-items:center;gap:8px;padding:6px 8px;' +
+            '.dnf-mf-row{display:flex;align-items:center;gap:8px;padding:6px 8px;cursor:pointer;' +
             'border-bottom:1px solid #2c2318;cursor:pointer}' +
             '.dnf-mf-row:last-child{border-bottom:0}' +
             '.dnf-mf-row.off{opacity:.62;cursor:default}' +
@@ -4836,10 +4837,19 @@
         });
         panel.addEventListener('click', e => {
             const btn = e.target && e.target.closest ? e.target.closest('[data-mfbtn]') : null;
-            if (!btn) return;
+            if (btn) {
+                e.preventDefault();
+                e.stopPropagation();
+                mfHandleAction(btn.getAttribute('data-mfbtn'));
+                return;
+            }
+            const open = e.target && e.target.closest ? e.target.closest('[data-mfopen]') : null;
+            if (!open) return;
+            // 复选框只负责勾选，不打开详情
+            if (e.target.closest && e.target.closest('input[data-mfsel]')) return;
             e.preventDefault();
             e.stopPropagation();
-            mfHandleAction(btn.getAttribute('data-mfbtn'));
+            mfOpenItemDetail(open.getAttribute('data-mfopen'));
         });
         panel.addEventListener('change', e => {
             const el = e.target;
@@ -4885,10 +4895,69 @@
     function mfClosePanel(force) {
         if (mfState.busy && !force) return;
         mfStopTicker();
+        if (mfDetailTimer) { clearInterval(mfDetailTimer); mfDetailTimer = null; }
         if (mfPanelEl) { mfPanelEl.remove(); mfPanelEl = null; }
         mfState.open = false;
         mfState.confirm = false;
         mfState.ack = false;
+    }
+    /** 按 kind + item_id 实时取原始背包行，避免用插件合并后的行打开详情 */
+    function mfFindRawItem(store, key) {
+        if (!store || !store.inventory || !key) return null;
+        const inv = store.inventory.value || [];
+        const parts = String(key).split(':');
+        const id = Number(parts[1]);
+        if (!id) return null;
+        const kind = parts[0] === 'orb' ? 'orb' : 'misc';
+        let fallback = null;
+        for (const it of inv) {
+            if (!it || Number(it.item_id) !== id || it.kind !== kind) continue;
+            if (Number(it.instance_id) > 0) { fallback = fallback || it; continue; }
+            return it;
+        }
+        return fallback;
+    }
+    function mfRestoreAfterDetail() {
+        if (mfDetailTimer) { clearInterval(mfDetailTimer); mfDetailTimer = null; }
+        if (mfPanelEl) mfPanelEl.style.display = '';
+    }
+    /** 打开游戏原生物品详情：临时让出遮罩，关闭后恢复面板，筛选/勾选不动 */
+    function mfOpenItemDetail(key) {
+        if (mfState.busy) return;
+        const store = getGameStore();
+        if (!store || !key) return;
+        const item = mfFindRawItem(store, key);
+        if (!item) {
+            mfState.msg = '物品已变化，请刷新后重试。';
+            mfState.msgKind = 'err';
+            mfRenderPanel(getGameStore());
+            return;
+        }
+        if (typeof store.showDetail !== 'function') {
+            mfState.msg = '当前游戏版本不支持打开物品详情。';
+            mfState.msgKind = 'err';
+            mfRenderPanel(getGameStore());
+            log('[材料筛选] store.showDetail 不存在');
+            return;
+        }
+        const mask = mfPanelEl;
+        try {
+            if (mask) mask.style.display = 'none';
+            store.showDetail(item);
+        } catch (err) {
+            if (mask) mask.style.display = '';
+            mfState.msg = '打开详情失败，请刷新后重试。';
+            mfState.msgKind = 'err';
+            mfRenderPanel(getGameStore());
+            log('[材料筛选] showDetail 失败:', err && err.message);
+            return;
+        }
+        const detail = store.detailItem;
+        const t0 = Date.now();
+        mfDetailTimer = setInterval(() => {
+            const stillOpen = !!(detail && detail.value);
+            if (!stillOpen || Date.now() - t0 > 120000) mfRestoreAfterDetail();
+        }, 200);
     }
     function mfResetAll() {
         mfStopTicker();
@@ -5255,13 +5324,14 @@
                 const meta = r.sellable
                     ? '×' + r.count + '<br>' + r.sellPrice.toLocaleString('zh-CN') + '/个'
                     : '×' + r.count + '<br><span class="no">不可出售</span>';
-                return '<label class="dnf-mf-row' + (r.actionable ? '' : ' off') + '" title="' +
-                    mfEsc(r.actionable ? '整组出售' + (r.depositable ? ' / 可存仓' : '') : r.blockReason) + '">' +
+                return '<div class="dnf-mf-row' + (r.actionable ? '' : ' off') + '" data-mfopen="' +
+                    mfEsc(r.key) + '" title="点击查看物品详情' +
+                    (r.actionable ? ' · 勾选后可整组处理' : ' · ' + r.blockReason) + '">' +
                     '<input type="checkbox" data-mfsel="' + mfEsc(r.key) + '"' + checked + disabled + '>' +
                     (r.icon ? '<img class="dnf-mf-ico" loading="lazy" alt="" src="' + mfEsc(r.icon) + '">' : '') +
                     '<div class="dnf-mf-main"><div class="dnf-mf-name">' + mfEsc(r.name) + '</div>' +
                     '<div class="dnf-mf-attrs">' + mfEsc(mfRowAttrsText(r)) + '</div></div>' +
-                    '<div class="dnf-mf-meta">' + meta + '</div></label>';
+                    '<div class="dnf-mf-meta">' + meta + '</div></div>';
             }).join('') : '<div class="dnf-mf-hint" style="padding:8px">没有符合条件的' + (isOrb ? '宝珠' : '徽章') + '</div>';
 
             const status = [];
@@ -5580,6 +5650,21 @@
             bsfBar.innerHTML = bsfBarHtml(options, hit, cards.length);
         }
     }
+
+    /* v6.25：徽章页只保留「可镶嵌徽章」，隐藏「背包徽章」模块 */
+    const BADGE_OWNED_HIDE_ID = 'dnf-hide-badge-owned';
+    function ensureBadgeOwnedHidden() {
+        if (document.getElementById(BADGE_OWNED_HIDE_ID)) return;
+        const st = document.createElement('style');
+        st.id = BADGE_OWNED_HIDE_ID;
+        st.textContent = '.badge-panel > .badge-owned{display:none!important}';
+        (document.head || document.documentElement).appendChild(st);
+    }
+    function removeBadgeOwnedHide() {
+        const st = document.getElementById(BADGE_OWNED_HIDE_ID);
+        if (st) st.remove();
+    }
+    window.addEventListener('pagehide', removeBadgeOwnedHide);
 
     /* ============================================================
      * 背包材料/消耗品「上架拍卖」按钮（v5.98）
@@ -7056,6 +7141,7 @@
         applyOwnedCountBadges();
         applyMaterialFilterButton();
         bsfApplyBar();
+        ensureBadgeOwnedHidden();
         applyCraftProtectBuyButton();
         ampEnsureInline();
         applyClearBoxAllButton();
