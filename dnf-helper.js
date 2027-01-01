@@ -1,8 +1,8 @@
 ﻿// ==UserScript==
 // @name         DNF挂机助手
 // @namespace    http://tampermonkey.net/
-// @version      6.25
-// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数；v6.18 新增背包「一键开罐」（金币罐/深渊宝珠，每批最多 100 个、可随时停止、汇总金币与邀请函）+ 装备图鉴改用装备词典分页发现并只对新增 id 补详情（不再枚举 7,745 个 ID，保留旧 ID 段扫描兜底）+ 宝珠图鉴补史诗品质与硬直恢复/异常状态抗性词条 + 图鉴新增「罐子/宝珠」分组（显示持有数、可直接开 1/全开））；v6.19 自动增幅补券改买商城现售的《强化增幅保护券》（item_id 8326，5,000,000 金币/张；青铜券 8325 已下架），补到 N 张阈值继续生效 + 游戏英文文案汉化（level too low→等级不足、class cannot use this item→职业不符无法使用、异次元属性/红字按钮 str/intel/vit/spr→力量/智力/体力/精神，只改插件层显示不动游戏代码）+ 背包材料页「宝珠/徽章」二次筛选（属性种类多选、同选多项取交集；加成数额分档 ≤5/≤10/≤20/>20；结果可勾选，二次核对后调用原生批量出售，徽章因服务端不支持回收自动排除；v6.20 加成数额新增自定义区间：只填最小值、只填最大值或 min~max，固定档位保留，多属性仍需同时落入该区间；v6.21 材料页筛选拆分为「宝珠 / 徽章」两个独立页签，各自保留筛选与勾选状态，精简面板文案；徽章改为批量存仓（二次核对 + 存后按背包数量校验），宝珠保留批量出售；v6.22 修复某属性物品被清空后属性标签消失、条件仍在导致结果全空且无法取消的问题：已选属性保留可点击取消，属性在数据源中确实不存在时自动清理；v6.23 材料页出售/存仓取消二次确认，勾选后直接执行并汇总结果；徽章页「可镶嵌徽章」候选列表新增与材料页一致的属性交集、加成档位与自定义区间筛选，仅影响候选显示；v6.24 徽章支持出售：改用游戏独立接口 badge-sell，统一 100 金币/个，材料页徽章页签新增价格列、可售状态与出售入口，存仓保留；v6.25 徽章页仅保留「可镶嵌徽章」模块（隐藏「背包徽章」）；材料页筛选结果整行可点击，调用游戏原生 showDetail 打开物品详情，复选框仍只负责勾选）
+// @version      6.26
+// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数；v6.18 新增背包「一键开罐」（金币罐/深渊宝珠，每批最多 100 个、可随时停止、汇总金币与邀请函）+ 装备图鉴改用装备词典分页发现并只对新增 id 补详情（不再枚举 7,745 个 ID，保留旧 ID 段扫描兜底）+ 宝珠图鉴补史诗品质与硬直恢复/异常状态抗性词条 + 图鉴新增「罐子/宝珠」分组（显示持有数、可直接开 1/全开））；v6.19 自动增幅补券改买商城现售的《强化增幅保护券》（item_id 8326，5,000,000 金币/张；青铜券 8325 已下架），补到 N 张阈值继续生效 + 游戏英文文案汉化（level too low→等级不足、class cannot use this item→职业不符无法使用、异次元属性/红字按钮 str/intel/vit/spr→力量/智力/体力/精神，只改插件层显示不动游戏代码）+ 背包材料页「宝珠/徽章」二次筛选（属性种类多选、同选多项取交集；加成数额分档 ≤5/≤10/≤20/>20；结果可勾选，二次核对后调用原生批量出售，徽章因服务端不支持回收自动排除；v6.20 加成数额新增自定义区间：只填最小值、只填最大值或 min~max，固定档位保留，多属性仍需同时落入该区间；v6.21 材料页筛选拆分为「宝珠 / 徽章」两个独立页签，各自保留筛选与勾选状态，精简面板文案；徽章改为批量存仓（二次核对 + 存后按背包数量校验），宝珠保留批量出售；v6.22 修复某属性物品被清空后属性标签消失、条件仍在导致结果全空且无法取消的问题：已选属性保留可点击取消，属性在数据源中确实不存在时自动清理；v6.23 材料页出售/存仓取消二次确认，勾选后直接执行并汇总结果；徽章页「可镶嵌徽章」候选列表新增与材料页一致的属性交集、加成档位与自定义区间筛选，仅影响候选显示；v6.24 徽章支持出售：改用游戏独立接口 badge-sell，统一 100 金币/个，材料页徽章页签新增价格列、可售状态与出售入口，存仓保留；v6.25 徽章页仅保留「可镶嵌徽章」模块（隐藏「背包徽章」）；材料页筛选结果整行可点击，调用游戏原生 showDetail 打开物品详情，复选框仍只负责勾选；v6.26 新增「最高效地图模块」（设置里默认关闭，开启后才注入测算面板并发请求：按服务端真实模拟测算常规地图/难度的经验每小时与房间数、自动切最优挂机图并给排行，可从游戏原生地图列表「选择添加」自定义测试地图，默认只屏蔽异界地下城地区）+ 材料页筛选结果改为按加成数值从高到低排序 + 修复徽章筛选后「全选可售」不可用/没反应（徽章改走服务端 sell-batch，原 badge-sell 接口不存在必 404；全选集合与按钮启用条件统一）+ 屏蔽游戏原生史诗装备闪光弹窗（.epic-pop），插件金光弹窗改为可穿透并在 8 秒后自动关闭 + 仓库页原生切换控件在开启助手后仍可点击（捕获阶段一律放行原生控件）)
 // @author       You
 // @match        *://shileshihu.cn/*
 // @match        *://www.shileshihu.cn/*
@@ -194,7 +194,7 @@
     function renderSettingsPanel() {
         if(!settingsPanelEl?.isConnected)return;
         const body=settingsPanelEl.querySelector('.dnf-settings-body');
-        const options=[['功能栏下移','relocateTabsAfterSettlement','功能栏放到最近结算下方'],['特性技能过滤','hideUnlearnedSkills','只显示已学前置的特性'],['装备拥有数量','showOwnedCounts','装备角标：红=背包，蓝=仓库'],['统一 UI 主题','uiTheme','深色底、金色边框'],['诊断信息','debugHud','显示血条同步状态'],['启动时自动检查更新','autoCheckUpdate','读 version.json，只提示不自动安装'],['自动增幅模块','autoAmplify','打造/增幅页显示内嵌自动增幅']];
+        const options=[['功能栏下移','relocateTabsAfterSettlement','功能栏放到最近结算下方'],['特性技能过滤','hideUnlearnedSkills','只显示已学前置的特性'],['装备拥有数量','showOwnedCounts','装备角标：红=背包，蓝=仓库'],['统一 UI 主题','uiTheme','深色底、金色边框'],['诊断信息','debugHud','显示血条同步状态'],['启动时自动检查更新','autoCheckUpdate','读 version.json，只提示不自动安装'],['自动增幅模块','autoAmplify','打造/增幅页显示内嵌自动增幅'],['最高效地图模块','bestMapModule','开启后才注入测算面板（关闭不请求）']];
         body.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:8px">'+options.map(args=>'<div style="padding:8px 10px;border:1px solid #56422f;border-radius:8px;background:#2b2118">'+renderSettingsRow(...args)+'</div>').join('')+'</div>'+(moduleLayoutMode()!=='desktop'?'<div style="margin-top:12px">'+renderModuleOrderRows()+'</div>':'')+renderUpdateBlock();
         body.querySelectorAll('[data-setkey]').forEach(el=>{el.setAttribute('role','switch');el.tabIndex=0;el.setAttribute('aria-checked',String(CONFIG[el.dataset.setkey]));el.setAttribute('aria-label',options.find(o=>o[1]===el.dataset.setkey)[0]);el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();el.click();}});});
         bindSettingsToggles(body);
@@ -259,13 +259,15 @@
         autoCheckUpdate: true,
         // v6.13：打造/增幅页内嵌自动增幅模块总开关
         autoAmplify: true,
+        // v6.26：最高效地图模块（并入 dnf-best-map）。默认关闭：关闭时不注入面板、不发请求
+        bestMapModule: false,
         // 挂机统计 HUD 是否折叠（true=折叠为紧凑胶囊「挂机助手 vX.XX +」，false=展开显示完整分类）。
         // 折叠/展开由标题栏点击切换，状态持久化记忆。
         hudCollapsed: true,
     };
 
     /** 脚本版本（正文统一引用，升级只需改这里 + @version 元数据） */
-    const VERSION = '6.25';
+    const VERSION = '6.26';
 
     /**
      * 游戏接口 GET 统一超时（v5.90）
@@ -287,7 +289,7 @@
     /**
      * 可持久化的用户设置白名单（只存这些，其它运行期配置不写盘）。
      */
-    const SETTING_KEYS = ['relocateTabsAfterSettlement', 'hudCorner', 'hudPos', 'hudDock', 'uiTheme', 'debugHud', 'moduleOrder', 'hideUnlearnedSkills', 'showOwnedCounts', 'hudCollapsed', 'autoCheckUpdate', 'autoAmplify'];
+    const SETTING_KEYS = ['relocateTabsAfterSettlement', 'hudCorner', 'hudPos', 'hudDock', 'uiTheme', 'debugHud', 'moduleOrder', 'hideUnlearnedSkills', 'showOwnedCounts', 'hudCollapsed', 'autoCheckUpdate', 'autoAmplify', 'bestMapModule'];
 
     /** 可自定义上下顺序的六大模块（v5.95：按栏分组；v5.98：功能框并入中栏） */
     const MODULE_DEFS = [
@@ -1938,6 +1940,10 @@
                     if (CONFIG[k]) { try { ampEnsureInline(); } catch (_) { } }
                     else { try { if (ampPanelEl || ampToggleBtn) ampClosePanel(); } catch (_) { } }
                 }
+                if (k === 'bestMapModule') {
+                    // 立即生效：开启才注入面板并读地图库；关闭即移除面板并停定时器（不再请求）
+                    try { applyBestMapModule(); } catch (_) { }
+                }
                 renderHud();
                 renderSettingsPanel();
                 showTip((CONFIG[k] ? '已开启' : '已关闭') + ': ' + k);
@@ -2941,8 +2947,11 @@
                 'background-size:200% 200%;' +
                 'animation:dnfEpicSheen 3s linear infinite,dnfEpicGlow 1.6s ease-in-out infinite;' +
                 'box-shadow:0 0 24px #ffb84a,0 0 48px rgba(255,168,0,.6);transform:translate(-50%,-50%)}',
+            // v6.26：插件自己的金光弹窗改成「可穿透」+ 自动关闭，
+            // 只让「关闭」按钮吃点击，避免它压在屏幕中间挡住游戏原生按钮。
+            '.dnf-epic-modal{pointer-events:none}',
             '.dnf-epic-inner{position:relative;border-radius:12px;overflow:hidden;padding:14px 16px;' +
-                'background:radial-gradient(circle at 50% 0%,#3a2a08,#140d04 70%)}',
+                'pointer-events:none;background:radial-gradient(circle at 50% 0%,#3a2a08,#140d04 70%)}',
             '.dnf-epic-inner::after{content:"";position:absolute;inset:0;pointer-events:none;' +
                 'background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);' +
                 'background-size:250% 100%;animation:dnfEpicShine 2.2s linear infinite}',
@@ -2951,8 +2960,12 @@
             '.dnf-epic-line{color:#ffe98a;font-weight:700;font-size:13px;text-align:center;' +
                 'margin:3px 0;word-break:break-all;text-shadow:0 0 6px rgba(255,168,0,.7)}',
             '.dnf-epic-close{margin-top:12px;width:100%;padding:8px;border:none;border-radius:8px;' +
-                'cursor:pointer;font-family:inherit;font-size:13px;font-weight:800;color:#3a2500;' +
+                'pointer-events:auto;cursor:pointer;font-family:inherit;font-size:13px;font-weight:800;color:#3a2500;' +
                 'background:linear-gradient(90deg,#ffd84a,#ff9d00);box-shadow:0 0 12px #ffb84a}',
+            // ===== v6.26：屏蔽游戏原生的「史诗装备」闪光弹窗 =====
+            // 游戏 .epic-pop 属于原生挂机助手面板，position:fixed + z-index:380 常驻屏幕中部，
+            // 会压住背包/仓库等页面的原生按钮；这里只做插件层隐藏，不改游戏代码与掉落数据。
+            '.epic-pop{display:none !important}',
             // ===== 隐藏游戏自带的「挂机助手」光标（光球）与悬浮面板 =====
             // 默认全部隐藏；插件按钮点击原生光球后，再放行原生面板显示。
             '.dnf-hide-game-assist .assist,' +
@@ -3088,9 +3101,18 @@
         (document.head || document.documentElement).appendChild(st);
     }
 
-    /* ---------- 史诗掉落：金光弹窗（需手动关闭） ---------- */
+    /* ---------- 史诗掉落：金光弹窗（可穿透、自动关闭，也可手点关闭） ---------- */
     let epicModalEl = null;
     let epicListEl = null;
+    let epicAutoCloseTimer = null;
+    const EPIC_POPUP_AUTO_CLOSE_MS = 8000;
+
+    function closeEpicModal() {
+        if (epicAutoCloseTimer) { clearTimeout(epicAutoCloseTimer); epicAutoCloseTimer = null; }
+        if (epicModalEl) epicModalEl.remove();
+        epicModalEl = null;
+        epicListEl = null;
+    }
 
     function buildEpicModal() {
         const modal = document.createElement('div');
@@ -3105,11 +3127,7 @@
         const close = document.createElement('button');
         close.className = 'dnf-epic-close';
         close.textContent = '关 闭';
-        close.addEventListener('click', () => {
-            if (epicModalEl) epicModalEl.remove();
-            epicModalEl = null;
-            epicListEl = null;
-        });
+        close.addEventListener('click', closeEpicModal);
         inner.appendChild(title);
         inner.appendChild(list);
         inner.appendChild(close);
@@ -3129,6 +3147,9 @@
         line.className = 'dnf-epic-line';
         line.textContent = text;
         epicListEl.appendChild(line);
+        // v6.26：金光弹窗不再常驻，8 秒后自动关闭（弹窗本身已可穿透，不挡游戏按钮）
+        if (epicAutoCloseTimer) clearTimeout(epicAutoCloseTimer);
+        epicAutoCloseTimer = setTimeout(closeEpicModal, EPIC_POPUP_AUTO_CLOSE_MS);
     }
 
     /* ============================================================
@@ -4550,8 +4571,11 @@
         }
         const rows = Array.from(map.values());
         for (const r of rows) {
-            // 实测：宝珠走 /sell-batch 按背包售价；徽章走 /badge-sell，统一 100 金币/个
-            r.sellPrice = r.type === 'badge' ? MF_BADGE_SELL_PRICE : r.price;
+            // v6.26：售价统一取背包真实 price（实测徽章 price=100），
+            // 徽章只在该字段缺失时回退到 MF_BADGE_SELL_PRICE。
+            r.sellPrice = r.type === 'badge'
+                ? (Number(r.price) > 0 ? Number(r.price) : MF_BADGE_SELL_PRICE)
+                : Number(r.price) || 0;
             r.sellable = r.sellPrice > 0 && r.count > 0;
             r.depositable = r.type === 'badge' && r.count > 0 && !DEPOSIT_EXCLUDED_IDS.has(r.item_id);
             r.actionable = r.sellable || r.depositable;
@@ -4616,14 +4640,43 @@
         return String(d.min == null ? '' : d.min) !== String(a.min == null ? '' : a.min)
             || String(d.max == null ? '' : d.max) !== String(a.max == null ? '' : a.max);
     }
+    /**
+     * v6.26：筛选结果的排序权重 = 当前条件下「加成数值」最高的那一条。
+     * - 已选属性：取这些属性里数值最大的（多属性取交集后取最高值）
+     * - 未选属性：取该物品全部词条里的最高值
+     */
+    function mfRowSortValue(r, keys) {
+        const list = (keys && keys.length) ? keys : (r.mods || []).map(mfAttrKey);
+        let best = -Infinity;
+        for (const k of list) {
+            const v = mfAttrValue(r, k);
+            if (v != null && Number.isFinite(v) && v > best) best = v;
+        }
+        return best === -Infinity ? -1 : best;
+    }
+    /** 筛选结果：加成数值从高到低（同值再按单价/ID 稳定排序） */
     function mfFilteredRows(rows) {
         const attrs = Array.from(mfState.attrs);
-        if (!attrs.length) return rows;
-        return rows.filter(r => attrs.every(k => {
+        const hit = !attrs.length ? rows : rows.filter(r => attrs.every(k => {
             const v = mfAttrValue(r, k);
             return v != null && mfInTier(v, mfState.tier);
         }));
+        const score = new Map();
+        for (const r of hit) score.set(r.key, mfRowSortValue(r, attrs));
+        return hit.slice().sort((a, b) => {
+            const d = score.get(b.key) - score.get(a.key);
+            if (d) return d;
+            return (a.sellPrice - b.sellPrice) || (b.count - a.count) || (a.item_id - b.item_id);
+        });
     }
+    /** 当前页签 + 当前筛选条件下真正可出售的行（「全选可售」的启用条件与动作共用） */
+    function mfSellableRows(store) {
+        const st = store || getGameStore();
+        if (!st) return [];
+        return mfFilteredRows(mfBuildRows(st).filter(r => r.type === mfState.tab))
+            .filter(r => r.sellable);
+    }
+
     function mfAttrOptions(rows) {
         const map = new Map();
         for (const r of rows) {
@@ -5066,11 +5119,15 @@
         }
         if (act === 'selectall') {
             const store = getGameStore();
-            const rows = mfFilteredRows(mfBuildRows(store).filter(r => r.type === mfState.tab))
-                .filter(r => r.sellable);
+            // v6.26：与渲染里的按钮启用条件共用同一份「可售集合」，避免按钮可点但选不出东西
+            const rows = mfSellableRows(store);
             mfState.selected = new Set(rows.map(r => r.key));
             mfState.confirm = false;
             mfState.ack = false;
+            if (!rows.length) {
+                mfState.msg = '当前筛选结果没有可出售的物品';
+                mfState.msgKind = 'err';
+            }
             mfRenderPanel(store);
             return;
         }
@@ -5129,29 +5186,38 @@
         mfRenderPanel(store);
         let sold = 0, gold = 0, skipped = notSellable, failure = '';
         try {
-            const orbs = sellable.filter(r => r.type === 'orb');
-            const badges = sellable.filter(r => r.type === 'badge');
-            if (orbs.length) {
-                const data = await postCharacterApi(store, 'sell-batch', {
-                    instance_ids: [],
-                    items: orbs.map(r => ({ item_id: r.item_id, count: r.count }))
-                }, 20000, '批量出售失败');
-                sold += Number(data && data.sold) || 0;
-                gold += Number(data && data.gold_gained) || 0;
-                skipped += Number(data && data.skipped) || 0;
+            // v6.26：宝珠与徽章走同一套服务端出售接口 sell-batch
+            // （实测 /badge-sell 不存在，调用必 404；徽章与宝珠一样支持 {item_id,count}）
+            if (sellable.length) {
+                try {
+                    const data = await postCharacterApi(store, 'sell-batch', {
+                        instance_ids: [],
+                        items: sellable.map(r => ({ item_id: r.item_id, count: r.count }))
+                    }, 20000, '批量出售失败');
+                    sold += Number(data && data.sold) || 0;
+                    gold += Number(data && data.gold_gained) || 0;
+                    skipped += Number(data && data.skipped) || 0;
+                } catch (batchErr) {
+                    // 批量失败时逐个 /sell 兜底（与游戏详情页单件出售同一接口）
+                    log('[材料筛选] sell-batch 失败，改逐个出售:', batchErr && batchErr.message);
+                    for (const r of sellable) {
+                        try {
+                            const d = await postCharacterApi(store, 'sell',
+                                { item_id: r.item_id, count: r.count }, 20000, '出售失败');
+                            sold += Number(d && d.count) || r.count;
+                            gold += Number(d && d.gold_gained) || 0;
+                        } catch (oneErr) {
+                            skipped++;
+                            failure = (oneErr && oneErr.message) || '出售失败';
+                        }
+                    }
+                }
             }
-            // 徽章走游戏独立的 /badge-sell，统一 100 金币/个
-            for (const b of badges) {
-                const d = await postCharacterApi(store, 'badge-sell', {
-                    item_id: b.item_id, count: b.count
-                }, 20000, '徽章出售失败');
-                sold += (d && Number(d.count)) || b.count;
-                gold += (d && Number(d.gold_gained)) || 0;
-            }
+            if (failure && !sold) throw new Error(failure);
             mfState.selected = new Set();
             mfState.msg = '已出售 ' + sold + ' 项，获得 ' + gold.toLocaleString('zh-CN') + ' 金币' +
-                (skipped ? '（跳过 ' + skipped + ' 项）' : '');
-            mfState.msgKind = skipped ? '' : 'ok';
+                (skipped ? '（跳过 ' + skipped + ' 项）' : '') + (failure ? '；部分失败：' + failure : '');
+            mfState.msgKind = (skipped || failure) ? '' : 'ok';
             mfState.busy = false;
             mfRenderPanel(getGameStore());
             showTip(mfState.msg);
@@ -5301,6 +5367,7 @@
         const tabCount = { orb: 0, badge: 0 };
         for (const r of all) tabCount[r.type] = (tabCount[r.type] || 0) + 1;
         const selRows = filtered.filter(r => mfState.selected.has(r.key) && r.actionable);
+        const sellableFiltered = filtered.filter(r => r.sellable);
         const sellRows = selRows.filter(r => r.sellable);
         const depRows = selRows.filter(r => r.depositable);
         const selGold = sellRows.reduce((sum, r) => sum + r.sellPrice * r.count, 0);
@@ -5378,7 +5445,7 @@
                 (isOrb ? '' : ' · 可存 ' + depCount + ' 个') + '</div>' +
                 '<div class="dnf-mf-btns">' +
                 '<button type="button" class="dnf-mf-btn" data-mfbtn="selectall"' +
-                (filtered.some(r => r.actionable) && !mfState.busy ? '' : ' disabled') + '>全选可售</button>' +
+                (sellableFiltered.length && !mfState.busy ? '' : ' disabled') + '>全选可售</button>' +
                 '<button type="button" class="dnf-mf-btn" data-mfbtn="clear"' +
                 (selRows.length && !mfState.busy ? '' : ' disabled') + '>清空勾选</button>' +
                 '<button type="button" class="dnf-mf-btn primary" data-mfbtn="sell"' +
@@ -6028,6 +6095,9 @@
         document.addEventListener('click', (e) => {
             const node = e.target;
             if (!node || !node.closest) return;
+            // v6.26：仓库页原生控件（分类切换按钮 / 下拉 / 输入框 / 链接）一律放行，
+            // 捕获阶段不做任何拦截，避免「开了助手后原生按钮点不动」。
+            if (node.closest('button,select,input,textarea,a,label')) return;
             const cell = node.closest('.bag-slot.wh-action');
             if (!cell) return;
             // 仓库材料/消耗品格子同样是 .wh-action，但 title 没有「（存入者：」——保持原行为
@@ -6401,6 +6471,9 @@
         window.__dnfWhMatQtyGuard580 = true;
 
         document.addEventListener('click', (e) => {
+            const t = e.target;
+            // v6.26：原生控件（分类切换按钮 / 下拉 / 输入框 / 链接）一律放行
+            if (t && t.closest && t.closest('button,select,input,textarea,a,label')) return;
             const node = e.target && e.target.closest ? e.target.closest('.bag-slot.wh-action') : null;
             if (!node) return;
             const title = node.getAttribute('title') || '';
@@ -11814,6 +11887,626 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
         }, 1000);
     }
 
+    /* ============================================================
+     * v6.26：最高效地图模块（并入 dnf-best-map.user.js）
+     * ------------------------------------------------------------
+     * 默认关闭（CONFIG.bestMapModule=false）：关闭时不注入面板、不发任何请求。
+     * 打开后按「服务端真实模拟」测算各常规地图与难度的经验/小时与房间数，
+     * 自动切换效率最高挂机图并展示排行。
+     * 只读/原生接口：/settle、/characters/{id}、/dungeons、
+     * /dungeon-select、/simulate；不改游戏原生代码与数据。
+     * 屏蔽范围：只屏蔽「异界地下城」地区（area_id=201 或 area_name 含「异界」），
+     * 其它地区不再被误屏蔽。
+     * 自定义测试地图：从游戏原生地图列表（/dungeons，含异界/需门票/日常图）
+     * 选择加入，加入后绕过屏蔽与门票、日常限制参与测算，仅用于测试。
+     * ============================================================ */
+    const BM_DIFF_NAMES = ['普通', '冒险', '勇士', '王者', '噩梦'];
+    const BM_STORAGE_KEY = 'dnf_best_map_cfg_v1';
+    const BM_BLOCKED_AREA_IDS = new Set([201]);   // 201 = 异界地下城
+    const BM_BLOCKED_AREA_KEYWORD = '异界';
+    const BM_DEFAULT_CFG = {
+        autoEnabled: false, intervalMin: 30, allCharacters: false, collapsed: true,
+        customMaps: [],
+    };
+    let bmCfg = bmLoadCfg();
+    let bmPanelEl = null, bmStatusEl = null, bmResultEl = null;
+    let bmRunBtn = null, bmDryBtn = null, bmAutoBtn = null, bmPickEl = null, bmCustomEl = null;
+    let bmRunning = false, bmTimerId = null;
+    let bmDungeonList = null, bmDungeonLoading = false, bmDungeonError = '';
+
+    function bmLoadCfg() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(BM_STORAGE_KEY) || '{}') || {};
+            return Object.assign({}, BM_DEFAULT_CFG, saved, {
+                customMaps: Array.isArray(saved.customMaps)
+                    ? saved.customMaps.map(Number).filter(n => n > 0)
+                    : [],
+            });
+        } catch (_) {
+            return Object.assign({}, BM_DEFAULT_CFG, { customMaps: [] });
+        }
+    }
+    function bmSaveCfg() {
+        try { localStorage.setItem(BM_STORAGE_KEY, JSON.stringify(bmCfg)); } catch (_) {}
+    }
+    function bmEsc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function bmFmtWan(n) {
+        if (!Number.isFinite(n)) return '0';
+        return n >= 10000 ? (n / 10000).toFixed(1) + 'w' : String(Math.round(n));
+    }
+    function bmSleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+    function bmCurrentCharId() {
+        const store = getGameStore();
+        const fromStore = store && store.charId ? Number(store.charId.value) : 0;
+        if (fromStore > 0) return fromStore;
+        const m = location.hash.match(/\/game\/(\d+)/);
+        return m ? Number(m[1]) : null;
+    }
+    /** 只读游戏接口（自带 token，不改游戏数据） */
+    async function bmApi(method, path, body) {
+        let token = '';
+        try { token = localStorage.getItem('dnf_idle_token') || ''; } catch (_) {}
+        if (!token) throw new Error('未检测到登录 Token，请先登录游戏');
+        const headers = { Authorization: 'Bearer ' + token };
+        const opts = { method: method, headers: headers };
+        if (body !== undefined) {
+            headers['Content-Type'] = 'application/json';
+            opts.body = JSON.stringify(body);
+        }
+        const resp = await fetch(path, opts);
+        let data = null;
+        try { data = await resp.json(); } catch (_) {}
+        if (!resp.ok) throw new Error((data && (data.error || data.message)) || ('HTTP ' + resp.status));
+        return data;
+    }
+
+    /** 该地图是否属于「异界地下城」地区（唯一的默认屏蔽范围） */
+    function bmBlockedArea(d) {
+        if (!d) return false;
+        if (BM_BLOCKED_AREA_IDS.has(Number(d.area_id))) return true;
+        return String(d.area_name || '').indexOf(BM_BLOCKED_AREA_KEYWORD) !== -1;
+    }
+
+    /** 拉取游戏原生地图列表（含全部地区，供「选择添加」与自定义测试用） */
+    function bmLoadDungeons(force) {
+        if (bmDungeonLoading) return Promise.resolve();
+        if (bmDungeonList && !force) return Promise.resolve();
+        const cid = bmCurrentCharId();
+        if (!cid) { bmDungeonError = '未识别到当前角色，无法读取地图列表'; bmRenderPanel(); return Promise.resolve(); }
+        bmDungeonLoading = true;
+        bmDungeonError = '';
+        bmRenderPanel();
+        return bmApi('GET', '/api/characters/' + cid + '/dungeons')
+            .then(res => {
+                const all = Array.isArray(res) ? res : (res && (res.dungeons || res.items)) || [];
+                if (!all.length) throw new Error('接口未返回地图数据');
+                bmDungeonList = all;
+            })
+            .catch(e => { bmDungeonError = '地图列表读取失败：' + ((e && e.message) || '网络异常'); })
+            .finally(() => { bmDungeonLoading = false; bmRenderPanel(); });
+    }
+    function bmDungeonById(id) {
+        if (!Array.isArray(bmDungeonList)) return null;
+        for (const d of bmDungeonList) { if (Number(d && d.id) === Number(id)) return d; }
+        return null;
+    }
+
+    /**
+     * 测算单个角色所有候选地图与难度的真实效率
+     * @param {number} cid
+     * @param {{applyBest?: boolean, onProgress?: (text: string) => void}} opts
+     */
+    async function bmBenchmarkCharacter(cid, opts) {
+        opts = opts || {};
+        const applyBest = opts.applyBest !== false;
+        const onProgress = typeof opts.onProgress === 'function' ? opts.onProgress : function () {};
+
+        // 先结算一次，确保等级和属性最新
+        try { await bmApi('POST', '/api/characters/' + cid + '/settle'); await bmSleep(50); } catch (_) {}
+
+        const det = await bmApi('GET', '/api/characters/' + cid);
+        const ch = (det && det.character) || det || {};
+        const view = (det && det.view) || {};
+        const name = ch.name || ('#' + cid);
+        const charLv = Number(ch.level || 1);
+        const origDungeonId = view.dungeon_id;
+        const origDiff = Number(view.difficulty || 0);
+
+        if (view.hell_mode) return { cid: cid, name: name, level: charLv, skipped: '深渊模式中，已跳过', rows: [] };
+        if (Number(origDungeonId) === 3530) return { cid: cid, name: name, level: charLv, skipped: '死亡之塔爬塔中，已跳过', rows: [] };
+
+        const dRes = await bmApi('GET', '/api/characters/' + cid + '/dungeons');
+        const all = Array.isArray(dRes) ? dRes : (dRes && (dRes.dungeons || dRes.items)) || [];
+        if (!bmDungeonList) bmDungeonList = all;
+        // 常规候选：地区屏蔽只有「异界地下城」一条；
+        // 另外保留三条与地区无关的安全/资源条件（都不再整片屏蔽地区）：
+        //   · survivable=false 的地图不进（会把角色打死）
+        //   · 需要门票但手上没有门票的跳过（有票就纳入）
+        //   · 日常副本次数用完的跳过（没用完就纳入）
+        const elig = all.filter(function (d) {
+            if (!d || d.unlocked === false) return false;
+            if (bmBlockedArea(d)) return false;                          // 唯一地区屏蔽：异界地下城
+            if (Number(d.id) === 3530) return false;                     // 死亡之塔爬塔入口不参与挂机测算
+            if (d.survivable === false) return false;                    // 安全性
+            if (Number(d.ticket_id) > 0 && !(Number(d.ticket_owned) > 0)) return false;
+            if (Number(d.daily_limit) > 0 && Number(d.daily_used) >= Number(d.daily_limit)) return false;
+            return true;
+        });
+        // 自定义测试地图：用户从原生列表选择加入，绕过屏蔽与门票/日常限制
+        const customRows = bmCfg.customMaps.map(function (id) {
+            const d = bmDungeonById(id) || all.find(function (x) { return Number(x && x.id) === Number(id); });
+            return d || { id: id, name: '地图 #' + id, room_count: 0 };
+        }).filter(Boolean);
+
+        if (!elig.length && !customRows.length) {
+            return { cid: cid, name: name, level: charLv, skipped: '无可用地图', rows: [] };
+        }
+
+        // 候选池：当前图 + 等级最高 6 张 + 短图(<=4房且等级差<=12) 4 张 + 自定义测试图
+        const byLv = elig.slice().sort(function (a, b) {
+            return Number(b.min_level || b.level || 0) - Number(a.min_level || a.level || 0)
+                || Number(a.room_count || 99) - Number(b.room_count || 99);
+        }).slice(0, 6);
+        const byShort = elig.filter(function (d) {
+            return Number(d.room_count || 99) <= 4 && Number(d.min_level || d.level || 0) >= charLv - 12;
+        }).sort(function (a, b) {
+            return Number(b.min_level || b.level || 0) - Number(a.min_level || a.level || 0)
+                || Number(a.room_count || 99) - Number(b.room_count || 99);
+        }).slice(0, 4);
+        const curD = elig.find(function (d) { return d.id === origDungeonId || d.current; });
+        const poolMap = new Map();
+        [].concat(curD ? [curD] : [], byLv, byShort, customRows).forEach(function (d) {
+            if (d && Number(d.id) > 0) poolMap.set(Number(d.id), d);
+        });
+        const pool = Array.from(poolMap.values());
+
+        const results = [];
+        let step = 0;
+        const totalSteps = pool.reduce(function (acc, d) {
+            const maxD = Math.min(Number(d.max_unlocked || 0), Number(d.max_available || 0));
+            const diffs = new Set([0].concat(maxD >= 2 ? [maxD - 1] : [], maxD > 0 ? [maxD] : []));
+            return acc + diffs.size;
+        }, 0);
+
+        for (const d of pool) {
+            const custom = bmCfg.customMaps.indexOf(Number(d.id)) !== -1;
+            const maxD = custom
+                ? Math.max(4, Math.min(Number(d.max_unlocked || 0), Number(d.max_available || 0)))
+                : Math.min(Number(d.max_unlocked || 0), Number(d.max_available || 0));
+            const diffs = custom
+                ? [0, 1, 2, 3, 4]
+                : Array.from(new Set([0].concat(maxD >= 2 ? [maxD - 1] : [], maxD > 0 ? [maxD] : [])));
+            for (const diff of diffs) {
+                step++;
+                onProgress('[' + name + '] 初测 ' + step + '/' + totalSteps + ': ' +
+                    (d.name || ('地图 #' + d.id)) + '(' + (BM_DIFF_NAMES[diff] || diff) + ')');
+                try {
+                    await bmApi('POST', '/api/characters/' + cid + '/dungeon-select', { dungeon_id: Number(d.id), difficulty: diff });
+                    await bmSleep(35);
+                    const sRes = await bmApi('POST', '/api/characters/' + cid + '/simulate');
+                    const sim = (sRes && sRes.simulation) || {};
+                    if (sim.outcome !== 'clear') continue;
+                    const sec = Math.max(1, Number(sim.seconds || 1));
+                    results.push({
+                        dungeonId: Number(d.id),
+                        dungeonName: d.name || ('地图 #' + d.id),
+                        areaName: d.area_name || '',
+                        minLevel: Number(d.min_level || d.level || 0),
+                        diff: diff,
+                        diffName: BM_DIFF_NAMES[diff] || ('难度' + diff),
+                        rooms: Number(d.room_count || 99),
+                        sec: sec,
+                        expH: (Number(sim.exp_gained || 0) / sec) * 3600,
+                        goldH: (Number(sim.gold_gained || 0) / sec) * 3600,
+                        runs: 1,
+                    });
+                } catch (_) {}
+            }
+        }
+
+        if (!results.length) {
+            if (origDungeonId !== undefined) {
+                await bmApi('POST', '/api/characters/' + cid + '/dungeon-select',
+                    { dungeon_id: origDungeonId, difficulty: origDiff }).catch(function () {});
+            }
+            return { cid: cid, name: name, level: charLv, skipped: '无通关模拟结果', rows: [] };
+        }
+
+        // 对初筛前 3 名补跑 2 次取 3 次均值，消除随机波次/暴击波动
+        results.sort(function (a, b) { return b.expH - a.expH; });
+        const finalists = results.slice(0, 3);
+        for (let i = 0; i < finalists.length; i++) {
+            const cand = finalists[i];
+            onProgress('[' + name + '] 精测前 3 名 (' + (i + 1) + '/' + finalists.length + '): ' +
+                cand.dungeonName + '(' + cand.diffName + ')');
+            try {
+                await bmApi('POST', '/api/characters/' + cid + '/dungeon-select',
+                    { dungeon_id: cand.dungeonId, difficulty: cand.diff });
+                let sumSec = cand.sec, sumExpH = cand.expH, sumGoldH = cand.goldH, cnt = 1;
+                for (let k = 0; k < 2; k++) {
+                    await bmSleep(35);
+                    const s2 = ((await bmApi('POST', '/api/characters/' + cid + '/simulate')) || {}).simulation || {};
+                    if (s2.outcome === 'clear') {
+                        const sc = Math.max(1, Number(s2.seconds || 1));
+                        sumSec += sc;
+                        sumExpH += (Number(s2.exp_gained || 0) / sc) * 3600;
+                        sumGoldH += (Number(s2.gold_gained || 0) / sc) * 3600;
+                        cnt++;
+                    }
+                }
+                cand.sec = Math.round(sumSec / cnt);
+                cand.expH = sumExpH / cnt;
+                cand.goldH = sumGoldH / cnt;
+                cand.runs = cnt;
+            } catch (_) {}
+        }
+
+        // 最终排序：EXP/小时 95% 以上优先房间数少 > EXP/小时高 > 金币/小时高 > 地图等级高
+        const maxExpH = Math.max.apply(null, results.map(function (r) { return r.expH; }));
+        const nearBest = results.filter(function (r) { return r.expH >= maxExpH * 0.95; });
+        nearBest.sort(function (a, b) {
+            return (a.rooms - b.rooms) || (b.expH - a.expH) || (b.goldH - a.goldH) || (b.minLevel - a.minLevel);
+        });
+        const best = nearBest[0];
+
+        results.sort(function (a, b) {
+            if (a === best) return -1;
+            if (b === best) return 1;
+            return b.expH - a.expH;
+        });
+
+        const curRow = results.find(function (r) { return r.dungeonId === origDungeonId && r.diff === origDiff; });
+        const changed = best.dungeonId !== origDungeonId || best.diff !== origDiff;
+
+        if (applyBest) {
+            await bmApi('POST', '/api/characters/' + cid + '/dungeon-select',
+                { dungeon_id: best.dungeonId, difficulty: best.diff });
+        } else if (origDungeonId !== undefined) {
+            await bmApi('POST', '/api/characters/' + cid + '/dungeon-select',
+                { dungeon_id: origDungeonId, difficulty: origDiff }).catch(function () {});
+        }
+
+        return {
+            cid: cid, name: name, level: charLv,
+            origDungeonId: origDungeonId,
+            origDungeonName: view.dungeon_name || '',
+            origDiff: origDiff,
+            origExpH: curRow ? Math.round(curRow.expH) : null,
+            best: best, changed: changed, applied: applyBest,
+            rows: results.slice(0, 8),
+        };
+    }
+
+    function bmSetStatus(text) {
+        if (bmStatusEl) bmStatusEl.textContent = text;
+    }
+
+    function bmInjectStyles() {
+        if (document.getElementById('dnf-bm-style')) return;
+        const st = document.createElement('style');
+        st.id = 'dnf-bm-style';
+        st.textContent =
+            '#dnf-bm-panel{position:fixed;z-index:1000001;width:340px;max-width:calc(100vw - 20px);' +
+            'background:rgba(18,22,32,.95);color:#e6ecf5;border:1px solid #354461;border-radius:10px;' +
+            'box-shadow:0 8px 26px rgba(0,0,0,.45);font:12px/1.45 Microsoft YaHei,sans-serif;overflow-wrap:anywhere}' +
+            '#dnf-bm-panel.dnf-bm-collapsed{width:auto}' +
+            '#dnf-bm-panel.dnf-bm-collapsed .dnf-bm-body{display:none}' +
+            '.dnf-bm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;' +
+            'background:linear-gradient(90deg,#1b3152,#233c63);border-radius:9px 9px 0 0;cursor:pointer;' +
+            'font-weight:700;color:#f4f8ff}' +
+            '#dnf-bm-panel.dnf-bm-collapsed .dnf-bm-head{border-radius:9px}' +
+            '.dnf-bm-body{padding:10px;display:flex;flex-direction:column;gap:8px}' +
+            '.dnf-bm-btns{display:flex;gap:6px}' +
+            '.dnf-bm-btn{flex:1 1 auto;min-height:28px;padding:6px 8px;border:none;border-radius:6px;' +
+            'cursor:pointer;font:700 12px/1.2 Microsoft YaHei,sans-serif;color:#fff;background:#41516c}' +
+            '.dnf-bm-btn.primary{background:#2b7de9}' +
+            '.dnf-bm-btn.on{background:#1d9a6c}' +
+            '.dnf-bm-btn.off{background:#5c6578}' +
+            '.dnf-bm-btn[disabled]{opacity:.55;cursor:not-allowed}' +
+            '.dnf-bm-row{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#c5d1e3}' +
+            '.dnf-bm-row label{display:flex;align-items:center;gap:4px;cursor:pointer}' +
+            '.dnf-bm-num{width:56px;padding:2px 6px;background:#0f141e;color:#fff;border:1px solid #3c4d6b;' +
+            'border-radius:4px;font:12px/1.2 Microsoft YaHei,sans-serif}' +
+            '.dnf-bm-pick{flex:1 1 auto;min-width:0;padding:3px 6px;background:#0f141e;color:#dfe8f6;' +
+            'border:1px solid #3c4d6b;border-radius:5px;font:12px/1.2 Microsoft YaHei,sans-serif}' +
+            '.dnf-bm-chips{display:flex;flex-wrap:wrap;gap:5px}' +
+            '.dnf-bm-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border-radius:11px;' +
+            'border:1px solid #3c4d6b;background:#1a2231;color:#cfe0f7;font-size:11px}' +
+            '.dnf-bm-chip b{color:#ffd794;font-weight:700}' +
+            '.dnf-bm-chip span{cursor:pointer;color:#ff9a9a;font-weight:700}' +
+            '.dnf-bm-status{font-size:11px;color:#9bb4d8;background:#101622;padding:5px 8px;' +
+            'border-radius:6px;border:1px solid #263249;min-height:16px}' +
+            '.dnf-bm-results{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}' +
+            '.dnf-bm-card{background:#121826;border:1px solid #2a3750;border-radius:6px;padding:6px 8px}' +
+            '.dnf-bm-card-title{display:flex;justify-content:space-between;gap:6px;font-weight:700;color:#9cd1ff;margin-bottom:4px}' +
+            '.dnf-bm-table{width:100%;border-collapse:collapse;font-size:11px}' +
+            '.dnf-bm-table th,.dnf-bm-table td{padding:3px 4px;text-align:left;border-bottom:1px solid #1f2a3f}' +
+            '.dnf-bm-table th{color:#8397b5;font-weight:500}' +
+            '.dnf-bm-table tr.best td{color:#5ef0a5;font-weight:700}' +
+            '.dnf-bm-table tr.clickable:hover{background:#1d2940;cursor:pointer}';
+        (document.head || document.documentElement).appendChild(st);
+    }
+
+    function bmRenderResults(reports) {
+        if (!bmResultEl) return;
+        if (!reports.length) { bmResultEl.innerHTML = ''; return; }
+        bmResultEl.innerHTML = reports.map(function (r) {
+            if (r.skipped) {
+                return '<div class="dnf-bm-card"><div class="dnf-bm-card-title"><span>' + bmEsc(r.name) +
+                    ' Lv.' + r.level + '</span><span style="color:#f5b95b">' + bmEsc(r.skipped) + '</span></div></div>';
+            }
+            const badge = r.applied
+                ? (r.changed ? ('已切→' + r.best.dungeonName + '[' + r.best.diffName + ']') : '已是最优')
+                : ('推荐: ' + r.best.dungeonName + '[' + r.best.diffName + ']');
+            const rowsHtml = r.rows.map(function (row, idx) {
+                return '<tr class="clickable' + (idx === 0 ? ' best' : '') + '" data-cid="' + r.cid +
+                    '" data-did="' + row.dungeonId + '" data-diff="' + row.diff + '" data-name="' + bmEsc(row.dungeonName) +
+                    '" data-dname="' + bmEsc(row.diffName) + '" title="点击手动切换到该地图">' +
+                    '<td>' + (idx === 0 ? '★ ' : '') + bmEsc(row.dungeonName) + '</td>' +
+                    '<td>' + bmEsc(row.diffName) + '</td>' +
+                    '<td>' + row.rooms + '房/' + row.sec + 's</td>' +
+                    '<td>' + bmFmtWan(row.expH) + '/h</td>' +
+                    '<td>' + bmFmtWan(row.goldH) + '/h</td></tr>';
+            }).join('');
+            return '<div class="dnf-bm-card"><div class="dnf-bm-card-title"><span>' + bmEsc(r.name) + ' Lv.' + r.level +
+                '</span><span style="color:#5ef0a5">' + bmEsc(badge) + '</span></div>' +
+                '<table class="dnf-bm-table"><thead><tr><th>地图</th><th>难度</th><th>房/秒</th><th>经验/时</th><th>金币/时</th></tr></thead>' +
+                '<tbody>' + rowsHtml + '</tbody></table></div>';
+        }).join('');
+        bmResultEl.querySelectorAll('tr.clickable').forEach(function (tr) {
+            tr.addEventListener('click', async function () {
+                const cid = Number(tr.dataset.cid), did = Number(tr.dataset.did), diff = Number(tr.dataset.diff);
+                try {
+                    await bmApi('POST', '/api/characters/' + cid + '/dungeon-select', { dungeon_id: did, difficulty: diff });
+                    bmSetStatus('已手动切换至：' + tr.dataset.name + ' [' + tr.dataset.dname + ']');
+                } catch (e) {
+                    bmSetStatus('切换失败：' + (e && e.message));
+                }
+            });
+        });
+    }
+
+    function bmUpdateUI() {
+        if (!bmRunBtn || !bmDryBtn || !bmAutoBtn) return;
+        bmRunBtn.disabled = bmRunning;
+        bmDryBtn.disabled = bmRunning;
+        bmAutoBtn.textContent = bmCfg.autoEnabled ? ('● 定时中(' + bmCfg.intervalMin + 'm)') : '○ 定时已关';
+        bmAutoBtn.className = 'dnf-bm-btn ' + (bmCfg.autoEnabled ? 'on' : 'off');
+        if (bmPickEl) bmPickEl.disabled = bmRunning || bmDungeonLoading;
+    }
+
+    function bmCustomChipsHtml() {
+        if (!bmCfg.customMaps.length) return '<span style="font-size:11px;color:#8397b5">未添加自定义测试地图</span>';
+        return bmCfg.customMaps.map(function (id) {
+            const d = bmDungeonById(id);
+            const name = d ? d.name : ('地图 #' + id);
+            const area = d && d.area_name ? '·' + d.area_name : '';
+            return '<span class="dnf-bm-chip"><b>' + bmEsc(name) + '</b>' + bmEsc(area) +
+                '<span data-bmrm="' + id + '" title="移出测试">×</span></span>';
+        }).join('');
+    }
+
+    function bmRenderPanel() {
+        const panel = bmPanelEl;
+        if (!panel || !panel.isConnected) return;
+        const pick = panel.querySelector('#dnf-bm-pick');
+        if (pick) {
+            const prev = pick.value;
+            let html = '';
+            if (bmDungeonLoading) html = '<option value="">地图列表读取中…</option>';
+            else if (bmDungeonError) html = '<option value="">' + bmEsc(bmDungeonError) + '</option>';
+            else if (!Array.isArray(bmDungeonList)) html = '<option value="">点「刷新列表」读取地图</option>';
+            else {
+                const groups = new Map();
+                bmDungeonList.forEach(function (d) {
+                    const area = d.area_name || '其它';
+                    if (!groups.has(area)) groups.set(area, []);
+                    groups.get(area).push(d);
+                });
+                html = '<option value="">选择要加入测试的地图…</option>';
+                groups.forEach(function (list, area) {
+                    html += '<optgroup label="' + bmEsc(area) + '">' +
+                        list.map(function (d) {
+                            const tag = bmBlockedArea(d) ? '（异界·默认屏蔽）' : '';
+                            return '<option value="' + Number(d.id) + '">' + bmEsc(d.name) + tag + '</option>';
+                        }).join('') + '</optgroup>';
+                });
+            }
+            pick.innerHTML = html;
+            if (prev && bmDungeonById(Number(prev))) pick.value = prev;
+        }
+        const customEl = panel.querySelector('[data-bmcustom]');
+        if (customEl) customEl.innerHTML = bmCustomChipsHtml();
+        const srcEl = panel.querySelector('[data-bmsrc]');
+        if (srcEl) {
+            srcEl.textContent = bmDungeonError
+                ? bmDungeonError
+                : ('屏蔽范围：仅异界地下城（area_id 201）· 地图库 ' +
+                    (Array.isArray(bmDungeonList) ? bmDungeonList.length : 0) + ' 张');
+        }
+        bmUpdateUI();
+    }
+
+    function bmEnsurePanel() {
+        if (!CONFIG.bestMapModule) return null;
+        if (bmPanelEl && bmPanelEl.isConnected) return bmPanelEl;
+        bmInjectStyles();
+        const panel = document.createElement('section');
+        panel.id = 'dnf-bm-panel';
+        panel.setAttribute('data-dnf-layer', 'bestmap');
+        if (bmCfg.collapsed) panel.classList.add('dnf-bm-collapsed');
+        panel.innerHTML =
+            '<div class="dnf-bm-head" data-bmhead="1"><span>最高效地图助手</span>' +
+            '<span data-bmfold="1">' + (bmCfg.collapsed ? '展开' : '收起') + '</span></div>' +
+            '<div class="dnf-bm-body">' +
+            '<div class="dnf-bm-btns">' +
+            '<button type="button" class="dnf-bm-btn primary" data-bmrun="1">测算并切最优图</button>' +
+            '<button type="button" class="dnf-bm-btn" data-bmdry="1">仅看效率排行</button>' +
+            '</div>' +
+            '<div class="dnf-bm-btns">' +
+            '<button type="button" class="dnf-bm-btn ' + (bmCfg.autoEnabled ? 'on' : 'off') + '" data-bmauto="1"></button>' +
+            '</div>' +
+            '<div class="dnf-bm-row"><label><input type="checkbox" data-bmall="1"' + (bmCfg.allCharacters ? ' checked' : '') +
+            '> 全账号角色</label><span>间隔(分) <input class="dnf-bm-num" type="number" min="5" max="240" ' +
+            'data-bmmin="1" value="' + bmCfg.intervalMin + '"></span></div>' +
+            '<div class="dnf-bm-row"><select class="dnf-bm-pick" id="dnf-bm-pick" data-bmpick="1"></select></div>' +
+            '<div class="dnf-bm-btns">' +
+            '<button type="button" class="dnf-bm-btn" data-bmadd="1">加入测试</button>' +
+            '<button type="button" class="dnf-bm-btn" data-bmreload="1">刷新列表</button>' +
+            '</div>' +
+            '<div class="dnf-bm-chips" data-bmcustom="1"></div>' +
+            '<div style="font-size:11px;color:#8397b5" data-bmsrc="1"></div>' +
+            '<div class="dnf-bm-status" data-bmstatus="1">就绪（深渊与死亡之塔中自动跳过）</div>' +
+            '<div class="dnf-bm-results" data-bmresults="1"></div>' +
+            '</div>';
+        document.body.appendChild(panel);
+        bmPanelEl = panel;
+        bmStatusEl = panel.querySelector('[data-bmstatus]');
+        bmResultEl = panel.querySelector('[data-bmresults]');
+        bmRunBtn = panel.querySelector('[data-bmrun]');
+        bmDryBtn = panel.querySelector('[data-bmdry]');
+        bmAutoBtn = panel.querySelector('[data-bmauto]');
+        bmPickEl = panel.querySelector('[data-bmpick]');
+        bmCustomEl = panel.querySelector('[data-bmcustom]');
+
+        panel.querySelector('[data-bmhead]').addEventListener('click', function () {
+            bmCfg.collapsed = !bmCfg.collapsed;
+            panel.classList.toggle('dnf-bm-collapsed', bmCfg.collapsed);
+            const fold = panel.querySelector('[data-bmfold]');
+            if (fold) fold.textContent = bmCfg.collapsed ? '展开' : '收起';
+            bmSaveCfg();
+        });
+        bmRunBtn.addEventListener('click', function () { bmRun(true); });
+        bmDryBtn.addEventListener('click', function () { bmRun(false); });
+        bmAutoBtn.addEventListener('click', function () {
+            bmCfg.autoEnabled = !bmCfg.autoEnabled;
+            bmSaveCfg();
+            bmScheduleNext();
+            bmUpdateUI();
+            bmSetStatus(bmCfg.autoEnabled
+                ? ('已开启定时自动换最优图（每 ' + bmCfg.intervalMin + ' 分钟）')
+                : '已关闭定时换图');
+        });
+        panel.querySelector('[data-bmall]').addEventListener('change', function (e) {
+            bmCfg.allCharacters = !!e.target.checked;
+            bmSaveCfg();
+        });
+        panel.querySelector('[data-bmmin]').addEventListener('change', function (e) {
+            bmCfg.intervalMin = Math.max(5, Math.min(240, Number(e.target.value) || 30));
+            e.target.value = bmCfg.intervalMin;
+            bmSaveCfg();
+            if (bmCfg.autoEnabled) bmScheduleNext();
+            bmUpdateUI();
+        });
+        panel.addEventListener('click', function (e) {
+            const rm = e.target && e.target.closest ? e.target.closest('[data-bmrm]') : null;
+            if (rm) {
+                e.preventDefault();
+                e.stopPropagation();
+                const id = Number(rm.getAttribute('data-bmrm'));
+                bmCfg.customMaps = bmCfg.customMaps.filter(function (x) { return Number(x) !== id; });
+                bmSaveCfg();
+                bmRenderPanel();
+                return;
+            }
+            const add = e.target && e.target.closest ? e.target.closest('[data-bmadd]') : null;
+            if (add) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (!bmPickEl || !bmPickEl.value) { bmSetStatus('请先在下拉里选择一张地图'); return; }
+                const id = Number(bmPickEl.value);
+                if (!bmCfg.customMaps.some(function (x) { return Number(x) === id; })) {
+                    bmCfg.customMaps.push(id);
+                    bmSaveCfg();
+                }
+                const d = bmDungeonById(id);
+                bmSetStatus('已加入测试：' + (d ? d.name : ('地图 #' + id)) + '（下次测算生效）');
+                bmRenderPanel();
+                return;
+            }
+            const reload = e.target && e.target.closest ? e.target.closest('[data-bmreload]') : null;
+            if (reload) {
+                e.preventDefault();
+                e.stopPropagation();
+                bmLoadDungeons(true);
+            }
+        });
+        makeFloatingDraggable(panel, panel.querySelector('[data-bmhead]'), 'bestmap',
+            { left: 14, top: Math.max(8, innerHeight - 380) });
+        bmRenderPanel();
+        bmLoadDungeons(false);
+        return panel;
+    }
+
+    function bmTeardown() {
+        if (bmTimerId) { clearTimeout(bmTimerId); bmTimerId = null; }
+        if (bmPanelEl) { bmPanelEl.remove(); bmPanelEl = null; }
+        bmStatusEl = null; bmResultEl = null; bmRunBtn = null; bmDryBtn = null;
+        bmAutoBtn = null; bmPickEl = null; bmCustomEl = null;
+        bmRunning = false;
+    }
+
+    function bmScheduleNext() {
+        if (bmTimerId) { clearTimeout(bmTimerId); bmTimerId = null; }
+        if (!CONFIG.bestMapModule || !bmCfg.autoEnabled) return;
+        const ms = Math.max(1, bmCfg.intervalMin) * 60 * 1000;
+        bmTimerId = setTimeout(function () { bmRun(true); }, ms);
+    }
+
+    async function bmRun(applyBest) {
+        if (!CONFIG.bestMapModule) return;
+        if (bmRunning) return;
+        let token = '';
+        try { token = localStorage.getItem('dnf_idle_token') || ''; } catch (_) {}
+        if (!token) { bmSetStatus('未检测到登录 Token，请先登录游戏'); return; }
+        bmRunning = true;
+        bmUpdateUI();
+        try {
+            let targets = [];
+            if (bmCfg.allCharacters) {
+                const listRes = await bmApi('GET', '/api/characters');
+                const chars = Array.isArray(listRes) ? listRes : ((listRes && listRes.characters) || []);
+                targets = chars.map(function (c) { return c.id; });
+            } else {
+                const curId = bmCurrentCharId();
+                if (!curId) {
+                    const listRes = await bmApi('GET', '/api/characters');
+                    const chars = Array.isArray(listRes) ? listRes : ((listRes && listRes.characters) || []);
+                    targets = chars.length ? [chars[0].id] : [];
+                } else targets = [curId];
+            }
+            if (!targets.length) { bmSetStatus('未找到角色'); return; }
+            const reports = [];
+            for (const cid of targets) {
+                const rep = await bmBenchmarkCharacter(cid, {
+                    applyBest: applyBest,
+                    onProgress: function (msg) { bmSetStatus(msg); },
+                });
+                reports.push(rep);
+                bmRenderResults(reports);
+            }
+            const modeText = applyBest ? '测算并切换完成' : '仅测算完成（未改动原图）';
+            bmSetStatus(modeText + '（' + new Date().toTimeString().slice(0, 8) + '）');
+        } catch (e) {
+            bmSetStatus('执行失败：' + ((e && e.message) || '网络异常'));
+        } finally {
+            bmRunning = false;
+            bmScheduleNext();
+            bmUpdateUI();
+        }
+    }
+
+    /** 开关生效入口：开启时才注入面板并读地图库；关闭时移除面板并停掉定时器 */
+    function applyBestMapModule() {
+        if (!CONFIG.bestMapModule) { bmTeardown(); return; }
+        if (!document.body) return;
+        bmEnsurePanel();
+        if (bmCfg.autoEnabled) bmScheduleNext();
+    }
+
     function start() {
         // 防止脚本被重复注入（Tampermonkey 更新 / SPA 重载）后出现多套定时器
         if (window.__dnfHelperStarted) return;
@@ -11859,6 +12552,8 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
         initFilterGainPopup();
         // v6.09：自动增幅（HUD「增」按钮打开面板）
         initAutoAmplify();
+        // v6.26：最高效地图模块（设置里默认关闭；关闭时不注入、不请求）
+        applyBestMapModule();
 
         // 1. 扫描分层（v5.90：统一走模块级 runScans / runLightScans，不再本地重复定义）
         // DOM 变化去抖：合并为一轮轻量扫描
