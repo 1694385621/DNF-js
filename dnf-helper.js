@@ -1,8 +1,8 @@
 ﻿// ==UserScript==
 // @name         DNF挂机助手
 // @namespace    http://tampermonkey.net/
-// @version      6.31
-// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数；v6.18 新增背包「一键开罐」（金币罐/深渊宝珠，每批最多 100 个、可随时停止、汇总金币与邀请函）+ 装备图鉴改用装备词典分页发现并只对新增 id 补详情（不再枚举 7,745 个 ID，保留旧 ID 段扫描兜底）+ 宝珠图鉴补史诗品质与硬直恢复/异常状态抗性词条 + 图鉴新增「罐子/宝珠」分组（显示持有数、可直接开 1/全开））；v6.19 自动增幅补券改买商城现售的《强化增幅保护券》（item_id 8326，5,000,000 金币/张；青铜券 8325 已下架），补到 N 张阈值继续生效 + 游戏英文文案汉化（level too low→等级不足、class cannot use this item→职业不符无法使用、异次元属性/红字按钮 str/intel/vit/spr→力量/智力/体力/精神，只改插件层显示不动游戏代码）+ 背包材料页「宝珠/徽章」二次筛选（属性种类多选、同选多项取交集；加成数额分档 ≤5/≤10/≤20/>20；结果可勾选，二次核对后调用原生批量出售，徽章因服务端不支持回收自动排除；v6.20 加成数额新增自定义区间：只填最小值、只填最大值或 min~max，固定档位保留，多属性仍需同时落入该区间；v6.21 材料页筛选拆分为「宝珠 / 徽章」两个独立页签，各自保留筛选与勾选状态，精简面板文案；徽章改为批量存仓（二次核对 + 存后按背包数量校验），宝珠保留批量出售；v6.22 修复某属性物品被清空后属性标签消失、条件仍在导致结果全空且无法取消的问题：已选属性保留可点击取消，属性在数据源中确实不存在时自动清理；v6.23 材料页出售/存仓取消二次确认，勾选后直接执行并汇总结果；徽章页「可镶嵌徽章」候选列表新增与材料页一致的属性交集、加成档位与自定义区间筛选，仅影响候选显示；v6.24 徽章支持出售：改用游戏独立接口 badge-sell，统一 100 金币/个，材料页徽章页签新增价格列、可售状态与出售入口，存仓保留；v6.25 徽章页仅保留「可镶嵌徽章」模块（隐藏「背包徽章」）；材料页筛选结果整行可点击，调用游戏原生 showDetail 打开物品详情，复选框仍只负责勾选；v6.26 新增「最高效地图模块」（设置里默认关闭，开启后才注入测算面板并发请求：按服务端真实模拟测算常规地图/难度的经验每小时与房间数、自动切最优挂机图并给排行，可从游戏原生地图列表「选择添加」自定义测试地图，默认只屏蔽异界地下城地区）+ 材料页筛选结果改为按加成数值从高到低排序 + 修复徽章筛选后「全选可售」不可用/没反应（徽章改走服务端 sell-batch，原 badge-sell 接口不存在必 404；全选集合与按钮启用条件统一）+ 屏蔽游戏原生史诗装备闪光弹窗（.epic-pop），插件金光弹窗改为可穿透并在 8 秒后自动关闭 + 仓库页原生切换控件在开启助手后仍可点击（捕获阶段一律放行原生控件）；v6.27 金光弹窗恢复「手动点关闭才消失」并保持整块可穿透（只放行关闭按钮，不再压住仓库等原生控件）+ 异界地下城改为全局永久排除规则（角色 70 级解锁后，任何测算/排行/切图路径都不出现异界地图，自定义测试地图也不能绕过；自定义地图仍可绕过门票、日常次数与可存活性等非地区条件）；v6.28 插件自身的史诗金光弹窗还原成 6.25 原样（手动点关闭才消失、不自动关闭、无关闭抑制、遮挡与拖动行为不变），只保留对游戏原生史诗闪光（.epic-pop）的隐藏)；v6.29 修复手机端填数量时软键盘被收起（材料/徽章筛选的自定义区间输入框聚焦期间暂停 800ms 定时重绘，失焦后补刷一次）+ 一键存仓放开金币随机箱（goldjar）与深渊宝珠（abyssorb）并允许新建仓库品类（角色绑定物品仍排除）+ 服务端英文文案与前端兜底映射并入汉化规则（item not sold here/item not found/instance not found/item not owned/item cannot be used/character is alive/dungeon unavailable/Go 参数校验泄漏，以及 ssword、cloth 等类型回退 key；卢克Raid、EL-XM25 等专名保持不改）)；v6.30 修复手机端点商店等「游戏原生」数量输入框时软键盘被立刻收起：新增原生输入框聚焦守卫，焦点在原生 INPUT/TEXTAREA/SELECT 上期间暂停插件的周期性 DOM 写入（汉化 80ms 补刷、血蓝 400ms 同步、怪物血条改写、每秒全量扫描），失焦后一次性补刷；不改输入框、不注册任何阻止默认行为的事件、不调用 blur/focus；v6.31 把守卫拆成四项可独立开关的临时调试组（①停汉化补刷 ②停定时扫描 ③停血蓝/怪物血条 ④停浮窗重定位与插件层动画滤镜点击），设置面板可勾选，也可用网址参数 ?dnfguard=all|none|trans|scan|sync|css 切换，供真机二分定位
+// @version      6.32
+// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数；v6.18 新增背包「一键开罐」（金币罐/深渊宝珠，每批最多 100 个、可随时停止、汇总金币与邀请函）+ 装备图鉴改用装备词典分页发现并只对新增 id 补详情（不再枚举 7,745 个 ID，保留旧 ID 段扫描兜底）+ 宝珠图鉴补史诗品质与硬直恢复/异常状态抗性词条 + 图鉴新增「罐子/宝珠」分组（显示持有数、可直接开 1/全开））；v6.19 自动增幅补券改买商城现售的《强化增幅保护券》（item_id 8326，5,000,000 金币/张；青铜券 8325 已下架），补到 N 张阈值继续生效 + 游戏英文文案汉化（level too low→等级不足、class cannot use this item→职业不符无法使用、异次元属性/红字按钮 str/intel/vit/spr→力量/智力/体力/精神，只改插件层显示不动游戏代码）+ 背包材料页「宝珠/徽章」二次筛选（属性种类多选、同选多项取交集；加成数额分档 ≤5/≤10/≤20/>20；结果可勾选，二次核对后调用原生批量出售，徽章因服务端不支持回收自动排除；v6.20 加成数额新增自定义区间：只填最小值、只填最大值或 min~max，固定档位保留，多属性仍需同时落入该区间；v6.21 材料页筛选拆分为「宝珠 / 徽章」两个独立页签，各自保留筛选与勾选状态，精简面板文案；徽章改为批量存仓（二次核对 + 存后按背包数量校验），宝珠保留批量出售；v6.22 修复某属性物品被清空后属性标签消失、条件仍在导致结果全空且无法取消的问题：已选属性保留可点击取消，属性在数据源中确实不存在时自动清理；v6.23 材料页出售/存仓取消二次确认，勾选后直接执行并汇总结果；徽章页「可镶嵌徽章」候选列表新增与材料页一致的属性交集、加成档位与自定义区间筛选，仅影响候选显示；v6.24 徽章支持出售：改用游戏独立接口 badge-sell，统一 100 金币/个，材料页徽章页签新增价格列、可售状态与出售入口，存仓保留；v6.25 徽章页仅保留「可镶嵌徽章」模块（隐藏「背包徽章」）；材料页筛选结果整行可点击，调用游戏原生 showDetail 打开物品详情，复选框仍只负责勾选；v6.26 新增「最高效地图模块」（设置里默认关闭，开启后才注入测算面板并发请求：按服务端真实模拟测算常规地图/难度的经验每小时与房间数、自动切最优挂机图并给排行，可从游戏原生地图列表「选择添加」自定义测试地图，默认只屏蔽异界地下城地区）+ 材料页筛选结果改为按加成数值从高到低排序 + 修复徽章筛选后「全选可售」不可用/没反应（徽章改走服务端 sell-batch，原 badge-sell 接口不存在必 404；全选集合与按钮启用条件统一）+ 屏蔽游戏原生史诗装备闪光弹窗（.epic-pop），插件金光弹窗改为可穿透并在 8 秒后自动关闭 + 仓库页原生切换控件在开启助手后仍可点击（捕获阶段一律放行原生控件）；v6.27 金光弹窗恢复「手动点关闭才消失」并保持整块可穿透（只放行关闭按钮，不再压住仓库等原生控件）+ 异界地下城改为全局永久排除规则（角色 70 级解锁后，任何测算/排行/切图路径都不出现异界地图，自定义测试地图也不能绕过；自定义地图仍可绕过门票、日常次数与可存活性等非地区条件）；v6.28 插件自身的史诗金光弹窗还原成 6.25 原样（手动点关闭才消失、不自动关闭、无关闭抑制、遮挡与拖动行为不变），只保留对游戏原生史诗闪光（.epic-pop）的隐藏)；v6.29 修复手机端填数量时软键盘被收起（材料/徽章筛选的自定义区间输入框聚焦期间暂停 800ms 定时重绘，失焦后补刷一次）+ 一键存仓放开金币随机箱（goldjar）与深渊宝珠（abyssorb）并允许新建仓库品类（角色绑定物品仍排除）+ 服务端英文文案与前端兜底映射并入汉化规则（item not sold here/item not found/instance not found/item not owned/item cannot be used/character is alive/dungeon unavailable/Go 参数校验泄漏，以及 ssword、cloth 等类型回退 key；卢克Raid、EL-XM25 等专名保持不改）)；v6.30 修复手机端点商店等「游戏原生」数量输入框时软键盘被立刻收起：新增原生输入框聚焦守卫，焦点在原生 INPUT/TEXTAREA/SELECT 上期间暂停插件的周期性 DOM 写入（汉化 80ms 补刷、血蓝 400ms 同步、怪物血条改写、每秒全量扫描），失焦后一次性补刷；不改输入框、不注册任何阻止默认行为的事件、不调用 blur/focus；v6.31 把守卫拆成四项可独立开关的临时调试组（①停汉化补刷 ②停定时扫描 ③停血蓝/怪物血条 ④停浮窗重定位与插件层动画滤镜点击），设置面板可勾选，也可用网址参数 ?dnfguard=all|none|trans|scan|sync|css 切换，供真机二分定位；v6.32 增加粗粒度二分开关：完全跳过初始化、只停样式表，以及六个功能组（HUD与浮窗/背包与筛选/自动增幅/地图模块/结算与提醒/汉化）各自独立停用，设置面板可勾选或网址参数 ?dnfoff=init,styles,hud,bag,amp,map,settle,trans 切换
 // @author       You
 // @match        *://shileshihu.cn/*
 // @match        *://www.shileshihu.cn/*
@@ -197,12 +197,19 @@
         const options=[['功能栏下移','relocateTabsAfterSettlement','功能栏放到最近结算下方'],['特性技能过滤','hideUnlearnedSkills','只显示已学前置的特性'],['装备拥有数量','showOwnedCounts','装备角标：红=背包，蓝=仓库'],['统一 UI 主题','uiTheme','深色底、金色边框'],['诊断信息','debugHud','显示血条同步状态'],['启动时自动检查更新','autoCheckUpdate','读 version.json，只提示不自动安装'],['自动增幅模块','autoAmplify','打造/增幅页显示内嵌自动增幅'],['最高效地图模块','bestMapModule','开启后才注入测算面板（关闭不请求）']];
         // v6.31 临时调试组：真机二分「输入框聚焦时到底哪块写入把键盘顶掉」
         const debugOptions=[['① 暂停汉化补刷','guardPauseTrans','每 80ms 重写文本节点（首要嫌疑）'],['② 暂停定时扫描','guardPauseScan','runScans/注入/重排/整块刷新'],['③ 暂停血蓝与怪物血条','guardPauseSync','每 400ms / 1s 写填充宽度'],['④ 暂停浮窗重定位与合成层','guardPauseCss','浮窗重排 + 关掉插件层动画/滤镜/点击']];
-        const allOptions=options.concat(debugOptions);
+        // v6.32 粗粒度停用：勾选=该块整体停用（真机二分用，默认全不勾）
+        const coarseOptions=[['完全跳过初始化','debugNoInit','不注入 DOM/样式/事件（基线）'],['只停样式表','debugNoStyles','不注入插件 CSS，逻辑照跑'],['停 HUD 与浮窗','debugOffHud','浮窗/提示/史诗弹窗'],['停 背包与筛选','debugOffBag','材料/徽章筛选面板'],['停 自动增幅','debugOffAmp','增幅模块'],['停 地图模块','debugOffMap','最高效地图测算'],['停 结算与提醒','debugOffSettle','处理结果弹窗/分解提示/更新检查'],['停 汉化','debugOffTrans','文本替换与红字镜像']];
+        const allOptions=options.concat(debugOptions).concat(coarseOptions);
         body.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:8px">'+options.map(args=>'<div style="padding:8px 10px;border:1px solid #56422f;border-radius:8px;background:#2b2118">'+renderSettingsRow(...args)+'</div>').join('')+'</div>'
             +'<div style="margin-top:12px;padding:8px 10px;border:1px dashed #7a5a33;border-radius:8px;background:#241a12">'
                 +'<div style="font-size:12px;color:#ffd76b">原生输入框焦点调试（临时，真机二分用）</div>'
                 +'<div style="font-size:10px;color:#a79070;line-height:1.5;margin:2px 0 6px">勾选＝输入框聚焦期间暂停该块。四项全勾仍收键盘，说明不是 DOM 写入，看下方 CSS/浮窗层。也可用网址参数切换：<b>?dnfguard=trans</b> / <b>scan</b> / <b>sync</b> / <b>css</b> / <b>none</b> / <b>all</b>（逗号可组合）。</div>'
                 +debugOptions.map(args=>renderSettingsRow(...args)).join('')
+            +'</div>'
+            +'<div style="margin-top:10px;padding:8px 10px;border:1px dashed #8a4a4a;border-radius:8px;background:#2a1616">'
+                +'<div style="font-size:12px;color:#ffb0b0">粗粒度停用（真机定位用，勾选＝整体停掉该块）</div>'
+                +'<div style="font-size:10px;color:#a79070;line-height:1.5;margin:2px 0 6px">建议顺序：先勾「完全跳过初始化」确认基线正常 → 再只勾「只停样式表」→ 再逐个只勾六个功能组。网址参数：<b>?dnfoff=init</b> / <b>styles</b> / <b>hud</b> / <b>bag</b> / <b>amp</b> / <b>map</b> / <b>settle</b> / <b>trans</b>（逗号可组合，<b>none</b> 复原）</div>'
+                +coarseOptions.map(args=>renderSettingsRow(...args)).join('')
             +'</div>'
             +(moduleLayoutMode()!=='desktop'?'<div style="margin-top:12px">'+renderModuleOrderRows()+'</div>':'')+renderUpdateBlock();
         body.querySelectorAll('[data-setkey]').forEach(el=>{el.setAttribute('role','switch');el.tabIndex=0;el.setAttribute('aria-checked',String(CONFIG[el.dataset.setkey]));el.setAttribute('aria-label',(allOptions.find(o=>o[1]===el.dataset.setkey)||[el.dataset.setkey])[0]);el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();el.click();}});});
@@ -240,6 +247,15 @@
         guardPauseScan: true,
         guardPauseSync: true,
         guardPauseCss: true,
+        // v6.32 粗粒度二分开关（默认 false=保持现有行为；置 true 则停用该块）
+        debugNoInit: false,      // 完全跳过初始化：不注入 DOM/样式/事件
+        debugNoStyles: false,    // 只跳过整份插件 CSS
+        debugOffHud: false,      // HUD 与浮窗（含 toast、史诗弹窗）
+        debugOffBag: false,      // 背包与材料/徽章筛选
+        debugOffAmp: false,      // 自动增幅
+        debugOffMap: false,      // 最高效地图模块
+        debugOffSettle: false,   // 结算与提醒（处理结果弹窗/分解提示/更新检查）
+        debugOffTrans: false,    // 汉化（文本替换 + 红字镜像）
         // 把「功能栏(标签页) + 其下方扩展框」移动到「最近结算」面板之下，默认关
         relocateTabsAfterSettlement: false,
         // HP / MP 血条实时同步：游戏里经验条会随进度增长，但 HP/MP 条
@@ -280,7 +296,7 @@
     };
 
     /** 脚本版本（正文统一引用，升级只需改这里 + @version 元数据） */
-    const VERSION = '6.31';
+    const VERSION = '6.32';
 
     /**
      * 游戏接口 GET 统一超时（v5.90）
@@ -960,6 +976,7 @@
         }
     }
     function showTip(msg) {
+        if (CONFIG.debugOffHud) return;
         const el = ensureTip();
         if (!el) return;
         clearTipClick();
@@ -1181,6 +1198,7 @@
 
     /** 启动后延迟自动检查一次（默认 8s，避开进游戏的高峰；可关） */
     function scheduleUpdateCheck() {
+        if (CONFIG.debugOffSettle) return;
         if (!CONFIG.autoCheckUpdate) return;
         if (window.__dnfUpdateScheduled581) return;
         window.__dnfUpdateScheduled581 = true;
@@ -1334,6 +1352,7 @@
 
     function translateGameText(text) {
         if (!text) return text;
+        if (CONFIG.debugOffTrans) return text;
         let out = String(text);
         for (let i = 0; i < GAME_EN_RULES.length; i++) out = out.replace(GAME_EN_RULES[i][0], GAME_EN_RULES[i][1]);
         // 异次元属性：str +12 → 异次元属性：力量 +12
@@ -1384,6 +1403,7 @@
     let _gameTextRoots = new Set();
     /** 按变更批次收集根节点，80ms 合并一轮，避免整页遍历 */
     function scheduleGameTextTranslate(records) {
+        if (CONFIG.debugOffTrans) return;
         if (records) {
             for (let i = 0; i < records.length; i++) {
                 const t = records[i].target;
@@ -1559,6 +1579,7 @@
             });
     }
     function ensureHud() {
+        if (CONFIG.debugOffHud) return;
         if (!CONFIG.enableReviveHud) return null;
         if (hudEl && document.body.contains(hudEl)) return hudEl;
 
@@ -2853,6 +2874,8 @@
      * 样式注入：怪物列表两列 + 史诗金光弹窗动画
      * ============================================================ */
     function injectStyles() {
+        // v6.32 调试开关：只停样式表（逻辑照跑），用于验证「插件 CSS 是否导致输入框收键盘」
+        if (CONFIG.debugNoStyles) return;
         if (document.getElementById('dnf-helper-style')) return;
         const st = document.createElement('style');
         st.id = 'dnf-helper-style';
@@ -3201,6 +3224,7 @@
     }
 
     function showEpicPopup(text) {
+        if (CONFIG.debugOffHud) return;
         if (!document.body) return;
         injectStyles();
         if (!epicModalEl || !document.body.contains(epicModalEl)) buildEpicModal();
@@ -4937,6 +4961,7 @@
     }
 
     function mfEnsurePanel() {
+        if (CONFIG.debugOffBag) return null;
         if (mfPanelEl && mfPanelEl.isConnected) return mfPanelEl;
         mfEnsureStyle();
         const mask = document.createElement('div');
@@ -9560,6 +9585,7 @@
     }
 
     function initDecomposeGainToast() {
+        if (CONFIG.debugOffSettle) return;
         if (window.__dnfDecompGain588) return;
         window.__dnfDecompGain588 = true;
         // ① fetch（保险：万一某次分解改走 fetch）
@@ -9829,6 +9855,7 @@
 
     /** 只旁路观察「立即处理」响应；不改请求、不拦原生流程 */
     function initFilterGainPopup() {
+        if (CONFIG.debugOffSettle) return;
         if (window.__dnfFilterGain595) return;
         window.__dnfFilterGain595 = true;
         if (typeof window.fetch === 'function') {
@@ -12060,6 +12087,7 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
     }
 
     function initAutoAmplify() {
+        if (CONFIG.debugOffAmp) return;
         if (window.__dnfAmpInit609) return;
         window.__dnfAmpInit609 = true;
         ampInjectStyles();
@@ -12520,6 +12548,7 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
     }
 
     function bmEnsurePanel() {
+        if (CONFIG.debugOffMap) return null;
         if (!CONFIG.bestMapModule) return null;
         if (bmPanelEl && bmPanelEl.isConnected) return bmPanelEl;
         bmInjectStyles();
@@ -12697,16 +12726,48 @@ padding:3px 8px;color:#ffd97a;font-size:11px}
 
     /** 开关生效入口：开启时才注入面板并读地图库；关闭时移除面板并停掉定时器 */
     function applyBestMapModule() {
+        if (CONFIG.debugOffMap) return;
         if (!CONFIG.bestMapModule) { bmTeardown(); return; }
         if (!document.body) return;
         bmEnsurePanel();
         if (bmCfg.autoEnabled) bmScheduleNext();
     }
 
+    /** v6.32：网址参数解析 —— ?dnfoff=init,styles,hud,bag,amp,map,settle,trans（all / none 亦可） */
+    function applyDebugOffParam() {
+        let raw = null;
+        try { raw = new URLSearchParams(location.search).get('dnfoff'); } catch (_) { return; }
+        if (raw == null) return;
+        const v = String(raw).trim().toLowerCase();
+        const all = v === '' || v === 'all' || v === '1' || v === 'on';
+        const none = v === 'none' || v === '0' || v === 'off';
+        const set = new Set(v.split(',').map(s => s.trim()).filter(Boolean));
+        const hit = (k) => all ? true : (none ? false : set.has(k));
+        CONFIG.debugNoInit = hit('init');
+        CONFIG.debugNoStyles = hit('styles');
+        CONFIG.debugOffHud = hit('hud');
+        CONFIG.debugOffBag = hit('bag');
+        CONFIG.debugOffAmp = hit('amp');
+        CONFIG.debugOffMap = hit('map');
+        CONFIG.debugOffSettle = hit('settle');
+        CONFIG.debugOffTrans = hit('trans');
+        console.log('[DNF助手] 粗粒度停用参数生效:', JSON.stringify({
+            init: CONFIG.debugNoInit, styles: CONFIG.debugNoStyles, hud: CONFIG.debugOffHud,
+            bag: CONFIG.debugOffBag, amp: CONFIG.debugOffAmp, map: CONFIG.debugOffMap,
+            settle: CONFIG.debugOffSettle, trans: CONFIG.debugOffTrans,
+        }));
+    }
+
     function start() {
         // 防止脚本被重复注入（Tampermonkey 更新 / SPA 重载）后出现多套定时器
         if (window.__dnfHelperStarted) return;
         window.__dnfHelperStarted = true;
+        // v6.32 调试：先解析粗粒度停用参数，再决定要不要初始化
+        applyDebugOffParam();
+        if (CONFIG.debugNoInit) {
+            log('[DNF助手] 调试：已完全跳过初始化（debugNoInit=true，不注入 DOM/样式/事件）');
+            return;
+        }
         log('脚本已加载：挂机统计 HUD（v' + VERSION + '）');
         showTip('脚本 v' + VERSION + ' 已启动');
         // 注入样式（怪物血条约束 + 史诗弹窗动画）
