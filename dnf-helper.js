@@ -1,8 +1,8 @@
 ﻿// ==UserScript==
 // @name         DNF挂机助手
 // @namespace    http://tampermonkey.net/
-// @version      6.28
-// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数；v6.18 新增背包「一键开罐」（金币罐/深渊宝珠，每批最多 100 个、可随时停止、汇总金币与邀请函）+ 装备图鉴改用装备词典分页发现并只对新增 id 补详情（不再枚举 7,745 个 ID，保留旧 ID 段扫描兜底）+ 宝珠图鉴补史诗品质与硬直恢复/异常状态抗性词条 + 图鉴新增「罐子/宝珠」分组（显示持有数、可直接开 1/全开））；v6.19 自动增幅补券改买商城现售的《强化增幅保护券》（item_id 8326，5,000,000 金币/张；青铜券 8325 已下架），补到 N 张阈值继续生效 + 游戏英文文案汉化（level too low→等级不足、class cannot use this item→职业不符无法使用、异次元属性/红字按钮 str/intel/vit/spr→力量/智力/体力/精神，只改插件层显示不动游戏代码）+ 背包材料页「宝珠/徽章」二次筛选（属性种类多选、同选多项取交集；加成数额分档 ≤5/≤10/≤20/>20；结果可勾选，二次核对后调用原生批量出售，徽章因服务端不支持回收自动排除；v6.20 加成数额新增自定义区间：只填最小值、只填最大值或 min~max，固定档位保留，多属性仍需同时落入该区间；v6.21 材料页筛选拆分为「宝珠 / 徽章」两个独立页签，各自保留筛选与勾选状态，精简面板文案；徽章改为批量存仓（二次核对 + 存后按背包数量校验），宝珠保留批量出售；v6.22 修复某属性物品被清空后属性标签消失、条件仍在导致结果全空且无法取消的问题：已选属性保留可点击取消，属性在数据源中确实不存在时自动清理；v6.23 材料页出售/存仓取消二次确认，勾选后直接执行并汇总结果；徽章页「可镶嵌徽章」候选列表新增与材料页一致的属性交集、加成档位与自定义区间筛选，仅影响候选显示；v6.24 徽章支持出售：改用游戏独立接口 badge-sell，统一 100 金币/个，材料页徽章页签新增价格列、可售状态与出售入口，存仓保留；v6.25 徽章页仅保留「可镶嵌徽章」模块（隐藏「背包徽章」）；材料页筛选结果整行可点击，调用游戏原生 showDetail 打开物品详情，复选框仍只负责勾选；v6.26 新增「最高效地图模块」（设置里默认关闭，开启后才注入测算面板并发请求：按服务端真实模拟测算常规地图/难度的经验每小时与房间数、自动切最优挂机图并给排行，可从游戏原生地图列表「选择添加」自定义测试地图，默认只屏蔽异界地下城地区）+ 材料页筛选结果改为按加成数值从高到低排序 + 修复徽章筛选后「全选可售」不可用/没反应（徽章改走服务端 sell-batch，原 badge-sell 接口不存在必 404；全选集合与按钮启用条件统一）+ 屏蔽游戏原生史诗装备闪光弹窗（.epic-pop），插件金光弹窗改为可穿透并在 8 秒后自动关闭 + 仓库页原生切换控件在开启助手后仍可点击（捕获阶段一律放行原生控件）；v6.27 金光弹窗恢复「手动点关闭才消失」并保持整块可穿透（只放行关闭按钮，不再压住仓库等原生控件）+ 异界地下城改为全局永久排除规则（角色 70 级解锁后，任何测算/排行/切图路径都不出现异界地图，自定义测试地图也不能绕过；自定义地图仍可绕过门票、日常次数与可存活性等非地区条件）；v6.28 插件自身的史诗金光弹窗还原成 6.25 原样（手动点关闭才消失、不自动关闭、无关闭抑制、遮挡与拖动行为不变），只保留对游戏原生史诗闪光（.epic-pop）的隐藏)
+// @version      6.29
+// @description  挂机统计浮窗（首次默认左上角、折叠胶囊可拖动/左右贴边吸附并记忆位置、窄屏自适应不溢出；设置面板移动端完整可见可滚动）+ 掉落/技能日志 + 怪物血条线性百分比（5 位小数精度，百万血不再卡住不动）+ HP/MP 血条修复 + 打造跳转修复 + 仓库装备/仓库材料置顶 + 背包详情「存仓」按钮（锁定装备也可存；v6.03 消耗品详情同样可存，数量自选）+ 仓库页「一键存仓」（按仓库已有品类以 item_id 匹配背包同款，面板逐品类勾选排除、底部实时显示将存入组数/件数，全部取消时置灰；一次批量提交；v6.05 修复一键存仓品类名被勾选框挤成 0 宽不可见，名称按 item_id 解析并兜底「物品 #id」）+ 背包装备页「按打造程度排序」（强化/增幅/综合降序；v6.07 改为全局重排 inventory 装备行，分页也按全局顺序，切默认/离开装备页自动还原，与原生筛选、多选共存并提示稀有度整理冲突）+ 装备拥有数量角标（红=背包、蓝=仓库，同名不同强化合并，无则灰 0，设置可关）+ 背包装备详情「存仓」「分解」（v6.07 去掉类型/白名单预判，按钮始终可点，失败用服务端文案提示；分解仅保留锁定保护；v6.08 背包所有子页统一注入存仓/分解，上架拍卖仅在游戏原生没有该按钮时才补，避免重复）+ 仓库装备「点击先看详情、再确认取出」（取消不发请求）+ 仓库材料「自选数量取出」（默认整组、超限回填、取消不发请求；v5.97 按渲染同源列表定位，修复增幅券等带空格道具无法取出、筛选后可能取错物品）+ 通关秘宝盒「按批全开」（每批 10 个、批间约 120ms、可停止）+ 游戏红字同步提示（监听游戏 .error，把文案用插件原样式贴顶提示）+ 游戏原挂机助手（光球/悬浮面板）默认隐藏 + 挂机浮窗「挂机页设置」提供「打开游戏挂机面板」替代入口（直接调用原生光球 click，不改原生结构）+ 联网检查更新（只提示不执行，点击跳转下载页；设置面板可手动检查/关闭自动检查；按 ghproxy→raw→jsDelivr 多源依次取 version.json，下载链接跟随实际成功源）+ 装备图鉴（HUD 日志旁入口：按游戏「大类/职业/部位/甲种」分类筛选 + 搜索 + 详情；v5.101 收纳史诗/传说 + Lv85 神器散件共 1,166 条，新增「神器/史诗/传说」品质筛选、武器按职业→类型三级分类、分批渲染，右上角「刷新」需二次确认；首次打开按需加载，ID 段枚举 + 逐件拉取带进度/可停止/失败重试，localStorage 缓存 7 天，内置最小基线兜底）+ 顶部重复「世界BOSS」按钮移除 + 「兑换码」移到商店「通用制作」旁（以上两项仅移动端 ≤760px 生效，桌面端保持游戏原样）+ 移除仓库区块排序 + 宝珠图鉴（174 条，属性类型/可附魔部位/稀有度三级筛选，数据来自 /api/orbs，图标按 id 补齐并本地缓存；v5.101 补「回避率」映射、右上角刷新需二次确认）+ 打造页保护券「购买」入口（插件内面板直购商城材料里的强化/增幅保护券，金币支付、买不起置灰说明，不跳转游戏商城）+ 手动分解后提示实际所得（读服务端 outputs，按物品聚合）+ 背包装备详情「分解」按钮（走游戏原生分解确认/提示；失败降级单件接口）+ 排行榜角色详情「复制技能」（游戏原生详情弹窗「技能配置」块之后追加按钮，不改原生结构；同职业同成长方向才可用，点击才拉一次 profile，两段式归零→逐级升级，结束对账；v6.03 未学习的技能先 skill-learn / 被动 tp-learn 再逐级升到目标）+ 模块顺序平板栏内排序（761–1200px 左栏/中栏内部可上下互换，v5.98 功能框并入中栏、可与日志框互换，手机单列与桌面三栏行为不变）+ 背包材料/消耗品详情「上架拍卖」（调用游戏原生上架面板并预选物品，绑定/不可交易置灰说明；v5.99 面板弹出后自动收起详情，不再压住数量/价格/确认上架）+ 收益弹窗（旁路读取 bag-filter-apply 与分解接口，统一弹窗展示出售件数/金币、分解产物；v5.98 无分解时不显示分解段、出售品质推断剔除 price=0 的自动转分解项；装备详情页分解也走同一弹窗）。 + 自动增幅（HUD「增」入口，跟随打造/增幅页面，强制保护券，目标等级自动停止；含停止重启并发防护、同名装备唯一匹配、材料预检、登录凭据过期提示；单点验证原生增幅按钮，停止时统计本次消耗的金币/结晶/保护券；按钮直接内嵌在游戏打造弹窗原生增幅按钮旁；青铜券补券阈值可自定义；新增模块开关；改用增幅接口执行并同步刷新游戏页面与面板等级；移除HUD「增」按钮；v6.16 新增自动增幅统计：仅统计+10以上成功次数，统计青铜券/金币/矛盾结晶消耗与设定目标达成次数，任何原因停止后弹出统计详情页；v6.17 成功次数改为按到达等级分档计数（+11、+12、+13…），失败掉级后重新升到同一等级会再次计数；v6.18 新增背包「一键开罐」（金币罐/深渊宝珠，每批最多 100 个、可随时停止、汇总金币与邀请函）+ 装备图鉴改用装备词典分页发现并只对新增 id 补详情（不再枚举 7,745 个 ID，保留旧 ID 段扫描兜底）+ 宝珠图鉴补史诗品质与硬直恢复/异常状态抗性词条 + 图鉴新增「罐子/宝珠」分组（显示持有数、可直接开 1/全开））；v6.19 自动增幅补券改买商城现售的《强化增幅保护券》（item_id 8326，5,000,000 金币/张；青铜券 8325 已下架），补到 N 张阈值继续生效 + 游戏英文文案汉化（level too low→等级不足、class cannot use this item→职业不符无法使用、异次元属性/红字按钮 str/intel/vit/spr→力量/智力/体力/精神，只改插件层显示不动游戏代码）+ 背包材料页「宝珠/徽章」二次筛选（属性种类多选、同选多项取交集；加成数额分档 ≤5/≤10/≤20/>20；结果可勾选，二次核对后调用原生批量出售，徽章因服务端不支持回收自动排除；v6.20 加成数额新增自定义区间：只填最小值、只填最大值或 min~max，固定档位保留，多属性仍需同时落入该区间；v6.21 材料页筛选拆分为「宝珠 / 徽章」两个独立页签，各自保留筛选与勾选状态，精简面板文案；徽章改为批量存仓（二次核对 + 存后按背包数量校验），宝珠保留批量出售；v6.22 修复某属性物品被清空后属性标签消失、条件仍在导致结果全空且无法取消的问题：已选属性保留可点击取消，属性在数据源中确实不存在时自动清理；v6.23 材料页出售/存仓取消二次确认，勾选后直接执行并汇总结果；徽章页「可镶嵌徽章」候选列表新增与材料页一致的属性交集、加成档位与自定义区间筛选，仅影响候选显示；v6.24 徽章支持出售：改用游戏独立接口 badge-sell，统一 100 金币/个，材料页徽章页签新增价格列、可售状态与出售入口，存仓保留；v6.25 徽章页仅保留「可镶嵌徽章」模块（隐藏「背包徽章」）；材料页筛选结果整行可点击，调用游戏原生 showDetail 打开物品详情，复选框仍只负责勾选；v6.26 新增「最高效地图模块」（设置里默认关闭，开启后才注入测算面板并发请求：按服务端真实模拟测算常规地图/难度的经验每小时与房间数、自动切最优挂机图并给排行，可从游戏原生地图列表「选择添加」自定义测试地图，默认只屏蔽异界地下城地区）+ 材料页筛选结果改为按加成数值从高到低排序 + 修复徽章筛选后「全选可售」不可用/没反应（徽章改走服务端 sell-batch，原 badge-sell 接口不存在必 404；全选集合与按钮启用条件统一）+ 屏蔽游戏原生史诗装备闪光弹窗（.epic-pop），插件金光弹窗改为可穿透并在 8 秒后自动关闭 + 仓库页原生切换控件在开启助手后仍可点击（捕获阶段一律放行原生控件）；v6.27 金光弹窗恢复「手动点关闭才消失」并保持整块可穿透（只放行关闭按钮，不再压住仓库等原生控件）+ 异界地下城改为全局永久排除规则（角色 70 级解锁后，任何测算/排行/切图路径都不出现异界地图，自定义测试地图也不能绕过；自定义地图仍可绕过门票、日常次数与可存活性等非地区条件）；v6.28 插件自身的史诗金光弹窗还原成 6.25 原样（手动点关闭才消失、不自动关闭、无关闭抑制、遮挡与拖动行为不变），只保留对游戏原生史诗闪光（.epic-pop）的隐藏)；v6.29 修复手机端填数量时软键盘被收起（材料/徽章筛选的自定义区间输入框聚焦期间暂停 800ms 定时重绘，失焦后补刷一次）+ 一键存仓放开金币随机箱（goldjar）与深渊宝珠（abyssorb）并允许新建仓库品类（角色绑定物品仍排除）+ 服务端英文文案与前端兜底映射并入汉化规则（item not sold here/item not found/instance not found/item not owned/item cannot be used/character is alive/dungeon unavailable/Go 参数校验泄漏，以及 ssword、cloth 等类型回退 key；卢克Raid、EL-XM25 等专名保持不改）)
 // @author       You
 // @match        *://shileshihu.cn/*
 // @match        *://www.shileshihu.cn/*
@@ -267,7 +267,7 @@
     };
 
     /** 脚本版本（正文统一引用，升级只需改这里 + @version 元数据） */
-    const VERSION = '6.28';
+    const VERSION = '6.29';
 
     /**
      * 游戏接口 GET 统一超时（v5.90）
@@ -1281,8 +1281,43 @@
     const GAME_EN_RULES = [
         [/\bclass cannot use this item\b/gi, '职业不符，无法使用该物品'],
         [/\blevel too low\b/gi, '等级不足'],
+        // v6.29：服务端英文文案补全（全部为真实接口复现的 error 原文）
+        [/\bitem not sold here\b/gi, '该商品不在此处出售'],
+        [/\bitem not found\b/gi, '物品不存在'],
+        [/\binstance not found\b/gi, '装备不存在或已失效'],
+        [/\bitem not owned\b/gi, '未拥有该物品'],
+        [/\bitem cannot be used\b/gi, '该物品无法使用'],
+        [/\bcharacter is alive\b/gi, '角色未死亡（无需复活）'],
+        [/\bdungeon unavailable\b/gi, '该副本当前不可进入'],
+        // Go 参数校验泄漏：Key: 'equipRequest.InstanceID' Error:Field validation for ... 'required' tag
+        [/\bKey:\s*'[^']*'\s*Error:\s*Field validation for\s+'[^']*'\s*failed on the '[^']*' tag/gi,
+            '操作参数缺失，请刷新页面后重试'],
+        [/^\s*not found\s*$/i, '请求无效（接口不存在）'],
     ];
     const GAME_STAT_CN = { str: '力量', intel: '智力', vit: '体力', spr: '精神' };
+    /**
+     * v6.29：前端映射表缺失时会直接回退显示原始英文 key（如短剑显示成 ssword、
+     * 布甲显示成 cloth）。这里只做「整个文本节点恰好等于该词」的兜底替换，
+     * 不会碰到中英混排的装备名（EL-XM25胸甲、卢克Raid 等专名保持原样）。
+     */
+    const GAME_TOKEN_CN = {
+        // 武器类型
+        ssword: '短剑', lsword: '巨剑', katana: '太刀', lightsabre: '光剑',
+        bludgeon: '钝器', rod: '法杖', staff: '魔杖', pole: '矛', spear: '矛',
+        revolver: '左轮枪', bowgun: '手弩', handcannon: '手炮', musket: '步枪',
+        knuckle: '拳套', claw: '爪', gauntlet: '臂铠', tonfa: '东方棍',
+        cross: '十字架', rosary: '念珠', scythe: '镰刀', wand: '魔杖',
+        // 甲种（light 不收录：同一个词也是元素「光」，避免把光属性误译成轻甲）
+        cloth: '布甲', leather: '皮甲', heavy: '重甲', plate: '板甲',
+        // 归属
+        sealing: '魔法封印（需解封）', trade: '可交易', free: '不可交易', account: '账号绑定',
+    };
+    /** 整段文本恰好是这些短语时替换（游戏词表已覆盖，属兜底） */
+    const GAME_PHRASE_CN = {
+        'hp max': 'HP上限', 'mp max': 'MP上限',
+        'jump power': '跳跃力', 'inventory limit': '负重上限',
+        'stuck': '命中率', 'stuck resistance': '回避率', 'anti evil': '异常状态抗性',
+    };
 
     function translateGameText(text) {
         if (!text) return text;
@@ -1294,13 +1329,18 @@
         return out;
     }
 
-    /** 整段文本就是属性键时替换（红字页的 str/intel/vit/spr 按钮） */
+    /** 整段文本就是属性/类型/归属 key 时替换（红字页的 str 按钮、装备详情的类型回退等） */
     function translateStatTokenNode(node) {
         const raw = node.nodeValue;
-        const key = raw.trim().toLowerCase();
-        if (!key || !GAME_STAT_CN[key]) return;
-        if (!/^[a-z]+$/i.test(raw.trim())) return;
-        node.nodeValue = raw.replace(raw.trim(), GAME_STAT_CN[key]);
+        const trim = raw.trim();
+        if (!trim) return;
+        // 只处理"整段就是这个 key"的节点，避免破坏中英混排文本与装备专名
+        if (!/^[A-Za-z][A-Za-z0-9 _-]*$/.test(trim)) return;
+        const key = trim.toLowerCase();
+        const hit = GAME_STAT_CN[key] || GAME_TOKEN_CN[key] ||
+            GAME_TOKEN_CN[trim] || GAME_PHRASE_CN[key];
+        if (!hit) return;
+        node.nodeValue = raw.replace(trim, hit);
     }
 
     function translateGameNode(root) {
@@ -3841,7 +3881,9 @@
      *     { instance_ids: [], items: [{ item_id, count }] }，
      *     一次请求提交全部条目，返回 { moved, skipped, view }。
      * ============================================================ */
-    const QUICK_DEPOSIT_KINDS = { material: 1, consumable: 1, potion: 1 };
+    // v6.29：放开金币随机罐（goldjar）与深渊宝珠（abyssorb）——接口实测支持存入，
+    // 之前只是被这份 kind 白名单挡掉；角色绑定物品仍由 DEPOSIT_EXCLUDED_IDS 排除。
+    const QUICK_DEPOSIT_KINDS = { material: 1, consumable: 1, potion: 1, goldjar: 1, abyssorb: 1 };
     let _quickDepositBtn = null;
     let _quickDepositBusy = false;
     let _quickDepositMask = null;
@@ -3865,13 +3907,14 @@
 
     /**
      * 生成一键存仓计划：
-     *   items   将存入的条目（同 item_id 已合并数量）
-     *   skipped 背包有、但仓库没有同 item_id 的材料/消耗品（不处理，仅面板提示）
+     *   items   将存入的条目（同 item_id 已合并数量；isNew=仓库里还没有该品类）
+     *   bound   背包有、但属于角色绑定不能存进账号仓库的条目（仅面板提示）
+     * v6.29：不再要求"仓库已有同款"，允许新建品类；角色绑定仍排除。
      */
     function quickDepositPlan(store) {
         const inv = store && store.inventory ? store.inventory.value : null;
         const whIds = warehouseItemIdSet(store);
-        const plan = { items: [], skipped: [], groups: 0, total: 0, haveWarehouse: whIds.size > 0 };
+        const plan = { items: [], bound: [], groups: 0, total: 0, newGroups: 0, haveWarehouse: whIds.size > 0 };
         if (!Array.isArray(inv)) return plan;
         const byId = new Map();
         for (const x of inv) {
@@ -3879,18 +3922,20 @@
             const count = Math.floor(Number(x.count) || 0);
             if (count <= 0) continue;
             const id = Number(x.item_id);
-            if (!(id > 0) || DEPOSIT_EXCLUDED_IDS.has(id)) continue;
-            if (!whIds.has(id)) {
-                plan.skipped.push({ item_id: id, name: trimmedItemName(x), count: count });
+            if (!(id > 0)) continue;
+            if (DEPOSIT_EXCLUDED_IDS.has(id)) {
+                plan.bound.push({ item_id: id, name: trimmedItemName(x), count: count });
                 continue;
             }
+            const isNew = !whIds.has(id);
             const hit = byId.get(id);
             if (hit) hit.count += count;
-            else byId.set(id, { item_id: id, name: trimmedItemName(x), count: count });
+            else byId.set(id, { item_id: id, name: trimmedItemName(x), count: count, isNew: isNew });
         }
         plan.items = Array.from(byId.values());
         plan.groups = plan.items.length;
         plan.total = plan.items.reduce((sum, x) => sum + x.count, 0);
+        plan.newGroups = plan.items.filter(x => x.isNew).length;
         return plan;
     }
 
@@ -3915,11 +3960,11 @@
 
         const title = document.createElement('div');
         title.className = 'dnf-qty-title';
-        title.textContent = '一键存仓（按仓库已有品类匹配）';
+        title.textContent = '一键存仓（含仓库尚无的新品类）';
         const sub = document.createElement('div');
         sub.className = 'dnf-qty-sub';
-        sub.textContent = '匹配仓库已有 ' + plan.groups + ' 个品类 · 涉及背包 ' + plan.groups + ' 组 / 共 '
-            + plan.total + ' 件' + (remain == null ? '' : ' · 仓库剩余 ' + remain + ' 格');
+        sub.textContent = '可存入 ' + plan.groups + ' 个品类（其中新品类 ' + (plan.newGroups || 0) + ' 个）· 涉及背包 '
+            + plan.groups + ' 组 / 共 ' + plan.total + ' 件' + (remain == null ? '' : ' · 仓库剩余 ' + remain + ' 格');
 
         const list = document.createElement('div');
         list.style.cssText = 'max-height:220px;overflow:auto;border:1px solid #3f3123;border-radius:6px;' +
@@ -3953,8 +3998,7 @@
             n.style.cssText = 'min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
             const rawName = x.name != null ? String(x.name).trim() : '';
             n.textContent = rawName || ('物品 #' + x.item_id);
-            n.title = n.textContent;
-            // 背包条目可能不带 name（或只有空白）：按 item_id 走既有物品名缓存/接口解析
+            n.title = n.textContent;            // 背包条目可能不带 name（或只有空白）：按 item_id 走既有物品名缓存/接口解析
             if (!rawName) {
                 resolveItemName(Number(x.item_id)).then(name => {
                     const text = String(name || '').trim();
@@ -3966,8 +4010,8 @@
             }
             left.append(cb, n);
             const c = document.createElement('span');
-            c.style.cssText = 'flex:0 0 auto;color:#e8d3ad';
-            c.textContent = '×' + x.count;
+            c.style.cssText = 'flex:0 0 auto;color:' + (x.isNew ? '#8fe08f' : '#e8d3ad');
+            c.textContent = '×' + x.count + (x.isNew ? ' · 新品类' : '');
             row.append(left, c);
             cb.addEventListener('change', () => {
                 if (cb.checked) selected.add(Number(x.item_id));
@@ -3979,7 +4023,7 @@
 
         const tip = document.createElement('div');
         tip.className = 'dnf-qty-msg';
-        tip.textContent = '仅存入勾选的品类；同款会并入仓库已有堆叠，装备不参与。';
+        tip.textContent = '仅存入勾选的品类；同款并入仓库已有堆叠，标「新品类」的会在仓库新建堆叠；角色绑定物品不参与。';
 
         const msg = document.createElement('div');
         msg.className = 'dnf-qty-msg';
@@ -4087,14 +4131,10 @@
                 e.stopPropagation();
                 const st = getGameStore();
                 const plan = quickDepositPlan(st);
-                if (!plan.haveWarehouse) {
-                    showTip('仓库里还没有材料或消耗品，无法按已有品类匹配存入');
-                    return;
-                }
                 if (!plan.groups) {
-                    showTip(plan.skipped.length
-                        ? '背包里的材料/消耗品仓库都没有同款（item_id 不匹配），已跳过 ' + plan.skipped.length + ' 组'
-                        : '背包里没有可存入的材料或消耗品');
+                    showTip(plan.bound.length
+                        ? '背包里只有角色绑定物品（不可存入账号仓库），共 ' + plan.bound.length + ' 组'
+                        : '背包里没有可存入的材料/消耗品/金币罐/深渊宝珠');
                     return;
                 }
                 openQuickDepositConfirm(st, plan);
@@ -4106,13 +4146,11 @@
         // 0 匹配时保持可点击：点击后明确提示原因，不做静默无反应
         btn.disabled = false;
         btn.textContent = '一键存仓' + (plan.groups ? '（' + plan.groups + '）' : '');
-        btn.title = !plan.haveWarehouse
-            ? '仓库里还没有材料或消耗品，无法按已有品类匹配'
-            : (plan.groups
-                ? '把背包中与仓库同款（item_id 相同）的 ' + plan.groups + ' 组材料/消耗品一次性存入'
-                : (plan.skipped.length
-                    ? '背包中的材料/消耗品仓库都没有同款，暂无可以一键存入的物品'
-                    : '背包中没有可存入的材料或消耗品'));
+        btn.title = plan.groups
+            ? '把背包中的 ' + plan.groups + ' 组材料/消耗品/金币罐/深渊宝珠一次性存入仓库（含新建品类）'
+            : (plan.bound.length
+                ? '背包里只剩角色绑定物品，不能存入账号仓库'
+                : '背包中没有可存入的物品');
     }
 
     /* ============================================================
@@ -4419,7 +4457,9 @@
         // custom = 输入框草稿；appliedCustom = 已点「应用」后真正参与筛选的区间
         custom: { min: '', max: '' },
         appliedCustom: { min: '', max: '' },
-        confirm: false, ack: false, busy: false, msg: '', msgKind: ''
+        confirm: false, ack: false, busy: false, msg: '', msgKind: '',
+        // v6.29：输入框聚焦期间置 true，暂停定时重绘（移动端软键盘不被"删节点"顶掉）
+        typing: false
     };
     // 宝珠/徽章各自保留筛选与勾选状态
     let mfViews = {};
@@ -4469,6 +4509,9 @@
         mfTick = setInterval(() => {
             if (!mfState.open || !mfPanelEl || !mfPanelEl.isConnected) { mfStopTicker(); return; }
             if (mfState.busy) return;
+            // v6.29：输入框聚焦期间暂停重绘。原来每 800ms 背包签名一变就整块重建面板，
+            // 输入框节点被销毁 → 焦点丢失 → 手机软键盘自动收起（连续输入还会丢字符）。
+            if (mfState.typing) return;
             const store = getGameStore();
             if (!store) return;
             const sig = mfRowsSignature(mfBuildRows(store));
@@ -4924,6 +4967,27 @@
                 dirty.style.display = (mfState.tier === 'custom' && mfCustomDirty()) ? 'inline' : 'none';
             }
         });
+        // v6.29（方案 C）：输入框聚焦期间冻结定时重绘；失焦后再补刷一次，
+        // 若焦点已转到面板内别的控件（比如「应用」按钮）则不重绘，避免吞掉这次点击。
+        panel.addEventListener('focusin', e => {
+            const el = e.target;
+            if (!el || !el.getAttribute) return;
+            if (el.getAttribute('data-mfmin') === '1' || el.getAttribute('data-mfmax') === '1') {
+                mfState.typing = true;
+            }
+        });
+        panel.addEventListener('focusout', e => {
+            const el = e.target;
+            if (!el || !el.getAttribute) return;
+            if (el.getAttribute('data-mfmin') !== '1' && el.getAttribute('data-mfmax') !== '1') return;
+            mfState.typing = false;
+            setTimeout(() => {
+                if (!mfState.open || !mfPanelEl || mfState.typing || mfState.busy) return;
+                const active = document.activeElement;
+                if (active && mfPanelEl.contains(active)) return;   // 焦点还在面板里：让用户继续操作
+                mfRenderPanel(getGameStore());
+            }, 180);
+        });
         panel.addEventListener('keydown', e => {
             const el = e.target;
             if (!el || !el.getAttribute || e.key !== 'Enter') return;
@@ -4943,6 +5007,7 @@
         if (mfDetailTimer) { clearInterval(mfDetailTimer); mfDetailTimer = null; }
         if (mfPanelEl) { mfPanelEl.remove(); mfPanelEl = null; }
         mfState.open = false;
+        mfState.typing = false;
         mfState.confirm = false;
         mfState.ack = false;
     }
@@ -5024,6 +5089,7 @@
 
     function mfOpenPanel(store) {
         mfState.open = true;
+        mfState.typing = false;
         mfState.confirm = false;
         mfState.ack = false;
         mfState.msg = '';
